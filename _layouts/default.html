@@ -32,7 +32,7 @@
   <script src="/assets/js/motion.js?v={{ site.time | date: '%s' }}" defer></script>
   {% if page.url == "/" %}<script src="/assets/js/home.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% if page.url == "/" or page.url == "/about/" %}<script src="/assets/js/effects.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
-  <script src="/assets/js/raju-chat.js?v={{ site.time | date: '%s' }}" data-worker="{{ site.data.settings.chat_worker }}" data-turnstile="{{ site.data.settings.chat_turnstile }}" data-position="left" data-color="#2B2FC7" data-greeting-delay="{% if page.url == "/tracking-checker/" or page.url == "/contact/" or page.url == "/thank-you/" %}0{% else %}9{% endif %}" defer></script>
+  <script src="/assets/js/raju-chat.js?v={{ site.time | date: '%s' }}" data-worker="{{ site.data.settings.chat_worker }}" data-turnstile="{{ site.data.settings.chat_turnstile }}" data-position="right" data-color="#2B2FC7" data-greeting-delay="{% if page.url == "/tracking-checker/" or page.url == "/contact/" or page.url == "/thank-you/" %}0{% else %}9{% endif %}" defer></script>
   {% if page.url == "/tracking-checker/" %}<script src="/assets/js/checker.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </body>
 </html>
