@@ -9,6 +9,8 @@ reply_time: ''
 check_api: https://website-check.rajubepari.workers.dev
 # AI chat (assets/js/raju-chat.js). Empty = buttons and built-in answers only. To turn on the AI: the chat Worker address and the public Turnstile SITE key.
 chat_worker: https://raju-chat-ai.rajubepari.workers.dev
+# true = visitors give their email, get the PDF report in their inbox, and Raju gets a copy (cloudflare/chat/SETUP.md). false = the PDF downloads without an email.
+report_email: false
 chat_turnstile: '0x4AAAAAAG_UdDn6AZKug5lu'
 gtm_id: GTM-TZVTKKVM
 ga4_id: ''

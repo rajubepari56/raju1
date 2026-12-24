@@ -8,8 +8,10 @@
    GET  /health    is it set up? (never shows a secret)
    POST /session   { turnstile }                    -> { session, expiresAt, maxMessages }
    POST /chat      { session, message, history[] }  -> { reply, actions[] }
+   POST /report    { session, email, site, summary, pdf } -> { sent }   the website check report by email, through Raju's own Gmail (mail-script/report-mail.gs)
 
    Bindings: AI (Workers AI), LIMITS (KV), TURNSTILE_SECRET and SESSION_SECRET (secrets), ALLOWED_ORIGINS (text).
+   For /report: MAIL_URL and MAIL_KEY (secrets).
    Optional text: DAILY_LIMIT_PER_IP (20), DAILY_LIMIT_TOTAL (250), MESSAGES_PER_SESSION (15), MODEL.
    Nothing a visitor types is saved. Only the daily counters are kept, for 48 hours.
    ====================================================================== */
@@ -189,6 +191,30 @@ async function useLimit(env, ip, sessionId, h) {
   return null;
 }
 
+/* ---------------- the website check report by email ---------------- */
+const MAIL_MAX = 1200000;                                                 // characters, the PDF is about 200,000
+async function sendReport(request, env, origin, ip, h) {
+  if (!env.MAIL_URL || !env.MAIL_KEY || !env.LIMITS || !env.SESSION_SECRET) return fail(503, 'RC_SETUP', 'Email is not set up yet.', h);
+  if (parseInt(request.headers.get('Content-Length') || '0', 10) > MAIL_MAX) return fail(413, 'RC_TOO_BIG', 'The report is too big to email.', h);
+  let b; try { const raw = await request.text(); b = raw.length > MAIL_MAX ? null : JSON.parse(raw); } catch (e) { b = null; }
+  if (!b || typeof b !== 'object') return fail(400, 'RC_BAD_REQUEST', 'The request could not be read.', h);
+  if (!(await readSession(env, b.session, origin))) return fail(401, 'RC_SESSION', 'Please try again.', h);
+  const email = cleanText(b.email, 254).toLowerCase(), site = cleanText(b.site, 120).toLowerCase(), pdf = typeof b.pdf === 'string' ? b.pdf : '';
+  if (!/^[^\s@,;<>"']+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(email)) return fail(400, 'RC_EMAIL', 'This email address does not look right.', h);
+  if (!/^[a-z0-9.-]{3,120}$/.test(site) || !/^JVBERi0[A-Za-z0-9+/]+={0,2}$/.test(pdf)) return fail(400, 'RC_BAD_REQUEST', 'The report could not be read.', h);
+  const day = today(), who = (await hmac(env, 'mail:' + email)).slice(0, 20), keys = ['mail:ip:' + day + ':' + ip, 'mail:to:' + day + ':' + who, 'mail:all:' + day], max = [5, 3, 45];   // Gmail sends to 100 people a day; each report uses 2
+  const n = (await Promise.all(keys.map(k => env.LIMITS.get(k)))).map(x => num(x, 0));
+  if (n.some((x, i) => x >= max[i])) return fail(429, 'RC_LIMIT_MAIL', 'No more emails can be sent today.', h);
+  await Promise.all(keys.map((k, i) => env.LIMITS.put(k, String(n[i] + 1), { expirationTtl: 60 * 60 * 48 })));
+  try {
+    const r = await fetch(env.MAIL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: env.MAIL_KEY, email, site, summary: cleanText(b.summary, 2000), pdf }) });
+    const j = JSON.parse(await r.text());
+    if (j && j.ok) return okJson({ sent: true }, h);
+    console.log('mail refused', String(j && j.error).slice(0, 120));
+  } catch (e) { console.log('mail error', String(e && e.message).slice(0, 200)); }
+  return fail(502, 'RC_MAIL', 'The email could not be sent.', h);
+}
+
 async function askModel(env, messages) {
   const r = await env.AI.run(env.MODEL || MODEL, { messages, temperature: 0.3, max_tokens: 420, chat_template_kwargs: { enable_thinking: false } });
   const c = r && r.choices && r.choices[0] && r.choices[0].message;
@@ -264,17 +290,18 @@ export default {
     const origin = (request.headers.get('Origin') || '').replace(/\/+$/, '');
 
     if (request.method === 'GET' && url.pathname === '/health') {
-      return new Response(JSON.stringify({ ok: true, version: VERSION, ai: !!env.AI, limits: !!env.LIMITS, humanCheck: !!env.TURNSTILE_SECRET, session: !!env.SESSION_SECRET, model: env.MODEL || MODEL, allowedOrigins: allowedOrigins(env) }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+      return new Response(JSON.stringify({ ok: true, version: VERSION, ai: !!env.AI, limits: !!env.LIMITS, humanCheck: !!env.TURNSTILE_SECRET, session: !!env.SESSION_SECRET, mail: !!(env.MAIL_URL && env.MAIL_KEY), model: env.MODEL || MODEL, allowedOrigins: allowedOrigins(env) }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     }
     if (!origin || !allowedOrigins(env).includes(origin)) return fail(403, 'RC_ORIGIN', 'This assistant only works on Raju Bepari\u2019s website.');
     const h = cors(origin);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    if (request.method !== 'POST' || (url.pathname !== '/session' && url.pathname !== '/chat')) return fail(404, 'RC_NOT_FOUND', 'Not found.', h);
+    if (request.method !== 'POST' || !['/session', '/chat', '/report'].includes(url.pathname)) return fail(404, 'RC_NOT_FOUND', 'Not found.', h);
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (url.pathname === '/report') return sendReport(request, env, origin, ip, h);
     if (!env.AI || !env.LIMITS || !env.TURNSTILE_SECRET || !env.SESSION_SECRET) return fail(503, 'RC_SETUP', 'The assistant is not set up yet.', h);
 
     const { body, error } = await readJson(request, h);
     if (error) return error;
-    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
 
     if (url.pathname === '/session') {                                     // "I am human" check, once per visit
       if (!(await turnstileOk(env, body.turnstile, ip))) return fail(403, 'RC_BOT', 'Please complete the "I am human" check again.', h);

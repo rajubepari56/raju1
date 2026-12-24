@@ -3,7 +3,7 @@
   'use strict';
   var d = document, form = d.querySelector('form[data-checker]'); if (!form) return;
   var out = d.getElementById('tc-out'), demo = d.getElementById('tc-demo'), input = d.getElementById('tc-url'), err = d.getElementById('tc-err'), btn = d.getElementById('wz-next');
-  var API = form.getAttribute('data-api') || '/api/scan', WA = form.getAttribute('data-wa'), BOOK = form.getAttribute('data-book'), busy = false, timers = [];
+  var API = form.getAttribute('data-api') || '/api/scan', WA = form.getAttribute('data-wa'), BOOK = form.getAttribute('data-book'), MAIL = form.getAttribute('data-mail'), MAILER = form.getAttribute('data-mailer') || '', note = '', gaveMail = false, busy = false, timers = [], ME = d.currentScript ? d.currentScript.src : '', JS = ME.replace(/checker\.js.*$/, ''), V = (ME.match(/\?.*$/) || [''])[0];
   function push(e, o) { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: e }, o || {})); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
@@ -158,6 +158,7 @@
 
   /* ---------- the report ---------- */
   function list(items) { return items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1]; }
+  var PDFB = '<button type="button" class="btn" data-pdf><span>Download PDF</span></button>';
   var GROUPS = [['bad', 'What to fix first'], ['warn', 'Check these'], ['ok', 'This works']];
   function report(j, a, rivals, sample) {
     j = upgrade(j); a = a || { ads: [] }; rivals = rivals || [];
@@ -175,7 +176,7 @@
     else if (c && c.behind.length) main = 'Your counting looks fine. The gap is on the page: ' + (c.behind.length === 1 ? 'there is 1 thing' : 'there are ' + c.behind.length + ' things') + ' your competitors offer and you do not.';
     else main = 'I found no big problem from outside. If results are still weak, the reason is most likely inside your ad account: the searches, the budget or the ads.';
 
-    h = '<div class="rep__top"><p class="rep__site">' + (sample ? 'Example report' : 'Report for <b>' + esc(name) + '</b>') + '</p>';
+    h = '<div class="rep__top"><p class="rep__site">' + (sample ? 'Example report' : 'Report for <b>' + esc(name) + '</b>') + '</p>' + (sample || j.blocked ? '' : PDFB.replace('btn', 'btn btn--ghost btn--sm rep__pdf'));
     if (j.blocked) h += '<h2>' + esc(j.headline) + '</h2></div><p class="rep__note">' + esc(j.blocked) + ' So I will not guess a result. Send me your address and I will check it by hand.</p>';
     else {
       h += '<h2>The short answer</h2></div><div class="rep__sum"><p>' + esc(you) + esc(j.headline) + '</p><p><b>Your main problem:</b> ' + esc(main) + '</p>' +
@@ -201,8 +202,11 @@
     h += '<p class="rep__small">' + (sample ? 'These are made-up websites, to show what your report looks like.' : 'I read ' + (j.pages.length === 1 ? '1 page' : j.pages.length + ' pages') + ' (' + j.pages.map(function (x) { try { return esc(new URL(x).pathname); } catch (e) { return ''; } }).join(', ') + ') and what your website shows to everyone. Some things load only after a click, a login or a cookie choice, so this check can miss them. Only a real test proves that each action is counted.') + '</p>';
     if (!sample) {
       var msg = 'Hi Raju, I checked ' + name + ' on your website.' + (a.what ? '\nWhat we do: ' + a.what : a.biz ? '\nWe are ' + BIZ[a.biz] : '') + (pays.length ? '\nAds: ' + list(pays) : a.run === 'before' ? '\nAds: we ran ads before and stopped' : a.run === 'no' ? '\nAds: not yet' : '') + (p ? '\nMain worry: ' + (a.pain === 'other' ? p[0] : p[0].replace(/^You /, 'We ').replace(/^Your /, 'Our ')) : '') + (j.score == null ? '' : '\nScore: ' + j.score + ' out of 100') + (bad.length ? '\nTo fix:\n' + bad.slice(0, 3).map(function (x) { return '- ' + x.title; }).join('\n') : '') + (c && c.behind.length ? '\nCompetitors have, we do not: ' + list(c.behind.slice(0, 3).map(function (x) { return x[0][0].toLowerCase(); })) : '') + '\nCan you help?';
-      h += '<div class="rep__cta"><p><b>Want me to fix this for you?</b> Send me this report. I will look at it myself and tell you the first step.</p><div class="btns">' +
-        '<a class="btn btn--wa" href="https://wa.me/' + esc(WA) + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="tracker_result" data-service="Website check">Send this report on WhatsApp</a>' +
+      note = msg;
+      if (MAILER && !j.blocked) h += '<form class="rep__mail" id="rep-mailform" novalidate><label for="rep-mail"><b>Get the full report as a PDF</b></label><div class="rep__row"><input class="field" id="rep-mail" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@company.com" aria-describedby="rep-mailnote"><button class="btn" type="submit">Send me the PDF</button></div><div id="rep-human"></div><p class="rep__say" id="rep-say" role="status" hidden></p><p class="small" id="rep-mailnote">The PDF downloads now and also goes to your inbox. I get a copy with your email address, and I may write to you once about it. No newsletter.</p></form>';
+      h += '<div class="rep__cta"><p><b>Want me to fix this for you?</b> Send me this report. I will look at it myself and tell you the first step.</p><div class="btns">' + '<a class="btn btn--wa" href="https://wa.me/' + esc(WA) + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="tracker_result" data-service="Website check">Send this report on WhatsApp</a>' +
+        '<a class="btn btn--ghost" href="mailto:' + esc(MAIL) + '?subject=' + encodeURIComponent('Website check: ' + name) + '&amp;body=' + encodeURIComponent(msg + '\n\n(You can attach the PDF report to this email.)') + '" data-event="email_click" data-link-location="tracker_result">Send it to me by email</a>' +
+        (j.blocked || MAILER ? '' : PDFB.replace('btn', 'btn btn--ghost').replace('Download PDF', 'Download the full report (PDF)')) +
         '<a class="btn btn--ghost" href="' + esc(BOOK || '/contact/') + '" target="_blank" rel="noopener" data-event="booking_click" data-link-location="tracker_result">Book a free 30-minute call</a></div></div>';
     }
     return h;
@@ -242,6 +246,40 @@
       .then(function () { busy = false; btn.disabled = false; });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); if (!busy) next(); });
+  /* the whole report as a PDF file, made in the visitor's browser */
+  function pdf(b, after) {
+    var all = out.querySelectorAll('[data-pdf]'), site = out.querySelector('.rep__site b').textContent, wa = out.querySelector('.btn--wa'), txt = b.querySelector('span'), old = txt ? txt.textContent : '', bad = out.querySelector('.rep__pdferr'); if (bad) bad.remove();
+    [].forEach.call(all, function (x) { x.disabled = true; }); if (txt) txt.textContent = 'Making your PDF...';
+    return (window.RBReport ? Promise.resolve() : new Promise(function (ok, no) { var s = d.createElement('script'); s.src = JS + 'report-pdf.js' + V; s.onload = ok; s.onerror = no; d.head.appendChild(s); }))
+      .then(function () { return window.RBReport.make(out, { base: JS.replace(/js\/$/, ''), site: site, wa: wa.href, book: BOOK, phone: '+' + WA, mail: form.getAttribute('data-mail'), home: JS.replace(/assets\/js\/$/, ''), date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) }); })
+      .then(function (doc) { doc.save('website-report-' + site.replace(/[^a-z0-9.-]+/gi, '-') + '.pdf'); push('report_download', { link_location: 'tracker_result' }); return after ? after(doc, site) : null; })
+      .catch(function () { var p = d.createElement('p'); p.className = 'rep__note rep__pdferr'; p.setAttribute('role', 'alert'); p.textContent = 'The PDF could not be made. Please check your internet connection and try again.'; b.parentNode.insertAdjacentElement('afterend', p); push('report_download_error'); })
+      .then(function () { if (txt) txt.textContent = old; [].forEach.call(all, function (x) { x.disabled = false; }); });
+  }
+  out.addEventListener('click', function (e) { var b = e.target.closest('[data-pdf]'); if (!b) return; var f = d.getElementById('rep-mail'); if (f && !gaveMail) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.focus({ preventScroll: true }); return; } pdf(b); });
+
+  /* the report by email: download first, then the "are you human" check, then the email */
+  function human(box) {
+    try { var s = JSON.parse(sessionStorage.getItem('raju_chat_session_v1') || 'null'); if (s && s.token && s.exp > Date.now() + 60000) return Promise.resolve(s.token); } catch (e) {}
+    return (window.turnstile ? Promise.resolve() : new Promise(function (ok, no) { var s = d.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = ok; s.onerror = no; d.head.appendChild(s); }))
+      .then(function () { return new Promise(function (ok, no) { box.innerHTML = ''; var i = d.createElement('div'); box.appendChild(i); var t = setTimeout(function () { no(new Error('human')); }, 180000);
+        window.turnstile.render(i, { sitekey: form.getAttribute('data-human'), action: 'raju_chat', appearance: 'interaction-only', callback: function (k) { clearTimeout(t); ok(k); }, 'error-callback': function () { clearTimeout(t); no(new Error('human')); }, 'before-interactive-callback': function () { tell('Your PDF is ready. To email it, please tick the box above.'); } }); }); })
+      .then(function (k) { return post('/session', { turnstile: k }); }).then(function (r) { box.innerHTML = ''; try { sessionStorage.setItem('raju_chat_session_v1', JSON.stringify({ token: r.session, exp: r.expiresAt })); } catch (e) {} return r.session; });
+  }
+  function post(path, b) { return fetch(MAILER + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.error && j.error.status || 'mail'); return j; }); }); }
+  function tell(m, bad) { var p = d.getElementById('rep-say'); if (!p) return; p.hidden = !m; p.textContent = m; p.classList.toggle('is-bad', !!bad); }
+  out.addEventListener('submit', function (e) {
+    if (e.target.id !== 'rep-mailform') return; e.preventDefault();
+    var f = d.getElementById('rep-mail'), mail = f.value.trim(), b = e.target.querySelector('button'); if (b.disabled) return;
+    if (!/^[^\s@,;<>"']+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(mail)) { tell('Enter your email address, like you@company.com.', true); f.focus(); return; }
+    b.disabled = true; gaveMail = true; tell('Making your PDF...');
+    pdf(b, function (doc, site) {
+      tell('Your PDF is downloading. Sending it to ' + mail + '...');
+      return human(d.getElementById('rep-human')).then(function (s) { return post('/report', { session: s, email: mail, site: site, summary: note, pdf: doc.output('datauristring').split(',').pop() }); })
+        .then(function () { tell('Done. The PDF is downloaded, and a copy is on its way to ' + mail + '. Not there in a few minutes? Look in your spam folder.'); push('report_email', { link_location: 'tracker_result' }); push('generate_lead', { link_location: 'tracker_result', lead_type: 'website_report' }); })
+        .catch(function (x) { try { if (/SESSION/.test(x.message)) sessionStorage.removeItem('raju_chat_session_v1'); } catch (y) {} d.getElementById('rep-human').innerHTML = ''; tell('Your PDF is downloaded, but the email could not be sent. You can send it to me with the WhatsApp or email button below.', true); push('report_email_error', { reason: String(x && x.message).slice(0, 40) }); });
+    }).then(function () { b.disabled = false; });
+  });
   out.addEventListener('click', function (e) { if (!e.target.closest('[data-again]')) return; go('rivals', true); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); F.r1.focus({ preventScroll: true }); });
 
   var q = new URLSearchParams(location.search), site = (q.get('url') || '').trim().slice(0, 200);

@@ -63,6 +63,7 @@ collections:
           - { label: "Reply time (for example: a few hours; empty hides the line)", name: reply_time, widget: string, required: false }
           - { label: "Website check address (empty = this website; or the Cloudflare Worker address)", name: check_api, widget: string, required: false }
           - { label: "AI chat Worker address (empty = built-in answers only)", name: chat_worker, widget: string, required: false }
+          - { label: "Send the PDF report by email (needs mail-script/report-mail.gs)", name: report_email, widget: boolean, required: false }
           - { label: "AI chat Turnstile SITE key (public)", name: chat_turnstile, widget: string, required: false }
           - { label: GTM container ID (GTM-XXXXXXX; empty disables tracking), name: gtm_id, widget: string, required: false }
           - { label: GA4 measurement ID (reference only), name: ga4_id, widget: string, required: false }

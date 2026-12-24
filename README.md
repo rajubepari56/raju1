@@ -90,3 +90,6 @@ Normal computers get all the motion. When a computer has "animation effects" swi
 
 ## Built-in chat answers
 The buttons, and typed questions while the AI is off or busy, are answered by `assets/js/raju-chat.js` from its own list (`ANSWERS` and `RULES`). To add an answer, write it in `ANSWERS` and add the words people type to `RULES`.
+
+## PDF report
+`assets/js/report-pdf.js` turns the finished report into an A4 PDF in the visitor's browser (library and fonts in `assets/pdf/`, loaded only on click). With `report_email: true` visitors give their email first; see `cloudflare/chat/SETUP.md`.
