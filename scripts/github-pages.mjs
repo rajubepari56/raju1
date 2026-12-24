@@ -1,6 +1,6 @@
 // Gets the finished website in _site/ ready for GitHub Pages. Runs after scripts/build.sh.
 // GitHub Pages only shows files, so the parts that need Netlify (/admin/, /dashboard/, visitor counting) are left out,
-// and the contact form hands the message to WhatsApp or email.
+// and the contact form uses form_endpoint in _data/settings.yml (or hands the message to WhatsApp or email).
 import { readdir, readFile, writeFile, rm, mkdir } from "node:fs/promises";
 import { join, extname } from "node:path";
 
@@ -21,7 +21,7 @@ for (const f of await readdir("_site", { recursive: true })) {
   if (ext === ".html") {
     t = t.replace(/\s*<script src="\/assets\/js\/activity\.js"[^>]*><\/script>/g, "")
       .replace(/(?:<li>)?<a [^>]*href="\/(?:dashboard|admin)\/"[^>]*>[^<]*<\/a>(?:<\/li>)?/g, "")
-      .replace(/Your enquiry is processed by my hosting provider \(Netlify\)[^.]*\./, "The contact form does not store anything on this website. It prepares a message, and you send it yourself from your own WhatsApp or email. The pages are hosted by GitHub Pages.")
+      .replace(/Your enquiry is processed by my hosting provider \(Netlify\)[^.]*\./, "When you send the contact form, a form delivery service (FormSubmit) passes your message to my email inbox. This website does not store it. The pages are hosted by GitHub Pages.")
       .replace(/(<form\b[^>]*id="contact-form")/, '$1 data-static="1"')
       .replace(/\b(href|src|action|data-[a-z-]+|poster)="\/(?!\/)/g, `$1="${base}/`)
       .replace(/\bsrcset="([^"]*)"/g, (m, s) => `srcset="${s.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`)}"`);

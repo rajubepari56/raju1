@@ -1,5 +1,6 @@
 /* Qualifying contact form. Validates in the browser for a good experience (the server and n8n validate again),
-   posts JSON to /api/lead, and falls back to Netlify Forms only if that function is not deployed. */
+   then sends the message to the address in data-endpoint (it arrives in Raju's inbox). If that does not confirm it, the visitor gets
+   a ready message for WhatsApp or email, so nothing is lost. Without data-endpoint it posts to /api/lead, or Netlify Forms. */
 (function () {
   'use strict';
   var form = document.getElementById('contact-form');
@@ -58,9 +59,9 @@
   function showErrors(errs) {
     Object.keys(LABELS).concat(['consent']).forEach(function (n) { setErr(n, errs[n] || ''); });
     var keys = Object.keys(errs);
-    if (!keys.length) { summary.hidden = true; summary.textContent = ''; return true; }
+    if (!keys.length) { summary.hidden = true; summary.textContent = ''; live.textContent = ''; return true; }
     summary.textContent = keys.length === 1 ? 'Please fix one thing before sending.' : 'Please fix ' + keys.length + ' things before sending.';
-    summary.hidden = false; summary.className = 'form-summary';
+    summary.hidden = false; summary.className = 'form-summary'; live.textContent = summary.textContent;
     var first = field(keys[0]); if (first && first.focus) first.focus();
     return false;
   }
@@ -92,14 +93,21 @@
     o.website = (o.website || '').trim(); if (o.website && !/^https?:\/\//i.test(o.website)) o.website = 'https://' + o.website;
     return o;
   }
-  function timed(url, opt) {
-    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, TIMEOUT); opt.signal = ctl.signal;
+  function timed(url, opt, wait) {
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, wait || TIMEOUT); opt.signal = ctl.signal;
     return fetch(url, opt).finally(function () { clearTimeout(t); });
   }
   function viaNetlifyForms(o) {
     var body = new URLSearchParams(); body.append('form-name', 'contact');
     Object.keys(o).forEach(function (k) { if (k !== 'elapsed_ms') body.append(k, k === 'consent' ? 'on' : o[k]); });
     return timed('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+  }
+  function viaInbox(url, o) {
+    var body = { _subject: 'Website enquiry from ' + o.name, _template: 'table', _captcha: 'false', _honey: o['bot-field'], _replyto: o.email, email: o.email };
+    Object.keys(LABELS).forEach(function (k) { if (o[k] && k !== 'email') body[LABELS[k]] = o[k]; });
+    body['Agreed to be contacted'] = 'Yes'; body['Sent from'] = o.page + (o.source ? ' (' + o.source + ')' : '');
+    return timed(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }, 20000)
+      .then(function (res) { return res.json().then(function (j) { if (!res.ok || String(j.success) !== 'true') throw new Error('not_confirmed'); }); });
   }
   /* Hosting without a server (GitHub Pages): the visitor sends the ready-made message from their own WhatsApp or email */
   function handOver(o) {
@@ -108,7 +116,7 @@
     if (o.preferred_contact !== 'WhatsApp') links.reverse();
     summary.className = 'form-summary form-summary--next'; summary.textContent = '';
     var p = document.createElement('p'), row = document.createElement('div'); row.className = 'btns';
-    p.textContent = 'One last step. Your message is ready, but it is not sent yet. Open it and press send.';
+    live.textContent = 'One last step: see the green box above.'; p.textContent = 'One last step. Your message is ready, but it is not sent yet. Open it and press send.';
     links.forEach(function (l, i) { var a = document.createElement('a'); a.className = 'btn' + (i ? ' btn--ghost' : l[0] === 'WhatsApp' ? ' btn--wa' : ''); a.href = l[1]; if (l[0] === 'WhatsApp') { a.target = '_blank'; a.rel = 'noopener'; } a.textContent = 'Send by ' + l[0]; row.appendChild(a); });
     summary.appendChild(p); summary.appendChild(row); summary.hidden = false; summary.focus();
     summary.scrollIntoView({ block: 'center' });
@@ -131,6 +139,12 @@
     if (!showErrors(checks())) return;
     if (!navigator.onLine) { problem('You appear to be offline. Please reconnect and try again.', false); return; }
     var o = payload();
+    var inbox = form.getAttribute('data-endpoint');
+    if (inbox) {
+      setSending(true); summary.hidden = true;
+      viaInbox(inbox, o).then(function () { success(o); }, function () { setSending(false); handOver(o); });
+      return;
+    }
     if (form.getAttribute('data-static')) { handOver(o); return; }
     setSending(true); summary.hidden = true;
     timed('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) })

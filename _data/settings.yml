@@ -11,6 +11,8 @@ check_api: https://website-check.rajubepari.workers.dev
 chat_worker: https://raju-chat-ai.rajubepari.workers.dev
 # true = visitors give their email, get the PDF report in their inbox, and Raju gets a copy (cloudflare/chat/SETUP.md). false = the PDF downloads without an email.
 report_email: false
+# Contact form: messages go here and arrive in Raju's inbox (FormSubmit.co, activated once by a link sent to that inbox). Empty = the visitor sends the ready message from their own WhatsApp or email.
+form_endpoint: https://formsubmit.co/ajax/rajubepari56@gmail.com
 chat_turnstile: '0x4AAAAAAG_UdDn6AZKug5lu'
 gtm_id: GTM-TZVTKKVM
 ga4_id: ''
