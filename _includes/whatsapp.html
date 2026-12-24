@@ -1,2 +1,2 @@
 {%- assign _w = include.text | default: "Hi Raju, I found your website and need help with my ads" -%}
-<a class="btn btn--line {{ include.class }}" href="{% include wa.html text=_w %}" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="{{ include.loc }}" data-service="{{ include.service | default: 'General' }}">{% include icon-wa.html %}{{ include.label | default: "Message me on WhatsApp" }}</a>
+<a class="btn btn--wa {{ include.class }}" href="{% include wa.html text=_w %}" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="{{ include.loc }}" data-service="{{ include.service | default: 'General' }}">{% include icon-wa.html %}{{ include.label | default: "Message me on WhatsApp" }}</a>

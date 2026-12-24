@@ -1,4 +1,3 @@
-<ul class="rows">
-  {% for s in include.items %}<li><a href="{{ s.url }}" data-event="cta_click" data-cta-text="Service: {{ s.name | escape }}" data-link-location="{{ include.loc }}"><span class="rows__a">{{ s.plain }}</span><span class="rows__b">{{ s.line }}</span></a></li>
-  {% endfor %}
-</ul>
+<div class="cards {{ include.class }}">
+  {% for s in include.items %}{% include card.html url=s.url name=s.name title=s.plain text=s.line tag=s.tag color=s.color loc=include.loc %}{% endfor %}
+</div>

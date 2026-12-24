@@ -7,14 +7,14 @@ permalink: /insights/
 ---
 <header class="head">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Blog</span></nav>
     <h1>Answers to questions clients ask me</h1>
     <p class="lead">Short guides on ads, tracking and getting found on Google.</p>
   </div>
 </header>
 <div class="sec">
   <div class="wrap">
-    <ul class="rows">{% for p in site.posts %}<li><a href="{{ p.url }}"><span class="rows__a">{{ p.title }}</span><span class="rows__b">{{ p.description }}</span></a></li>
-    {% endfor %}{% for a in site.data.medium.items %}<li><a href="{{ a.url }}" target="_blank" rel="noopener"><span class="rows__a">{{ a.title }}</span><span class="rows__b">{{ a.blurb }} (on Medium)</span></a></li>{% endfor %}</ul>
+    <div class="cards cards--3">{% for p in site.posts %}{% include card.html url=p.url title=p.title text=p.description tag=p.category loc="insights" %}{% endfor %}{% for a in site.data.medium.items %}{% include card.html url=a.url ext=true title=a.title text=a.blurb tag="On Medium" color="green" %}{% endfor %}</div>
     <p class="more"><a href="{{ site.data.medium.profile }}" target="_blank" rel="noopener me" data-event="social_click" data-platform="medium" data-link-location="insights">I also write on Medium</a></p>
   </div>
 </div>

@@ -14,92 +14,132 @@ faqs:
 ---
 {% assign S = site.data.settings %}
 <section class="hero">
+  <canvas id="hero-net" aria-hidden="true"></canvas>
   <div class="wrap hero__in">
-    <div class="hero__text">
-      <h1>Know which ads bring you customers</h1>
-      <p class="lead">I'm Raju Bepari. I find out where your ad money really goes, stop the waste, and put more behind the ads that bring calls, leads and sales.</p>
+    <div>
+      <p class="eyebrow">&gt; {{ S.experience }} of hands-on digital marketing experience</p>
+      <p class="rotor-line" aria-hidden="true">I fix <span class="rotor" id="rotor" data-words="Google Ads|GA4|Shopify|Meta Ads">Google Ads</span> tracking</p>
+      <h1 id="hero-h1">Google Ads, Conversion Tracking &amp; Web Analytics Specialist</h1>
+      <p class="lead">I make sure every lead and sale from your ads is counted, so you know exactly which ads bring customers and which ones waste your money.</p>
       <div class="btns">
-        {% include book.html loc="hero" %}
-        {% include whatsapp.html loc="hero" %}
+        {% include whatsapp.html class="magnetic" label="WhatsApp Me" loc="hero" %}
+        {% include book.html class="btn--ghost" label="Book a free call" loc="hero" %}
       </div>
+      <div class="hero-stats glass reveal" role="group" aria-label="Track record">
+        {% for st in S.hero_stats %}{% if st.count %}<div class="hstat">
+          <p class="hstat__top" style="margin-bottom:6px"><b data-count="{{ st.count }}">{{ st.count }}{{ st.suffix }}</b><span>{{ st.label }}</span></p>
+          <div class="bar" aria-hidden="true"><i style="--w:{{ st.percent }}%"></i></div>
+        </div>{% endif %}{% endfor %}
+      </div>
+      <p class="trust">{{ S.experience }} of work you can check. <a href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="hero">View my Upwork profile</a></p>
     </div>
-    {% include id-card.html %}
+    <div class="hero__media">
+      {% include reveal-photo.html first=true %}
+      <span class="chip chip--blue" style="--d:0" aria-hidden="true">GA4</span><span class="chip chip--green" style="--d:1" aria-hidden="true">GTM</span><span class="chip chip--yellow" style="--d:2" aria-hidden="true">Google Ads</span><span class="chip chip--red" style="--d:3" aria-hidden="true">Meta</span>
+    </div>
   </div>
 </section>
 
-<section class="facts" aria-label="My experience">
+<section class="sec" id="problems">
   <div class="wrap">
-    <p><b data-count="7">{{ S.experience | split: " " | first }}</b>years of experience</p>
-    {% for st in S.hero_stats %}{% if st.count %}<p><b data-count="{{ st.count }}">{{ st.count }}{{ st.suffix }}</b>{{ st.label | downcase }}</p>{% endif %}{% endfor %}
-    <a href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="trust_strip">See my Upwork profile</a>
+    <h2 class="reveal">Does one of these sound like you?</h2>
+    <p class="lead reveal">If yes, your ads are losing money. Pick one to see what I do about it.</p>
+    {% include picker.html %}
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2 class="reveal">How I count every lead and sale</h2>
+    <p class="lead reveal">A customer contacts you once. I make sure every tool that needs to know hears about it once, and correctly.</p>
+    {% include flow-diagram.html %}
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <h2 class="reveal">Services</h2>
+    {% include services-list.html items=site.data.services class="cards--3" loc="home_services" %}
+    <h3 class="sub reveal">Services by industry</h3>
+    {% include industries-list.html class="cards--4" loc="home_industries" %}
   </div>
 </section>
 
 <section class="sec" id="report">
-  <div class="wrap split split--mid">
-    <div>
-      <h2>Most ad reports stop at clicks</h2>
-      <p class="lead">Clicks cost you money. Customers bring it back. I add the part that is missing, so you can see which searches to keep and which to stop.</p>
+  <div class="wrap">
+    <h2 class="reveal">What clean numbers look like</h2>
+    <p class="lead reveal">Switch between the two and see the difference.</p>
+    <div class="dash glass reveal" id="dash">
+      <div class="dash__top">
+        <div class="seg" role="group" aria-label="Compare the report"><button type="button" data-s="before" aria-pressed="false">Before</button><button type="button" data-s="after" aria-pressed="true">After my work</button></div>
+        <p class="demo-note">Example numbers</p>
+      </div>
+      <div class="kpis"><div class="kpi"><span>Leads in your report</span><b id="k0">194</b></div><div class="kpi"><span>Real leads you got</span><b id="k1">197</b></div><div class="kpi"><span>How well they match</span><b id="k2">98%</b></div></div>
+      <svg viewBox="0 0 600 240" role="img" aria-label="Line chart over 14 days. Before, the report shows far fewer leads than the business really got. After, the two lines are almost the same.">{% assign ys = "206,142,79,16" | split: "," %}{% for y in ys %}<line x1="36" x2="590" y1="{{ y }}" y2="{{ y }}"/>{% endfor %}<text class="axis" x="12" y="210">0</text><text class="axis" x="12" y="146">8</text><text class="axis" x="8" y="83">16</text><text class="axis" x="8" y="20">24</text><text class="axis" x="36" y="230">Day 1</text><text class="axis" x="590" y="230" text-anchor="end">Day 14</text>
+        <path id="d-real" fill="none" stroke="#A7A9D6" stroke-width="2.5" stroke-dasharray="7 6" d="M36.0 142.7L78.6 118.9L121.2 134.8L163.8 111.0L206.5 95.2L249.1 103.1L291.7 126.8L334.3 87.2L376.9 71.4L419.5 79.3L462.2 95.2L504.8 63.5L547.4 55.6L590.0 39.8"/>
+        <path id="d-line" fill="none" stroke="#4285F4" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" d="M36.0 142.7L78.6 118.9L121.2 134.8L163.8 111.0L206.5 103.1L249.1 103.1L291.7 126.8L334.3 87.2L376.9 79.3L419.5 79.3L462.2 95.2L504.8 63.5L547.4 55.6L590.0 47.7"/></svg>
+      <div class="legend"><span><i style="background:#A7A9D6"></i>Real leads</span><span><i id="d-key" style="background:#4285F4"></i>Leads in your report</span></div>
+      <p class="say" id="d-say" aria-live="polite">Now your report shows almost every real lead, so you can trust it and spend with confidence.</p>
     </div>
-    {% include statement.html %}
   </div>
 </section>
 
-<section class="sec sec--rule" id="services">
+<section class="sec" id="process">
   <div class="wrap">
-    <h2>Does one of these sound like you?</h2>
-    {% include picker.html %}
-    <p class="more"><a href="/services/">See all {{ site.data.services.size }} services</a></p>
+    <h2 class="reveal">How we work together</h2>
+    <ol class="steps">
+      <li class="reveal"><h3>We talk</h3><p>A free 30-minute call. You show me your ads and tell me what you want.</p></li>
+      <li class="reveal"><h3>I check</h3><p>I look at what is counted now and what is broken.</p></li>
+      <li class="reveal"><h3>Plan and price</h3><p>I write down the work, the time and the cost. Nothing starts until you say yes.</p></li>
+      <li class="reveal"><h3>I do the work</h3><p>I make the changes myself and test everything.</p></li>
+      <li class="reveal"><h3>I show you</h3><p>You get the results in plain English and the next step.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec sec--rule" id="results">
+<section class="sec" id="results">
   <div class="wrap">
-    <h2>What changed for two of my clients</h2>
+    <h2 class="reveal">Results</h2>
     {% assign cases = site.case_studies | sort: "order" %}
     <div class="cases">{% for c in cases limit:2 %}{% include case.html c=c loc="home_results" %}{% endfor %}</div>
-    <p class="more"><a href="/results/">See more results and screenshots</a></p>
-  </div>
-</section>
-
-<section class="sec sec--rule" id="reviews">
-  <div class="wrap">
-    <h2 class="sr">What clients say</h2>
     {% assign picks = site.data.reviews.items | where: "home", true %}
-    <div class="slides" id="slides" tabindex="0" role="group" aria-label="Client reviews">{% for r in picks %}<div>{% include review.html r=r big=true short=true %}</div>{% endfor %}</div>
-    <div class="slides__nav"><button type="button" data-go="-1" aria-label="Previous review"></button><button type="button" data-go="1" aria-label="Next review"></button><p><span id="slide-n">1</span> of {{ picks.size }}</p><a href="/results/#reviews">Read all reviews</a></div>
+    <div class="quotes" id="reviews">{% for r in picks limit:3 %}{% include review.html r=r short=true %}{% endfor %}</div>
+    <p class="more"><a href="/results/">See the full case studies, screenshots and more client reviews</a></p>
   </div>
 </section>
 
-<section class="sec sec--rule" id="process">
-  <div class="wrap split">
-    {% include reveal-photo.html %}
-    <div>
-      <h2>How we work together</h2>
-      <ol class="steps">
-        <li><h3>We talk</h3><p>A free 30-minute call. You show me your ads and tell me what you want.</p></li>
-        <li><h3>You get a plan and a price</h3><p>I write down what I will do, how long it takes and what it costs. Nothing starts until you say yes.</p></li>
-        <li><h3>I do the work and show you</h3><p>I test everything myself, then send you the results in plain English.</p></li>
-      </ol>
-      <p class="more"><a href="/about/">More about me</a></p>
+<div class="marquee" aria-label="Tools I work with" role="group">
+  <div class="marquee__track">{% assign tools = "Google Ads,GA4,Google Tag Manager,Meta,Shopify,WooCommerce,Wix,WordPress,Merchant Center" | split: "," %}{% for t in tools %}<span class="pill">{{ t }}</span>{% endfor %}{% for i in (1..3) %}{% for t in tools %}<span class="pill" aria-hidden="true">{{ t }}</span>{% endfor %}{% endfor %}</div>
+</div>
+
+<section class="sec hang" id="about">
+  <div class="wrap hang__in">
+    {% include id-card.html %}
+    <div class="hang__text reveal">
+      <h2>Hi, I'm Raju.</h2>
+      <p>I have {{ S.experience }} of hands-on digital marketing experience. I work from Bangladesh with clients in the US, UK, Australia and Europe.</p>
+      <p>I like clear numbers, honest advice and work that is finished on time. The person you talk to is the person who works on your ads.</p>
+      <div class="btns"><a class="btn btn--ghost" href="/about/">More about me</a></div>
     </div>
   </div>
 </section>
 
 <section class="sec check">
-  <div class="wrap split">
-    <div><h2>Check your website, free</h2><p>Get a report in seconds. It shows if your calls, forms and sales are counted, and what to fix first.</p></div>
-    <form action="/tracking-checker/" method="get">
-      <label class="sr" for="hc-url">Your website address</label>
-      <input id="hc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
-      <button class="btn" type="submit">Check my website</button>
-    </form>
+  <div class="wrap">
+    <div class="glass check__in reveal">
+      <div><h2>Check your website, free</h2><p>Get a report in seconds. It shows if your calls, forms and sales are counted, and what to fix first.</p></div>
+      <form action="/tracking-checker/" method="get">
+        <label class="sr" for="hc-url">Your website address</label>
+        <input class="field" id="hc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
+        <button class="btn" type="submit">Check my website</button>
+      </form>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="faq">
-  <div class="wrap split">
-    <h2>Before you book</h2>
+  <div class="wrap narrow">
+    <h2 class="reveal">Frequently asked questions</h2>
     {% include faq.html items=page.faqs %}
   </div>
 </section>

@@ -7,6 +7,7 @@ permalink: /industries/
 ---
 <header class="head">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Who I help</span></nav>
     <h1>Who I can help most</h1>
     <p class="lead">I am most useful to businesses that already spend money on ads, or are ready to start, and want to know what they get for it.</p>
   </div>
@@ -16,11 +17,11 @@ permalink: /industries/
     <div><h2>Local service businesses</h2><p>Home services, remodeling, flooring, legal and others that live on calls and booked jobs.</p></div>
     <div>
       <ul class="ticks"><li>Ads aimed at people who want to book, in the areas you serve</li><li>Every call and form matched to the ad that brought it</li><li>A better place on Google Maps</li></ul>
-      <ul class="rows more">{% for i in site.data.industries %}<li><a href="{{ i.url }}"><span class="rows__a">{{ i.name }}</span><span class="rows__b">{{ i.short }}</span></a></li>{% endfor %}</ul>
-    </div>
+          </div>
   </div>
 </section>
-<section class="sec sec--rule">
+<section class="sec"><div class="wrap"><h2 class="reveal">Pages made for your trade</h2>{% include industries-list.html class="cards--4" loc="industries" %}</div></section>
+<section class="sec">
   <div class="wrap split">
     <div><h2>Online shops</h2><p>Shops on Shopify, WooCommerce or Wix that want more sales they can trust in their reports.</p></div>
     <div>
@@ -29,16 +30,16 @@ permalink: /industries/
     </div>
   </div>
 </section>
-<section class="sec sec--rule">
+<section class="sec">
   <div class="wrap split">
     <div><h2>Marketing companies</h2><p>Teams that need someone reliable behind the scenes for ads and tracking.</p></div>
     <ul class="ticks"><li>I work under your name, not mine</li><li>The same clean setup for every client</li><li>Clear notes you can share with your clients</li></ul>
   </div>
 </section>
-<section class="sec sec--rule">
+<section class="sec">
   <div class="wrap split">
     <h2>When I am not the right person</h2>
-    <div class="prose"><ul><li>You want someone to promise a fixed number of leads.</li><li>You do not have a website or an offer yet.</li><li>You are looking for the lowest price.</li><li>You need phone support day and night.</li></ul></div>
+    <ul class="ticks ticks--red"><li>You want someone to promise a fixed number of leads.</li><li>You do not have a website or an offer yet.</li><li>You are looking for the lowest price.</li><li>You need phone support day and night.</li></ul>
   </div>
 </section>
 {% include close.html title="Tell me about your business." loc="industries_cta" %}

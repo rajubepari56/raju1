@@ -5,62 +5,57 @@ layout: default
 {%- capture wa_t -%}{% if page.wa_text %}{{ page.wa_text }}{% else %}Hi Raju, I need help with {{ page.service_name }}{% endif %}{%- endcapture -%}
 <header class="head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ page.parent_url | default: '/services/' }}">{{ page.parent_label | default: "All services" }}</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{{ page.parent_url | default: '/services/' }}">{{ page.parent_label | default: "Services" }}</a> / <span>{{ page.crumb | default: page.service_name }}</span></nav>
     <h1>{{ page.h1 }}</h1>
     <p class="lead">{{ page.outcome }}</p>
     <div class="btns">
-      {% include book.html loc="service_hero" %}
-      {% include whatsapp.html text=wa_t loc="service_hero" service=page.service_name %}
+      {% include whatsapp.html class="magnetic" text=wa_t loc="service_hero" service=page.service_name %}
+      {% include book.html class="btn--ghost" loc="service_hero" %}
     </div>
   </div>
 </header>
 
 <section class="sec">
   <div class="wrap">
-    <h2>What changes for you</h2>
-    <table class="pairs">
-      <thead><tr><th scope="col">Now</th><th scope="col">After my work</th></tr></thead>
-      <tbody>{% for p in page.pairs %}<tr><td>{{ p.now }}</td><td><span>{{ p.after }}</span></td></tr>{% endfor %}</tbody>
-    </table>
+    <h2 class="reveal">What changes for you</h2>
+    <div class="pairs">
+      <div class="card glass reveal"><span class="pill pill--red">Before</span><h3>What happens now</h3><ul class="ticks ticks--red">{% for p in page.pairs %}<li>{{ p.now }}</li>{% endfor %}</ul></div>
+      <div class="card glass reveal"><span class="pill pill--green">After</span><h3>After my work</h3><ul class="ticks">{% for p in page.pairs %}<li>{{ p.after }}</li>{% endfor %}</ul></div>
+    </div>
   </div>
 </section>
 
-<section class="sec sec--rule">
-  <div class="wrap split">
-    <div>
-      <h2>What I do for you</h2>
-      <p>{{ page.timeline }}</p>
-      {% if page.also %}<p class="small">Other names for this work: {{ page.also }}.</p>{% endif %}
-    </div>
-    <ul class="ticks">{% for i in page.included %}<li>{{ i }}</li>{% endfor %}</ul>
+<section class="sec" id="included">
+  <div class="wrap">
+    <h2 class="reveal">What I do for you</h2>
+    <p class="lead reveal">{{ page.timeline }}</p>
+    <ul class="ticks cols-2">{% for i in page.included %}<li class="reveal">{{ i }}</li>{% endfor %}</ul>
+    {% if page.also %}<p class="small more">Other names for this work: {{ page.also }}.</p>{% endif %}
   </div>
 </section>
 
 {% if page.related_cases and page.related_cases.size > 0 %}
-<section class="sec sec--rule">
+<section class="sec">
   <div class="wrap">
-    <h2>Work like this</h2>
-    {% if page.cases_note %}<p class="lead">{{ page.cases_note }}</p>{% endif %}
+    <h2 class="reveal">Work like this</h2>
+    {% if page.cases_note %}<p class="lead reveal">{{ page.cases_note }}</p>{% endif %}
     <div class="cases">{% for cslug in page.related_cases %}{% assign cs = site.case_studies | where: "slug", cslug | first %}{% if cs %}{% include case.html c=cs loc="service_results" %}{% endif %}{% endfor %}</div>
   </div>
 </section>
 {% endif %}
 
-<section class="sec sec--rule">
-  <div class="wrap split">
-    <h2>Questions people ask</h2>
+<section class="sec">
+  <div class="wrap narrow">
+    <h2 class="reveal">Questions people ask</h2>
     {% include faq.html items=page.faqs %}
   </div>
 </section>
 
 {% if page.related %}
-<section class="sec sec--rule">
+<section class="sec">
   <div class="wrap">
-    <h2>Works well with</h2>
-    <ul class="rows">
-      {% for rs in page.related %}{% assign r = site.data.services | where: "slug", rs | first %}<li><a href="{{ r.url }}"><span class="rows__a">{{ r.plain }}</span><span class="rows__b">{{ r.line }}</span></a></li>
-      {% endfor %}
-    </ul>
+    <h2 class="reveal">Works well with</h2>
+    <div class="cards">{% for rs in page.related %}{% assign rel = site.data.services | where: "slug", rs | first %}{% include card.html url=rel.url name=rel.name title=rel.plain text=rel.line tag=rel.tag color=rel.color loc="service_related" %}{% endfor %}</div>
   </div>
 </section>
 {% endif %}

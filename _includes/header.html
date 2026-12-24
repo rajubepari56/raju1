@@ -1,15 +1,31 @@
+{%- assign S = site.data.settings -%}
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="/">Raju Bepari</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<header class="site-header">
+  <div class="topbar"><div class="wrap topbar__in">
+    <a class="topbar__mail" href="mailto:{{ S.email }}" data-event="email_click" data-link-location="header">{{ S.email }}</a>
+    <ul class="socials socials--top" aria-label="Social profiles">
+      {% for s in S.socials %}{% if s[1] != "" %}<li><a href="{{ s[1] }}" target="_blank" rel="noopener me" data-event="{% if s[0] == 'upwork' %}upwork_click{% else %}social_click{% endif %}" data-platform="{{ s[0] }}" data-link-location="header" aria-label="{{ s[0] | capitalize }}">{% assign pn = s[0] %}{% include icon-social.html name=pn %}</a></li>{% endif %}{% endfor %}
+    </ul>
+  </div></div>
+  <div class="wrap site-header__in">
+    <a class="brand" href="/">{% include logo.html %}<span>Raju Bepari</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/services/"{% if page.url contains "/services/" %} aria-current="page"{% endif %}>Services</a>
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <div class="nav__dd">
+        <a href="/services/"{% if page.url contains "/services/" %} aria-current="page"{% endif %}>Services</a>
+        <button class="nav__dd-btn" type="button" aria-expanded="false" aria-label="Show services list"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul class="nav__menu">{% for s in site.data.services %}<li><a href="{{ s.url }}"{% if page.url == s.url %} aria-current="page"{% endif %}>{{ s.name }}</a></li>{% endfor %}</ul>
+      </div>
+      <div class="nav__dd">
+        <button class="nav__dd-btn nav__dd-btn--text" type="button" aria-expanded="false">Industries <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul class="nav__menu">{% for i in site.data.industries %}<li><a href="{{ i.url }}"{% if page.url == i.url %} aria-current="page"{% endif %}>{{ i.name }}</a></li>{% endfor %}<li><a href="/industries/">All business types</a></li></ul>
+      </div>
       <a href="/results/"{% if page.url contains "/results/" %} aria-current="page"{% endif %}>Results</a>
       <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
       <a href="/insights/"{% if page.url == "/insights/" or page.layout == "post" %} aria-current="page"{% endif %}>Blog</a>
       <a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
-      {% include book.html class="btn--sm" label="Book a free call" loc="header" %}
+      {% include whatsapp.html class="btn--sm magnetic" label="WhatsApp Me" loc="header" %}
     </nav>
   </div>
 </header>

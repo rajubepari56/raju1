@@ -9,40 +9,39 @@ permalink: /about/
 <header class="head">
   <div class="wrap split">
     <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
       <h1>I'm Raju. I work on your ads myself.</h1>
       <p class="lead">I have {{ S.experience }} of hands-on digital marketing experience, with clients in the US, UK, Australia and Europe.</p>
-      <div class="btns">{% include book.html loc="about_hero" %}</div>
+      <div class="btns">{% include whatsapp.html class="magnetic" loc="about_hero" %}{% include book.html class="btn--ghost" loc="about_hero" %}</div>
     </div>
-    {% include reveal-photo.html first=true %}
+    {% include reveal-photo.html first=true ring=true hint=true %}
   </div>
 </header>
 <section class="sec">
   <div class="wrap split">
-    <h2>Why I do this work</h2>
-    <div class="prose">
+    <div class="reveal">
+      <h2>Why I do this work</h2>
       <p>I kept seeing the same problem. Business owners were spending money on ads and making decisions from numbers that were wrong.</p>
       <p>So I learned how to fix the numbers first. Once you can see what really brings customers, it is much easier to make the ads better.</p>
       <p>Today I work with local service businesses, online shops and marketing companies.</p>
     </div>
+    <div class="reveal">
+      <h2>What you can expect from me</h2>
+      <ul class="ticks">
+        <li>You talk to the person who does the work.</li>
+        <li>You see the price before anything starts.</li>
+        <li>You get dates, and I tell you early if something changes.</li>
+        <li>I test my work before I hand it over.</li>
+        <li>If you do not need a service, I tell you.</li>
+      </ul>
+    </div>
   </div>
 </section>
-<section class="sec sec--rule">
+<section class="sec">
   <div class="wrap split">
-    <h2>What you can expect from me</h2>
-    <ul class="ticks">
-      <li>You talk to the person who does the work.</li>
-      <li>You see the price before anything starts.</li>
-      <li>You get dates, and I tell you early if something changes.</li>
-      <li>I test my work before I hand it over.</li>
-      <li>If you do not need a service, I tell you.</li>
-    </ul>
-  </div>
-</section>
-<section class="sec sec--rule">
-  <div class="wrap split">
-    <h2>Working hours</h2>
-    <div class="prose"><p>I live in Bangladesh ({{ S.timezone | split: " " | first }}). A US morning is my evening, and I share part of the day with the UK, Europe and Australia. We book calls at a time that works for you.</p>
-    <p>You can also find me on <a href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="about">Upwork</a> and <a href="{{ S.socials.linkedin }}" target="_blank" rel="noopener me" data-event="social_click" data-platform="linkedin" data-link-location="about">LinkedIn</a>.</p></div>
+    <div class="reveal"><h2>Working hours</h2><p>I live in Bangladesh ({{ S.timezone | split: " " | first }}). A US morning is my evening, and I share part of the day with the UK, Europe and Australia. We book calls at a time that works for you.</p></div>
+    <div class="reveal"><h2>Find me online</h2><p>See my work history and reviews, or say hello.</p>
+      <ul class="socials" aria-label="My profiles">{% for s in S.socials %}{% if s[1] != "" %}<li><a href="{{ s[1] }}" target="_blank" rel="noopener me" data-event="{% if s[0] == 'upwork' %}upwork_click{% else %}social_click{% endif %}" data-platform="{{ s[0] }}" data-link-location="about" aria-label="{{ s[0] | capitalize }}">{% assign pn = s[0] %}{% include icon-social.html name=pn %}</a></li>{% endif %}{% endfor %}</ul></div>
   </div>
 </section>
 {% include close.html title="Let's talk about your ads." loc="about_cta" %}

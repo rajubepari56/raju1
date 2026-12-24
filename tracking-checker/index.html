@@ -7,6 +7,7 @@ permalink: /tracking-checker/
 ---
 <header class="head">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Free website check</span></nav>
     <h1>Is your website counting your leads and sales?</h1>
     <p class="lead">Enter your address. You get a report that shows which calls, forms and sales are counted, what is missing, and what to fix first.</p>
     <form class="tcf" id="tc-form" action="/tracking-checker/" method="get" novalidate data-checker="tc" data-api="{{ site.data.settings.check_api | default: '/api/scan' }}" data-wa="{{ site.data.settings.whatsapp }}" data-book="{{ site.data.settings.booking_url }}">
@@ -15,7 +16,7 @@ permalink: /tracking-checker/
         <label class="tcf__opt"><input type="radio" name="type" value="store"><span>I sell online</span></label>
       </fieldset>
       <label class="sr" for="tc-url">Your website address</label>
-      <input class="tcf__in" id="tc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
+      <input class="tcf__in field" id="tc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
       <button class="btn" type="submit">Get my report</button>
       <p class="tcf__err" id="tc-err" role="alert" hidden></p>
     </form>

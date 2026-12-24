@@ -8,34 +8,29 @@ permalink: /results/
 {% assign cases = site.case_studies | sort: "order" %}
 <header class="head">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Results</span></nav>
     <h1>Real accounts, real numbers</h1>
     <p class="lead">Every number here comes from a real ad account or from the client's own reports. I keep client names private. Results are different for every business and are never guaranteed.</p>
   </div>
 </header>
 <section class="sec" id="case-studies">
   <div class="wrap">
-    <h2 class="sr">Case studies</h2>
+    <h2 class="reveal">Case studies</h2>
     <div class="cases">{% for c in cases %}{% include case.html c=c loc="results_list" %}{% endfor %}</div>
   </div>
 </section>
-<section class="sec sec--rule" id="snapshots">
+<section class="sec" id="snapshots">
   <div class="wrap">
     <h2>One month in {{ site.data.snapshots.items.size }} accounts</h2>
-    <p class="lead">July 1 to 31, 2026. Open a line to see the screenshot. A "conversion" is an action the business cares about, such as a call, a form or a sale, so it is different in each account.</p>
-    <div class="proof">
-      {% for s in site.data.snapshots.items %}<details{% if forloop.first %} open{% endif %}>
-        <summary><b>{{ s.headline }}</b><span>{% for st in s.stats %}{{ st.label }}: {{ st.value }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span></summary>
-        <img src="{{ s.img }}" width="1280" height="476" loading="lazy" alt="{{ s.alt | escape }}">
-      </details>
-      {% endfor %}
-    </div>
+    <p class="lead">July 1 to 31, 2026. A "conversion" is an action the business cares about, such as a call, a form or a sale, so it is different in each account.</p>
+    <div class="snaps">{% for s in site.data.snapshots.items %}<figure class="snap reveal"><img src="{{ s.img }}" width="1280" height="476" loading="lazy" alt="{{ s.alt | escape }}"><figcaption><strong>{{ s.headline }}</strong><dl>{% for st in s.stats %}<div><dt>{{ st.label }}</dt><dd>{{ st.value }}</dd></div>{% endfor %}</dl></figcaption></figure>{% endfor %}</div>
   </div>
 </section>
-<section class="sec sec--rule" id="reviews">
+<section class="sec" id="reviews">
   <div class="wrap">
     <h2>What clients wrote about me</h2>
     <p class="lead">Copied exactly as written on Upwork. Some clients came back for a second or third project. <a href="{{ site.data.settings.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="results">See my Upwork profile</a></p>
-    <div class="reviews reviews--all">{% for r in site.data.reviews.items %}{% include review.html r=r %}{% endfor %}</div>
+    <div class="quotes quotes--all">{% for r in site.data.reviews.items %}{% include review.html r=r %}{% endfor %}</div>
   </div>
 </section>
 {% include close.html title="Want to see what is possible for you?" loc="results" %}

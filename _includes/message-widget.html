@@ -1,0 +1,25 @@
+{%- assign S = site.data.settings -%}
+{%- assign svc = page.service_name | default: "my ads" -%}
+{%- capture wa_text -%}Hi Raju, I found your website and need help with {{ svc }}{%- endcapture -%}
+<div class="msgw" id="msgw">
+  <div class="msgw__panel" id="msgw-panel" role="dialog" aria-label="Message Raju" aria-modal="false" hidden>
+    <div class="msgw__head">
+      <div><strong>Message me</strong><span>Pick the app you like. I reply to you myself.</span></div>
+      <button type="button" class="msgw__close" aria-label="Close message options">&times;</button>
+    </div>
+    <ul class="msgw__list">
+      <li><a class="msgw__item msgw__item--wa" href="{% include wa.html text=wa_text %}" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="chat_widget" data-service="{{ svc }}">{% include icon-wa.html %}<span>WhatsApp<small>The fastest way</small></span></a></li>
+      <li><a class="msgw__item" href="mailto:{{ S.email }}?subject={{ svc | uri_escape | replace: "&", "%26" }}" data-event="email_click" data-link-location="chat_widget"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.6 2L12 12.6 19.4 7zM4 8.4V17h16V8.4l-8 5.8z"/></svg><span>Email<small>{{ S.email }}</small></span></a></li>
+      <li><a class="msgw__item" href="/contact/" data-event="cta_click" data-cta-text="Chat widget: contact form" data-link-location="chat_widget"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H8l-4 4V4a1 1 0 0 1 1-1zm3 5v2h10V8zm0 4v2h7v-2z"/></svg><span>Contact form<small>Send details and your budget</small></span></a></li>
+      <li><a class="msgw__item" href="https://m.me/rajubepari0" target="_blank" rel="noopener" data-event="social_click" data-platform="messenger" data-link-location="chat_widget">{% assign pn = 'facebook' %}{% include icon-social.html name=pn %}<span>Messenger<small>Facebook</small></span></a></li>
+      <li><a class="msgw__item" href="https://ig.me/m/rajubepari0" target="_blank" rel="noopener" data-event="social_click" data-platform="instagram" data-link-location="chat_widget">{% assign pn = 'instagram' %}{% include icon-social.html name=pn %}<span>Instagram<small>Direct message</small></span></a></li>
+      <li><a class="msgw__item" href="{{ S.socials.linkedin }}" target="_blank" rel="noopener me" data-event="social_click" data-platform="linkedin" data-link-location="chat_widget">{% assign pn = 'linkedin' %}{% include icon-social.html name=pn %}<span>LinkedIn<small>Open my profile, then Message</small></span></a></li>
+      <li><a class="msgw__item" href="{{ S.socials.x }}" target="_blank" rel="noopener me" data-event="social_click" data-platform="x" data-link-location="chat_widget">{% assign pn = 'x' %}{% include icon-social.html name=pn %}<span>X (Twitter)<small>@Raju_seo_</small></span></a></li>
+      <li><a class="msgw__item" href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="chat_widget">{% assign pn = 'upwork' %}{% include icon-social.html name=pn %}<span>Upwork<small>Hire me with protection</small></span></a></li>
+    </ul>
+  </div>
+  <button type="button" class="msgw__btn" id="msgw-btn" aria-label="Message me" aria-expanded="false" aria-controls="msgw-panel" data-event="cta_click" data-cta-text="Open message widget" data-link-location="floating">
+    <svg class="ico msgw__ico" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H8l-4 4V4a1 1 0 0 1 1-1z"/></svg>
+    <span class="msgw__label">Message me</span>
+  </button>
+</div>

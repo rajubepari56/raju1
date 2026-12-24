@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.className = "js";</script>
+  <script>(function(e){e.className="js";try{if(!sessionStorage.getItem("rb_pl")){e.className+=" has-preloader";sessionStorage.setItem("rb_pl","1")}}catch(x){}})(document.documentElement);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#0A0B1E">
   {% if site.data.settings.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.data.settings.google_site_verification }}">{% endif %}
   {% include gtm-head.html %}
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
   {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {%- assign page_title = page.meta_title | default: page.title -%}{%- capture full_title -%}{{ page_title }} | {{ site.title }}{%- endcapture -%}
@@ -17,8 +18,9 @@
   {% seo title=false %}
   {% include schema.html %}
 </head>
-<body>
+<body{% if page.url == "/" %} class="home"{% endif %}>
   {% include gtm-body.html %}
+  <div id="preloader" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="pl-ring" cx="24" cy="24" r="21" pathLength="132"/><circle class="pl-ring" cx="24" cy="24" r="21" pathLength="132" style="stroke-dashoffset:-33"/><circle class="pl-ring" cx="24" cy="24" r="21" pathLength="132" style="stroke-dashoffset:-66"/><circle class="pl-ring" cx="24" cy="24" r="21" pathLength="132" style="stroke-dashoffset:-99"/><text class="pl-txt" x="24" y="30.5" text-anchor="middle">RB</text></svg></div>
   {% include header.html %}
   <main id="main">
     {{ content }}
@@ -27,6 +29,7 @@
   {% include consent-banner.html %}
   <script src="/assets/js/activity.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  {% if page.url == "/" %}<script src="/assets/js/home.js" defer></script>{% endif %}
   {% if page.url == "/" or page.url == "/about/" %}<script src="/assets/js/effects.js" defer></script>{% endif %}
   {% if page.url == "/tracking-checker/" %}<script src="/assets/js/checker.js" defer></script>{% endif %}
 </body>

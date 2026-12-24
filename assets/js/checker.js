@@ -39,8 +39,8 @@
       var top = j.checks.filter(function (c) { return c.status === 'bad'; }).slice(0, 3).map(function (c) { return '- ' + c.title; }).join('\n');
       var msg = 'Hi Raju, I checked ' + name + ' on your website.' + (j.score == null ? '' : ' It got ' + j.score + ' out of 100.') + (top ? '\n' + top : '') + '\nCan you help me fix it?';
       h += '<div class="rep__cta"><p><b>Want me to fix this for you?</b> Send me this report. I will look at it myself and tell you the first step.</p><div class="btns">' +
-        '<a class="btn" href="https://wa.me/' + esc(WA) + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="tracker_result" data-service="Website check">Send this report on WhatsApp</a>' +
-        '<a class="btn btn--line" href="' + esc(BOOK || '/contact/') + '" target="_blank" rel="noopener" data-event="booking_click" data-link-location="tracker_result">Book a free 30-minute call</a></div></div>';
+        '<a class="btn btn--wa" href="https://wa.me/' + esc(WA) + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="tracker_result" data-service="Website check">Send this report on WhatsApp</a>' +
+        '<a class="btn btn--ghost" href="' + esc(BOOK || '/contact/') + '" target="_blank" rel="noopener" data-event="booking_click" data-link-location="tracker_result">Book a free 30-minute call</a></div></div>';
     }
     return h;
   }

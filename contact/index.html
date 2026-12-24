@@ -8,13 +8,14 @@ permalink: /contact/
 {% assign S = site.data.settings %}
 <header class="head">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Contact</span></nav>
     <h1>Tell me what you need</h1>
     <p class="lead">I read every message myself and reply to you directly. If you want a faster answer, message me on WhatsApp.</p>
   </div>
 </header>
 <section class="sec">
   <div class="wrap contact">
-    <div>
+    <div class="glass">
       <form id="contact-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-mail="{{ S.email }}" data-wa="{{ S.whatsapp }}" novalidate>
         <input type="hidden" name="form-name" value="contact">
         <input type="hidden" name="source" id="f-source" value="">
@@ -56,10 +57,10 @@ permalink: /contact/
       <noscript><p class="form-summary">This form needs JavaScript. Please email <a href="mailto:{{ S.email }}">{{ S.email }}</a> instead.</p></noscript>
     </div>
     <aside aria-label="Other ways to reach me">
-      <div><h2>WhatsApp</h2><p>The fastest way to reach me.</p>{% include whatsapp.html label="Open WhatsApp" loc="contact_side" %}</div>
-      {% if S.booking_url != "" %}<div><h2>Free 30-minute call</h2><p>Pick a time that works for you.</p>{% include book.html label="Pick a time" class="btn--line" loc="contact_side" %}</div>{% endif %}
-      <div><h2>Email</h2><p><a href="mailto:{{ S.email }}" data-event="email_click" data-link-location="contact">{{ S.email }}</a></p></div>
-      <div><h2>Upwork</h2><p>Want a protected contract? <a href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="contact">Hire me on Upwork</a></p></div>
+      <div class="glass"><h2>WhatsApp</h2><p>The fastest way to reach me.</p>{% include whatsapp.html label="Open WhatsApp" loc="contact_side" %}</div>
+      {% if S.booking_url != "" %}<div class="glass"><h2>Free 30-minute call</h2><p>Pick a time that works for you.</p>{% include book.html label="Pick a time" class="btn--ghost" loc="contact_side" %}</div>{% endif %}
+      <div class="glass"><h2>Email</h2><p><a href="mailto:{{ S.email }}" data-event="email_click" data-link-location="contact">{{ S.email }}</a></p></div>
+      <div class="glass"><h2>Upwork</h2><p>Want a protected contract? <a href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="contact">Hire me on Upwork</a></p></div>
     </aside>
   </div>
 </section>

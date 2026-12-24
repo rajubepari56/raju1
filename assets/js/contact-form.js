@@ -109,7 +109,7 @@
     summary.className = 'form-summary form-summary--next'; summary.textContent = '';
     var p = document.createElement('p'), row = document.createElement('div'); row.className = 'btns';
     p.textContent = 'One last step. Your message is ready, but it is not sent yet. Open it and press send.';
-    links.forEach(function (l, i) { var a = document.createElement('a'); a.className = 'btn' + (i ? ' btn--line' : ''); a.href = l[1]; if (l[0] === 'WhatsApp') { a.target = '_blank'; a.rel = 'noopener'; } a.textContent = 'Send by ' + l[0]; row.appendChild(a); });
+    links.forEach(function (l, i) { var a = document.createElement('a'); a.className = 'btn' + (i ? ' btn--ghost' : l[0] === 'WhatsApp' ? ' btn--wa' : ''); a.href = l[1]; if (l[0] === 'WhatsApp') { a.target = '_blank'; a.rel = 'noopener'; } a.textContent = 'Send by ' + l[0]; row.appendChild(a); });
     summary.appendChild(p); summary.appendChild(row); summary.hidden = false; summary.focus();
     summary.scrollIntoView({ block: 'center' });
   }

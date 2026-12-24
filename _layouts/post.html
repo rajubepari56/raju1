@@ -4,7 +4,7 @@ layout: default
 <article>
   <header class="head head--post">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/insights/">All articles</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Blog</a>{% if page.category %} / <span>{{ page.category }}</span>{% endif %}</nav>
       <h1>{{ page.h1 | default: page.title }}</h1>
       <p class="lead">{{ page.description }}</p>
       <p class="small">By {{ page.author | default: "Raju Bepari" }}, <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>. {{ content | number_of_words | divided_by: 200 | plus: 1 }} minute read.</p>
@@ -13,14 +13,14 @@ layout: default
   <div class="wrap"><div class="prose prose--post">{{ content }}</div></div>
 </article>
 {% if page.services %}
-<section class="sec sec--rule"><div class="wrap">
+<section class="sec"><div class="wrap">
   <h2>I can do this for you</h2>
-  <ul class="rows">{% for slug in page.services %}{% assign r = site.data.services | where: "slug", slug | first %}{% if r %}<li><a href="{{ r.url }}"><span class="rows__a">{{ r.plain }}</span><span class="rows__b">{{ r.line }}</span></a></li>{% endif %}{% endfor %}</ul>
+  <div class="cards">{% for slug in page.services %}{% assign rel = site.data.services | where: "slug", slug | first %}{% if rel %}{% include card.html url=rel.url name=rel.name title=rel.plain text=rel.line tag=rel.tag color=rel.color loc="blog_services" %}{% endif %}{% endfor %}</div>
 </div></section>
 {% endif %}
 {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
-<section class="sec sec--rule"><div class="wrap">
+<section class="sec"><div class="wrap">
   <h2>Read next</h2>
-  <ul class="rows">{% for p in others limit:3 %}<li><a href="{{ p.url }}"><span class="rows__a">{{ p.title }}</span><span class="rows__b">{{ p.description }}</span></a></li>{% endfor %}</ul>
+  <div class="cards">{% for p in others limit:3 %}{% include card.html url=p.url title=p.title text=p.description tag=p.category %}{% endfor %}</div>
 </div></section>
 {% include close.html title="Want help with this?" loc="blog_post" %}

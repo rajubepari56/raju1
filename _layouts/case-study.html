@@ -5,47 +5,41 @@ layout: default
 <article>
 <header class="head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/results/">All results</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/results/">Results</a> / <span>{{ c.industry }}</span></nav>
     <h1>{{ c.title }}</h1>
     <p class="lead">{{ c.summary }}</p>
     <p class="small">{{ c.industry }}, {{ c.country }}. {{ c.timeframe }}. {% if c.name_permission and c.client_name != "" %}Client: {{ c.client_name }}.{% else %}Client name kept private.{% endif %}</p>
   </div>
 </header>
 
-<section class="figs" aria-label="Results in numbers">
-  <dl class="wrap">
-    {% for m in c.metrics %}<div><dt>{{ m.label }}</dt><dd>{{ m.value }}{% if m.before and m.before != "" %} <small>was {{ m.before }}</small>{% endif %}</dd>{% if m.note and m.note != "" %}<dd class="figs__n">{{ m.note }}</dd>{% endif %}</div>{% endfor %}
-  </dl>
-</section>
-
 <section class="sec">
-  <div class="wrap split">
-    <h2>The problem</h2>
-    <div class="prose"><p>{{ c.challenge }}</p>{% if c.baseline and c.baseline != "" %}<p>{{ c.baseline }}</p>{% endif %}</div>
+  <div class="wrap">
+    <h2 class="reveal">The results in numbers</h2>
+    <dl class="stats">{% for m in c.metrics %}<div class="stat glass reveal"><dt>{{ m.label }}</dt><dd>{{ m.value }}{% if m.before and m.before != "" %} <small>was {{ m.before }}</small>{% endif %}</dd>{% if m.note and m.note != "" %}<dd class="stat__n">{{ m.note }}</dd>{% endif %}</div>{% endfor %}</dl>
   </div>
 </section>
-<section class="sec sec--rule">
+<section class="sec">
   <div class="wrap split">
-    <h2>What I did</h2>
-    <ul class="ticks">{% for w in c.work %}<li>{{ w }}</li>{% endfor %}</ul>
+    <div class="reveal"><h2>The problem</h2><p>{{ c.challenge }}</p>{% if c.baseline and c.baseline != "" %}<p>{{ c.baseline }}</p>{% endif %}</div>
+    <div class="reveal"><h2>What I did</h2><ul class="ticks">{% for w in c.work %}<li>{{ w }}</li>{% endfor %}</ul></div>
   </div>
 </section>
 
 {% if c.screens and c.screens.size > 0 %}
-<section class="sec sec--rule">
+<section class="sec">
   <div class="wrap">
     <h2>{{ c.screens_title | default: "Screenshots from the account" }}</h2>
     {% if c.screens_note %}<p class="lead">{{ c.screens_note }}</p>{% endif %}
-    <div class="shots">{% for s in c.screens %}<figure><img src="{{ s.img }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" alt="{{ s.alt | escape }}"><figcaption>{{ s.cap }}</figcaption></figure>{% endfor %}</div>
+    <div class="snaps">{% for s in c.screens %}<figure class="snap reveal"><img src="{{ s.img }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" alt="{{ s.alt | escape }}"><figcaption>{{ s.cap }}</figcaption></figure>{% endfor %}</div>
   </div>
 </section>
 {% endif %}
 {% if c.quote and c.quote.text %}
-<section class="sec sec--rule"><div class="wrap">
+<section class="sec"><div class="wrap">
   <figure class="review review--big"><blockquote><p>{{ c.quote.text }}</p></blockquote><figcaption>{{ c.quote.who }}. {{ c.quote.source }}</figcaption></figure>
 </div></section>
 {% endif %}
-{% if c.data_note and c.data_note != "" %}<div class="wrap"><p class="small note">{{ c.data_note }} Results are different for every business and are never guaranteed.</p></div>{% endif %}
+{% if c.data_note and c.data_note != "" %}<div class="wrap"><p class="small" style="padding-block:28px">{{ c.data_note }} Results are different for every business and are never guaranteed.</p></div>{% endif %}
 </article>
 {{ content }}
 {% include close.html title="Want me to look at your ads?" loc="case_study" %}

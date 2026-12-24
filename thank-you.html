@@ -11,7 +11,7 @@ sitemap: false
   <div class="wrap">
     <h1>Thank you. I have your message.</h1>
     <p class="lead">I read every message myself{% if site.data.settings.reply_time != "" %} and usually reply within {{ site.data.settings.reply_time }}{% endif %}. Next, I look at your website and reply to you with my first thoughts or a question.</p>
-    <div class="btns">{% include book.html label="Book a call now" loc="thank_you_booking" %}{% include whatsapp.html text="Hi Raju, I just sent the contact form on your website" loc="thank_you" service="Thank you page" %}</div>
+    <div class="btns">{% include whatsapp.html text="Hi Raju, I just sent the contact form on your website" loc="thank_you" service="Thank you page" %}{% include book.html class="btn--ghost" label="Book a call now" loc="thank_you_booking" %}</div>
   </div>
 </header>
 <section class="sec"><div class="wrap prose">

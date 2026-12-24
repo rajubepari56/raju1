@@ -12,29 +12,30 @@ faqs:
 ---
 <header class="head">
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>How I work</span></nav>
     <h1>How a project with me runs</h1>
     <p class="lead">Five simple steps, and one person from start to finish.</p>
   </div>
 </header>
 <section class="sec">
-  <div class="wrap split">
-    <h2>The steps</h2>
+  <div class="wrap">
+    <h2 class="reveal">The steps</h2>
     <ol class="steps">
-      <li><h3>Check</h3><p>I look at your ads, your website and your reports. I tell you what works and what does not.</p></li>
-      <li><h3>Plan</h3><p>We agree on the goal, the work, the time and the price.</p></li>
-      <li><h3>Work</h3><p>I make the changes myself, without putting your live data at risk.</p></li>
-      <li><h3>Test</h3><p>I compare the new numbers with your real leads and sales.</p></li>
-      <li><h3>Report</h3><p>You get the results in plain English and a clear next step.</p></li>
+      <li class="reveal"><h3>Check</h3><p>I look at your ads, your website and your reports. I tell you what works and what does not.</p></li>
+      <li class="reveal"><h3>Plan</h3><p>We agree on the goal, the work, the time and the price.</p></li>
+      <li class="reveal"><h3>Work</h3><p>I make the changes myself, without putting your live data at risk.</p></li>
+      <li class="reveal"><h3>Test</h3><p>I compare the new numbers with your real leads and sales.</p></li>
+      <li class="reveal"><h3>Report</h3><p>You get the results in plain English and a clear next step.</p></li>
     </ol>
   </div>
 </section>
-<section class="sec sec--rule">
-  <div class="wrap split">
-    <h2>What I need from you</h2>
-    <ul class="ticks"><li>A clear goal, such as more calls or more sales</li><li>Access to the accounts we will work on</li><li>Your real number of leads or orders, to compare</li><li>One person who can say yes to changes</li></ul>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="reveal">What I need from you</h2>
+    <ul class="ticks cols-2"><li>A clear goal, such as more calls or more sales</li><li>Access to the accounts we will work on</li><li>Your real number of leads or orders, to compare</li><li>One person who can say yes to changes</li></ul>
   </div>
 </section>
-<section class="sec sec--rule">
-  <div class="wrap split"><h2>Questions people ask</h2>{% include faq.html items=page.faqs %}</div>
+<section class="sec">
+  <div class="wrap narrow"><h2 class="reveal">Questions people ask</h2>{% include faq.html items=page.faqs %}</div>
 </section>
 {% include close.html title="Step one is a free call." loc="process_cta" %}

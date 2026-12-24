@@ -1,0 +1,3 @@
+<div class="cards {{ include.class }}">
+  {% for i in site.data.industries %}{% if i.type == "seo" %}{% assign itag = "Local SEO" %}{% assign icol = "green" %}{% else %}{% assign itag = "Google Ads" %}{% assign icol = "blue" %}{% endif %}{% include card.html url=i.url title=i.name text=i.short tag=itag color=icol loc=include.loc %}{% endfor %}
+</div>
