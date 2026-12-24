@@ -1,6 +1,17 @@
 /* Puts every message from the website contact form into the "Leads" tab of this Google Sheet.
    Paste it in the Sheet: Extensions > Apps Script. Then choose "start" at the top and press Run, one time only.
-   After that it checks Gmail every 10 minutes by itself. It only reads emails called "Website enquiry from ...". */
+   After that it checks Gmail every 5 minutes by itself. It only reads emails called "Website enquiry from ...".
+   It also sends each new lead one automatic reply. To stop the replies, change true to false below and press Save. */
+
+var AUTO_REPLY = true;
+var REPLY_SUBJECT = 'Thank you for your message';
+var REPLY = 'Hi {name},\n\n' +
+  'Thank you for getting in touch. Your message has reached me.\n\n' +
+  'I read every message personally. Next, I will look at your website and reply {where} with my first thoughts or a question.\n\n' +
+  'If you would like to talk sooner, pick a time for a free 30-minute call:\nhttps://calendly.com/rajubepari/30min\n\n' +
+  'Or message me on WhatsApp:\nhttps://wa.me/8801710992866\n\n' +
+  'Best regards,\nRaju Bepari\nGoogle Ads and tracking specialist\nhttps://rajubepari56.github.io/raju1/\n\n' +
+  'This is an automatic reply to the contact form on my website. If you did not send a message, you can ignore this email.';
 
 var TAB = 'Leads';
 var FIND = 'in:anywhere -in:trash -from:me newer_than:30d subject:"Website enquiry from"';
@@ -11,7 +22,7 @@ var OTHER = ['Agreed to be contacted'];
 
 function start() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'saveLeads') ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('saveLeads').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('saveLeads').timeBased().everyMinutes(5).create();
   var n = saveLeads();
   SpreadsheetApp.getActive().toast(n + ' lead(s) added. New leads will now come in by themselves.', 'Ready', 15);
 }
@@ -30,14 +41,33 @@ function saveLeads() {
     });
     fresh.sort(function (a, b) { return a.getDate() - b.getDate(); });
     var sheet = SpreadsheetApp.getActive().getSheetByName(TAB) || SpreadsheetApp.getActive().getSheets()[0];
+    if (fresh.length && sheet.getRange(1, 16).getValue() === '') sheet.getRange(1, 16).setValue('Auto reply');
     fresh.forEach(function (m) {
       var row = toRow(readLead(m.getBody(), m.getPlainBody()), m.getSubject(), m.getReplyTo(), m.getPlainBody());
       row[0] = m.getDate(); row[14] = m.getThread().getPermalink();
-      sheet.getRange(firstEmptyRow(sheet), 1, 1, row.length).setValues([row]);
+      var at = firstEmptyRow(sheet), to = row[3]; sheet.getRange(at, 1, 1, row.length).setValues([row]);
       done.push(m.getId()); store.setProperty('done', JSON.stringify(done.slice(-300)));                    // saved one by one, so nothing is added twice
+      sheet.getRange(at, 16).setValue(reply(m, to, row[2], row[10], store));
     });
     return fresh.length;
   } finally { lock.releaseLock(); }
+}
+
+/* One automatic reply for a new lead. The limits stop anyone from using the form to send emails to strangers. */
+function reply(m, to, name, by, store) {
+  if (!AUTO_REPLY) return 'Off';
+  var now = Date.now(), DAY = 864e5, sent = JSON.parse(store.getProperty('replied') || '{}'), today = 0, key = String(to).toLowerCase();
+  if (!/^[^\s@,;<>"']{1,64}@[^\s@,;<>"']+\.[a-z]{2,}$/i.test(to)) return 'No valid email';
+  if (now - m.getDate() > 2 * 36e5) return 'Not sent (older message)';
+  if (m.getThread().isInSpam()) return 'Not sent (in Spam)';
+  Object.keys(sent).forEach(function (k) { if (now - sent[k] > 7 * DAY) delete sent[k]; else if (now - sent[k] < DAY) today++; });
+  if (sent[key]) return 'Already sent this week';
+  if (today >= 30) return 'Not sent (30 a day limit)';
+  var first = String(name || '').trim().split(/\s+/)[0]; if (!/^[^\d\W_][^\s\d:\/.@<>]{0,24}$/.test(first) && !/^[\u00C0-\uFFFF]{2,25}$/.test(first)) first = 'there';
+  var body = REPLY.replace('{name}', first).replace('{where}', by === 'WhatsApp' ? 'on WhatsApp' : 'by email');
+  try { GmailApp.sendEmail(to, REPLY_SUBJECT, body, { name: 'Raju Bepari' }); } catch (e) { return 'Not sent: ' + String(e).slice(0, 80); }
+  sent[key] = now; store.setProperty('replied', JSON.stringify(sent));
+  return 'Sent';
 }
 
 function firstEmptyRow(sheet) {
