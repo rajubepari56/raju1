@@ -4,6 +4,7 @@ seo:
 title: How a Sydney café more than doubled its store visits from Google Ads
 meta_title: 'Google Ads Case Study: Sydney Café Store Visits'
 description: 'Google Ads case study: a Sydney café went from 441 to 970 store visits a month in two months. Ad spend rose 17% and each visit cost 47% less.'
+image: /assets/images/cafe-share.jpg
 order: 2
 industry: Café
 country: Australia
