@@ -65,7 +65,11 @@
     var p = path(), h = (given && at !== 'url' ? ['url'] : []).concat(p.filter(function (q) { return q !== at && seen[q]; })).map(function (q) { var t = told(q); return t ? '<li><button type="button" data-to="' + q + '" title="Change this answer"><span>' + esc(t) + '</span><span class="sr">, change this answer</span></button></li>' : ''; }).join('');
     log.innerHTML = h; log.hidden = !h;
   }
+  /* the second question speaks about their kind of business */
+  var OFFER = { service: ['Which service do you offer, and in which area?', 'Type your service and your city or area'], store: ['What do you sell, and where do you ship?', 'Type your products and where you ship'], pro: ['What do you help your clients with, and where?', 'Type your main service and your city'], food: ['What do you serve, and where are you?', 'Type your kind of food and your city'] };
+  function fit() { var o = OFFER[picked('biz')[0]]; if (o) { d.getElementById('wz-what-q').textContent = o[0]; F.what.placeholder = o[1]; } }
   function go(q, quiet) {
+    if (q === 'what') fit();
     at = q; order.forEach(function (k) { steps[k].hidden = k !== q; }); say('');
     var p = path(), i = p.indexOf(q); back.hidden = i < 1; num.textContent = 'Question ' + (i + 1) + ' of ' + p.length; bar.style.width = (i + 1) / p.length * 100 + '%';
     label(); drawLog(); if (quiet) return;

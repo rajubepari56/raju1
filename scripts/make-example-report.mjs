@@ -7,5 +7,5 @@ const r = analyze({ type: "leads", url: "https://example.com/", status: 200, pag
 const me = { page: "https://example.com/", score: r.score, headline: r.headline, counted: r.counted, found: r.found, checks: r.checks.map((c) => ({ ...c, text: c.text.replace(/G-EXAMPLE001/g, "it").replace("I found it. It counts", "It counts").replace(/AW-000000000 is/, "The Google Ads code is") })), tools: r.tools, pages: r.pages,
   facts: { ...r.ways, reviews: false, offer: true, chat: false, desc: true } };
 const rival = { page: "https://competitor.example/", score: 78, counted: 3, found: 3, checks: [], pages: [], tools: [{ name: "Google Analytics" }, { name: "Google Ads" }, { name: "Meta Pixel" }], facts: { form: true, call: true, booking: false, whatsapp: true, reviews: true, offer: true, chat: true, desc: true } };
-writeFileSync("_includes/example-report.json", JSON.stringify({ me, rivals: [rival], answers: { biz: "service", what: "Kitchen remodeling", ads: ["google", "meta"], pain: "customers" } }));
+writeFileSync("_includes/example-report.json", JSON.stringify({ me, rivals: [rival], answers: { biz: "service", what: "", ads: ["google", "meta"], pain: "customers" } }));
 console.log(r.score, r.headline, r.checks.map((c) => c.status + ": " + c.title + " | " + c.text));
