@@ -1,0 +1,66 @@
+---
+layout: default
+title: "Contact Raju Bepari for a Free Call"
+crumb: Contact
+description: Tell me about your ads or website. I read every message myself and reply on WhatsApp or email.
+permalink: /contact/
+---
+{% assign S = site.data.settings %}
+<header class="head">
+  <div class="wrap">
+    <h1>Tell me what you need</h1>
+    <p class="lead">I read every message myself and reply to you directly. If you want a faster answer, message me on WhatsApp.</p>
+  </div>
+</header>
+<section class="sec">
+  <div class="wrap contact">
+    <div>
+      <form id="contact-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-mail="{{ S.email }}" data-wa="{{ S.whatsapp }}" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="source" id="f-source" value="">
+        <input type="hidden" name="page" id="f-page" value="">
+        <input type="hidden" name="submission_id" id="f-sid" value="">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div id="form-summary" class="form-summary" role="alert" tabindex="-1" hidden></div>
+
+        <div class="f-row">
+          <div class="f"><label for="f-name">Your name <b aria-hidden="true">*</b></label><input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="e-name"><span class="f-err" id="e-name" hidden></span></div>
+          <div class="f"><label for="f-email">Your email <b aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="e-email"><span class="f-err" id="e-email" hidden></span></div>
+        </div>
+        <div class="f"><label for="f-website">Your website <b aria-hidden="true">*</b></label><input id="f-website" name="website" type="text" autocomplete="url" inputmode="url" placeholder="example.com" required maxlength="200" aria-describedby="e-website"><span class="f-err" id="e-website" hidden></span></div>
+        <div class="f-row">
+          <div class="f"><label for="f-btype">What kind of business is it? <b aria-hidden="true">*</b></label>
+            <select id="f-btype" name="business_type" required aria-describedby="e-business_type"><option value="" selected disabled>Choose one</option><option value="Local service business">Local service business</option><option value="Ecommerce">Online shop</option><option value="Agency">Marketing company</option><option value="Other">Something else</option></select><span class="f-err" id="e-business_type" hidden></span></div>
+          <div class="f"><label for="f-service">What do you need help with? <b aria-hidden="true">*</b></label>
+            <select id="f-service" name="service" required aria-describedby="e-service"><option value="" selected disabled>Choose one</option>{% for s in site.data.services %}{% unless s.slug == "ai-search-optimization" %}<option value="{{ s.name | escape }}" data-slug="{{ s.slug }}">{{ s.plain }}</option>{% endunless %}{% endfor %}<option value="Not sure, need an audit" data-slug="audit">I am not sure yet</option></select><span class="f-err" id="e-service" hidden></span></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="f-goal">What do you want most? <b aria-hidden="true">*</b></label>
+            <select id="f-goal" name="goal" required aria-describedby="e-goal"><option value="" selected disabled>Choose one</option><option value="More leads">More calls and leads</option><option value="Higher ROAS">More sales from the same budget</option><option value="Fix tracking">Know which ads work</option><option value="Other">Something else</option></select><span class="f-err" id="e-goal" hidden></span></div>
+          <div class="f"><label for="f-budget">Monthly ad budget <span class="small">(optional)</span></label>
+            <select id="f-budget" name="budget" aria-describedby="e-budget"><option value="" selected>Prefer not to say</option><option>Under $1,000</option><option>$1,000-$5,000</option><option>$5,000-$20,000</option><option>$20,000+</option></select><span class="f-err" id="e-budget" hidden></span></div>
+        </div>
+        <fieldset class="f f-radio"><legend>How should I reply? <b aria-hidden="true">*</b></legend>
+          <label><input type="radio" name="preferred_contact" value="WhatsApp" checked> WhatsApp</label>
+          <label><input type="radio" name="preferred_contact" value="Email"> Email</label>
+        </fieldset>
+        <div class="f" id="phone-wrap"><label for="f-phone">WhatsApp number, with country code <b aria-hidden="true">*</b></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 555 0100" maxlength="30" aria-describedby="e-phone"><span class="f-err" id="e-phone" hidden></span></div>
+        <div class="f"><label for="f-msg">Anything else? <span class="small">(optional)</span></label><textarea id="f-msg" name="message" rows="4" maxlength="3000" placeholder="What do you sell, and what is going wrong?"></textarea></div>
+        <div class="f f-check"><label for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="on" required aria-describedby="e-consent"> <span>I agree that Raju may use these details to reply to me. See the <a href="/privacy-policy/">Privacy Policy</a>. <b aria-hidden="true">*</b></span></label><span class="f-err" id="e-consent" hidden></span></div>
+        <div class="f-actions">
+          <button class="btn" type="submit" id="form-submit"><span class="btn__label">Send my message</span></button>
+          <p id="form-live" class="small" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <noscript><p class="form-summary">This form needs JavaScript. Please email <a href="mailto:{{ S.email }}">{{ S.email }}</a> instead.</p></noscript>
+    </div>
+    <aside aria-label="Other ways to reach me">
+      <div><h2>WhatsApp</h2><p>The fastest way to reach me.</p>{% include whatsapp.html label="Open WhatsApp" loc="contact_side" %}</div>
+      {% if S.booking_url != "" %}<div><h2>Free 30-minute call</h2><p>Pick a time that works for you.</p>{% include book.html label="Pick a time" class="btn--line" loc="contact_side" %}</div>{% endif %}
+      <div><h2>Email</h2><p><a href="mailto:{{ S.email }}" data-event="email_click" data-link-location="contact">{{ S.email }}</a></p></div>
+      <div><h2>Upwork</h2><p>Want a protected contract? <a href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="contact">Hire me on Upwork</a></p></div>
+    </aside>
+  </div>
+</section>
+<script src="/assets/js/contact-form.js" defer></script>

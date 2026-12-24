@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.className = "js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  {% if site.data.settings.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.data.settings.google_site_verification }}">{% endif %}
+  {% include gtm-head.html %}
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {%- assign page_title = page.meta_title | default: page.title -%}{%- capture full_title -%}{{ page_title }} | {{ site.title }}{%- endcapture -%}
+  <title>{% if full_title.size > 60 %}{{ page_title | escape }}{% else %}{{ full_title | escape }}{% endif %}</title>
+  {% seo title=false %}
+  {% include schema.html %}
+</head>
+<body>
+  {% include gtm-body.html %}
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {% include consent-banner.html %}
+  <script src="/assets/js/activity.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+  {% if page.url == "/" or page.url == "/about/" %}<script src="/assets/js/effects.js" defer></script>{% endif %}
+  {% if page.url == "/tracking-checker/" %}<script src="/assets/js/checker.js" defer></script>{% endif %}
+</body>
+</html>

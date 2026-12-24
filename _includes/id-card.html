@@ -1,0 +1,20 @@
+{%- comment -%} My pass, hanging from the header. Visitors can pull it and let go. Effect: /assets/js/effects.js {%- endcomment -%}
+<div class="idc" data-id-card>
+  <div class="idc__stage" data-idc-anchor>
+    <svg class="idc__svg" aria-hidden="true">
+      <path id="idcStrapPath" class="idc__strap" d="" />
+      <text class="idc__straptext"><textPath href="#idcStrapPath">{% for i in (1..6) %}Raju Bepari &#160; Google Ads and tracking &#160; {% endfor %}</textPath></text>
+    </svg>
+    <div class="idc-card" role="img" aria-label="Pass card: Raju Bepari, Google Ads and tracking specialist. You can drag it.">
+      <div class="idc-card__inner">
+        <div class="idc-card__slot"></div>
+        <div class="idc-card__photo"><img src="/assets/images/raju.webp" width="500" height="500" fetchpriority="high" alt="" draggable="false"></div>
+        <p class="idc-card__name">Raju Bepari</p>
+        <p class="idc-card__role"><span>Google Ads and tracking</span></p>
+        <div class="idc-card__holo"></div>
+      </div>
+      <div class="idc-card__clip"></div>
+    </div>
+    <p class="idc__hint" aria-hidden="true">Pull the card and let go</p>
+  </div>
+</div>

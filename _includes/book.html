@@ -1,0 +1,3 @@
+{%- assign b = site.data.settings.booking_url -%}
+{%- if b and b != "" -%}<a class="btn {{ include.class }}" href="{{ b }}" target="_blank" rel="noopener" data-event="booking_click" data-link-location="{{ include.loc }}">{{ include.label | default: "Book a free 30-minute call" }}</a>
+{%- else -%}<a class="btn {{ include.class }}" href="/contact/" data-event="cta_click" data-cta-text="Book a call" data-link-location="{{ include.loc }}">{{ include.label | default: "Book a free 30-minute call" }}</a>{%- endif -%}

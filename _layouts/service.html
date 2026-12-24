@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{%- assign slug = page.form_service -%}{%- unless slug -%}{%- assign slug = page.url | split: "/" | last -%}{%- endunless -%}
+{%- capture wa_t -%}{% if page.wa_text %}{{ page.wa_text }}{% else %}Hi Raju, I need help with {{ page.service_name }}{% endif %}{%- endcapture -%}
+<header class="head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ page.parent_url | default: '/services/' }}">{{ page.parent_label | default: "All services" }}</a></nav>
+    <h1>{{ page.h1 }}</h1>
+    <p class="lead">{{ page.outcome }}</p>
+    <div class="btns">
+      {% include book.html loc="service_hero" %}
+      {% include whatsapp.html text=wa_t loc="service_hero" service=page.service_name %}
+    </div>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>What changes for you</h2>
+    <table class="pairs">
+      <thead><tr><th scope="col">Now</th><th scope="col">After my work</th></tr></thead>
+      <tbody>{% for p in page.pairs %}<tr><td>{{ p.now }}</td><td><span>{{ p.after }}</span></td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec sec--rule">
+  <div class="wrap split">
+    <div>
+      <h2>What I do for you</h2>
+      <p>{{ page.timeline }}</p>
+      {% if page.also %}<p class="small">Other names for this work: {{ page.also }}.</p>{% endif %}
+    </div>
+    <ul class="ticks">{% for i in page.included %}<li>{{ i }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+{% if page.related_cases and page.related_cases.size > 0 %}
+<section class="sec sec--rule">
+  <div class="wrap">
+    <h2>Work like this</h2>
+    {% if page.cases_note %}<p class="lead">{{ page.cases_note }}</p>{% endif %}
+    <div class="cases">{% for cslug in page.related_cases %}{% assign cs = site.case_studies | where: "slug", cslug | first %}{% if cs %}{% include case.html c=cs loc="service_results" %}{% endif %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec sec--rule">
+  <div class="wrap split">
+    <h2>Questions people ask</h2>
+    {% include faq.html items=page.faqs %}
+  </div>
+</section>
+
+{% if page.related %}
+<section class="sec sec--rule">
+  <div class="wrap">
+    <h2>Works well with</h2>
+    <ul class="rows">
+      {% for rs in page.related %}{% assign r = site.data.services | where: "slug", rs | first %}<li><a href="{{ r.url }}"><span class="rows__a">{{ r.plain }}</span><span class="rows__b">{{ r.line }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% include close.html loc="service_cta" form=slug %}

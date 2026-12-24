@@ -1,0 +1,21 @@
+---
+layout: default
+title: "Google Ads and Tracking Services"
+crumb: Services
+description: "Google Ads, tracking, Google Analytics, Merchant Center and local SEO from one independent specialist. Simple words, clear quotes, honest advice."
+permalink: /services/
+---
+<header class="head">
+  <div class="wrap">
+    <h1>What I can fix for you</h1>
+    <p class="lead">Pick the one that sounds like your problem. If you are not sure, book a free call and I will tell you where to start.</p>
+    <div class="btns">{% include book.html loc="services_hub" %}</div>
+  </div>
+</header>
+<div class="sec"><div class="wrap">
+  {% assign ads = site.data.services | where: "group", "Ads" %}{% assign tr = site.data.services | where: "group", "Tracking" %}{% assign seo = site.data.services | where: "group", "SEO" %}
+  <section class="group"><h2>Get more from your ads</h2>{% include services-list.html items=ads loc="services_hub" %}</section>
+  <section class="group"><h2>Know what is working</h2>{% include services-list.html items=tr loc="services_hub" %}</section>
+  <section class="group"><h2>Be easy to find</h2>{% include services-list.html items=seo loc="services_hub" %}</section>
+</div></div>
+{% include close.html title="Not sure what you need?" text="Tell me what is going wrong. In a free 30-minute call I look at your setup and tell you what to fix first." loc="services_cta" form="audit" %}

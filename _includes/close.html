@@ -1,0 +1,13 @@
+<section class="close">
+  <div class="wrap close__in">
+    <h2>{{ include.title | default: "Let me look at your ads, free." }}</h2>
+    <div>
+      <p>{{ include.text | default: "In a 30-minute call I look at what you have now and tell you what to fix first. You do not have to hire me after." }}</p>
+      <div class="btns">
+        {% include book.html class="btn--light" loc=include.loc %}
+        {% if include.form %}<a class="btn btn--ghost" href="/contact/?service={{ include.form }}{% if page.source %}&amp;source={{ page.source }}{% endif %}" data-event="cta_click" data-cta-text="Send a message" data-link-location="{{ include.loc }}">Send me a message</a>
+        {% else %}<a class="btn btn--ghost" href="/contact/" data-event="cta_click" data-cta-text="Send a message" data-link-location="{{ include.loc }}">Send me a message</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

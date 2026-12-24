@@ -1,0 +1,30 @@
+{%- assign S = site.data.settings -%}
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <a class="brand" href="/">Raju Bepari</a>
+      <p>I help businesses see which ads bring customers, and get more of them.</p>
+      <p><a href="mailto:{{ S.email }}" data-event="email_click" data-link-location="footer">{{ S.email }}</a><br>
+      <a href="{% include wa.html text='Hi Raju, I found your website and need help with my ads' %}" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="footer" data-service="General">WhatsApp +{{ S.whatsapp }}</a></p>
+      <ul class="socials" aria-label="Social profiles">
+        {% for s in S.socials %}{% if s[1] != "" %}<li><a href="{{ s[1] }}" target="_blank" rel="noopener me" data-event="{% if s[0] == 'upwork' %}upwork_click{% else %}social_click{% endif %}" data-platform="{{ s[0] }}" data-link-location="footer" aria-label="{{ s[0] | capitalize }}">{% assign pn = s[0] %}{% include icon-social.html name=pn %}</a></li>{% endif %}{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>{% for s in site.data.services %}<li><a href="{{ s.url }}">{{ s.name }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2>Who I help</h2>
+      <ul>{% for i in site.data.industries %}<li><a href="{{ i.url }}">{{ i.name }}</a></li>{% endfor %}<li><a href="/industries/">All business types</a></li></ul>
+    </div>
+    <div>
+      <h2>More</h2>
+      <ul>
+        <li><a href="/process/">How I work</a></li><li><a href="/tracking-checker/">Free website check</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li>
+        <li><button type="button" class="linklike" data-consent-open>Cookie settings</button></li><li><a href="/dashboard/" rel="nofollow">Owner login</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap foot__c">&copy; {{ "now" | date: "%Y" }} Raju Bepari</p>
+</footer>

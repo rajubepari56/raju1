@@ -1,0 +1,5 @@
+{%- comment -%} My photo with a round lens that shows a second version of it. To use another second photo, replace /assets/images/raju-reveal.webp (same square shape, same pose). {%- endcomment -%}
+<div class="reveal">
+  <div class="reveal__frame"><img class="portrait" src="/assets/images/raju.webp" width="500" height="500" {% if include.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} alt="Raju Bepari" data-reveal="/assets/images/raju-reveal.webp" data-reveal-size="0.24" data-reveal-press="0.38"></div>
+  <p class="reveal__hint small" aria-hidden="true"><span class="on-mouse">Move over the photo</span><span class="on-touch">Tap and slide on the photo</span></p>
+</div>

@@ -1,0 +1,11 @@
+name = "website-check"
+main = "website-check.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Websites that may use the check, separated by commas. Add your own domain here when you have one.
+ALLOWED_ORIGINS = "https://rajubepari.netlify.app,https://rajubepari56.github.io"
+
+[observability]
+enabled = true

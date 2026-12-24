@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# Raju Bepari
+
+> Accurate Tracking. Profitable Growth. Google Ads, conversion tracking and web analytics specialist with 7+ years of hands-on experience. Works with US, UK and Australian businesses from Bangladesh (UTC+6).
+
+## Services
+{% for s in site.data.services %}- [{{ s.name }}]({{ site.url }}{{ s.url }}): {{ s.short }}
+{% endfor %}
+## Key pages
+- [Industries]({{ site.url }}/industries/)
+- [Results and case studies]({{ site.url }}/results/)
+{% for c in site.case_studies %}- [{{ c.title }}]({{ site.url }}{{ c.url }})
+{% endfor %}- [Process]({{ site.url }}/process/)
+- [Insights]({{ site.url }}/insights/)
+- [About]({{ site.url }}/about/)
+- [Contact]({{ site.url }}/contact/)
+
+## Contact
+- WhatsApp: https://wa.me/{{ site.data.settings.whatsapp }}
+- Email: {{ site.data.settings.email }}

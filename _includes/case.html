@@ -1,0 +1,9 @@
+{%- assign c = include.c -%}
+<article class="case">
+  <p class="case__n">{{ c.headline.value }}</p>
+  <p class="case__l">{{ c.headline.label }}</p>
+  {% if c.bars %}<dl class="bars">{% for b in c.bars %}<div{% if b.good %} class="good"{% endif %}><dt>{{ b.label }}</dt><dd><i style="--w:{{ b.width }}%"></i><span>{{ b.value }}</span></dd></div>{% endfor %}</dl>{% endif %}
+  <h3><a href="{{ c.url }}" data-event="cta_click" data-cta-text="Case study: {{ c.headline.value | escape }}" data-link-location="{{ include.loc }}">{{ c.title }}</a></h3>
+  <p>{{ c.summary }}</p>
+  <p class="case__m">{{ c.industry }}, {{ c.country }}</p>
+</article>

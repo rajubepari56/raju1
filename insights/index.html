@@ -1,0 +1,21 @@
+---
+layout: default
+title: "Blog: Google Ads, Tracking and Local SEO"
+crumb: Blog
+description: Simple guides on Google Ads, tracking, Google Analytics and local SEO, written for business owners.
+permalink: /insights/
+---
+<header class="head">
+  <div class="wrap">
+    <h1>Answers to questions clients ask me</h1>
+    <p class="lead">Short guides on ads, tracking and getting found on Google.</p>
+  </div>
+</header>
+<div class="sec">
+  <div class="wrap">
+    <ul class="rows">{% for p in site.posts %}<li><a href="{{ p.url }}"><span class="rows__a">{{ p.title }}</span><span class="rows__b">{{ p.description }}</span></a></li>
+    {% endfor %}{% for a in site.data.medium.items %}<li><a href="{{ a.url }}" target="_blank" rel="noopener"><span class="rows__a">{{ a.title }}</span><span class="rows__b">{{ a.blurb }} (on Medium)</span></a></li>{% endfor %}</ul>
+    <p class="more"><a href="{{ site.data.medium.profile }}" target="_blank" rel="noopener me" data-event="social_click" data-platform="medium" data-link-location="insights">I also write on Medium</a></p>
+  </div>
+</div>
+{% include close.html title="Want this done for you?" loc="insights_cta" %}

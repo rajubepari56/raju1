@@ -1,0 +1,222 @@
+---
+layout: null
+permalink: /dashboard/
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard</title>
+<style>
+:root{--bg:#0b1020;--card:#141b34;--line:#26305a;--tx:#e8ecff;--mu:#9aa6d6;--ac:#6ea8ff;--ok:#3ddc97;--warn:#ffb454;--bad:#ff6b81}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac)}.wrap{max-width:1150px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{font-size:1.5rem;margin:0}.btn{background:var(--ac);color:#06122e;border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi b{display:block;font-size:1.8rem}.kpi span{color:var(--mu);font-size:.85rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:16px}
+.charts h2{font-size:1rem;margin:0 0 10px;color:var(--mu)}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.85rem}.bar i{display:block;height:14px;background:var(--ac);border-radius:4px;min-width:2px}
+.bar em{font-style:normal;color:var(--mu);width:140px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,textarea{background:#0e1530;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+textarea{width:100%;min-height:70px}
+.lead{margin-bottom:10px}.lead summary{cursor:pointer;display:grid;grid-template-columns:1.2fr 1.4fr 1fr auto auto;gap:10px;align-items:center;list-style:none}
+.lead summary::-webkit-details-marker{display:none}.muted{color:var(--mu);font-size:.85rem}
+.pill{border-radius:999px;padding:2px 10px;font-size:.78rem;border:1px solid var(--line)}
+.s-new{color:var(--warn)}.s-won{color:var(--ok)}.s-lost,.s-spam{color:var(--bad)}
+.detail{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.detail dl{margin:0}.detail dt{color:var(--mu);font-size:.78rem}.detail dd{margin:0 0 8px;word-break:break-word}
+#login{max-width:420px;margin:12vh auto}#login input{width:100%;margin:10px 0}
+.err{color:var(--bad)}.tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1px solid var(--line)}.tab{background:none;border:0;color:var(--mu);padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;border-bottom:2px solid transparent}.tab[aria-selected=true]{color:var(--tx);border-bottom-color:var(--ac)}[hidden]{display:none!important}
+@media(max-width:700px){.lead summary{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="card">
+    <h1>Leads Dashboard</h1>
+    <p class="muted">Log in to see enquiries, visitor activity and site scans.</p>
+    <form id="login-form"><input id="user" type="text" autocomplete="username" placeholder="Username" aria-label="Username" required><input id="key" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required><button class="btn" type="submit">Log in</button></form>
+    <p id="login-err" class="err" role="alert"></p>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Dashboard</h1>
+      <div><button class="btn ghost" id="refresh" type="button">Refresh</button> <button class="btn ghost" id="csv" type="button">Download CSV</button> <a class="btn" href="/admin/">Edit site content</a> <button class="btn ghost" id="logout" type="button">Log out</button></div>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="Dashboard sections"><button class="tab" id="t-leads" role="tab" aria-selected="true" type="button">Enquiries</button><button class="tab" id="t-activity" role="tab" aria-selected="false" type="button">Visitor activity</button><button class="tab" id="t-scans" role="tab" aria-selected="false" type="button">Site scans</button></nav>
+    <div id="tab-leads">
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <div class="card"><h2>Leads per day (last 30 days)</h2><svg id="daily" viewBox="0 0 600 160" width="100%" role="img" aria-label="Leads per day"></svg></div>
+      <div class="card"><h2>By service</h2><div id="by-service"></div></div>
+      <div class="card"><h2>By country</h2><div id="by-country"></div></div>
+      <div class="card"><h2>By status</h2><div id="by-status"></div></div>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name, email, company, message" aria-label="Search leads" style="flex:1;min-width:200px">
+      <select id="f-status" aria-label="Filter by status"><option value="">All statuses</option></select>
+      <select id="f-service" aria-label="Filter by service"><option value="">All services</option></select>
+    </div>
+    <div id="list"></div>
+    <p id="empty" class="muted" hidden>No leads yet. Submissions from the contact form will appear here.</p>
+    </div>
+    <div id="tab-activity" hidden>
+      <div class="tools"><label class="muted" for="act-days">Period</label><select id="act-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+      <div class="kpis" id="a-kpis"></div>
+      <div class="charts">
+        <div class="card"><h2>Page views per day</h2><svg id="a-daily" viewBox="0 0 600 160" width="100%" role="img" aria-label="Page views per day"></svg></div>
+        <div class="card"><h2>From visit to enquiry</h2><div id="a-funnel"></div></div>
+        <div class="card"><h2>Top pages</h2><div id="a-pages"></div></div>
+        <div class="card"><h2>Where visitors came from</h2><div id="a-ref"></div></div>
+        <div class="card"><h2>Countries</h2><div id="a-cc"></div></div>
+        <div class="card"><h2>Devices</h2><div id="a-dev"></div></div>
+        <div class="card"><h2>Button and link clicks</h2><div id="a-ev"></div></div>
+        <div class="card"><h2>Campaign sources (utm_source)</h2><div id="a-src"></div></div>
+      </div>
+      <p id="a-empty" class="muted" hidden>No activity recorded yet. Counters start once the site is deployed from Git (see ADMIN-SETUP.md). Visitors who send "Do Not Track" are not counted, and bots are ignored.</p>
+      <p class="muted">Anonymous totals only: no cookies, IP addresses or visitor IDs are stored. Numbers are approximate.</p>
+      <p id="a-err" class="err" role="alert"></p>
+    </div>
+    <div id="tab-scans" hidden>
+      <div class="kpis" id="s-kpis"></div>
+      <div class="charts">
+        <div class="card"><h2>Scans per day (last 30 days)</h2><svg id="s-daily" viewBox="0 0 600 160" width="100%" role="img" aria-label="Scans per day"></svg></div>
+        <div class="card"><h2>Most-scanned sites</h2><div id="s-top"></div></div>
+      </div>
+      <div id="s-list"></div>
+      <p id="s-empty" class="muted" hidden>No scans yet. Every website checked on the Tracking checker appears here with what was found.</p>
+      <p id="s-err" class="err" role="alert"></p>
+    </div>
+    <p id="app-err" class="err" role="alert"></p>
+  </div>
+</div>
+<script>
+(function(){
+var STATUSES=[["new","New"],["contacted","Contacted"],["call-booked","Call booked"],["proposal","Proposal sent"],["won","Won"],["lost","Lost"],["spam","Spam"]];
+var LABEL={};STATUSES.forEach(function(s){LABEL[s[0]]=s[1]});
+var $=function(id){return document.getElementById(id)};
+var leads=[],KEY="",USER="";
+try{KEY=sessionStorage.getItem("adminKey")||"";USER=sessionStorage.getItem("adminUser")||""}catch(e){}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({"x-admin-key":KEY,"x-admin-user":USER},opt.headers||{});return fetch(path,opt)}
+function show(on){$("login").hidden=on;$("app").hidden=!on}
+function load(){
+  $("app-err").textContent="";
+  return api("/api/leads").then(function(r){
+    if(r.status===401){throw new Error("auth")}
+    return r.json().then(function(d){if(!r.ok)throw new Error(d.detail||d.error||"error");return d})
+  }).then(function(d){leads=d.leads;show(true);render()}).catch(function(e){
+    if(e.message==="auth"){try{sessionStorage.removeItem("adminKey");sessionStorage.removeItem("adminUser")}catch(x){}show(false);$("login-err").textContent="Wrong username or password.";return}
+    show(true);$("app-err").textContent="Could not load leads ("+e.message+"). Check the setup steps in ADMIN-SETUP.md."})
+}
+function count(arr,fn){var m={};arr.forEach(function(l){var k=fn(l)||"Not given";m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function bars(el,rows){var mx=rows.length?rows[0][1]:1;el.innerHTML=rows.slice(0,8).map(function(r){return'<div class="bar"><em title="'+esc(r[0])+'">'+esc(r[0])+'</em><i style="width:'+Math.max(2,r[1]/mx*55)+'%"></i><span>'+r[1]+'</span></div>'}).join("")||'<p class="muted">No data yet.</p>'}
+function render(){
+  var now=Date.now(),day=864e5;
+  var last7=leads.filter(function(l){return now-new Date(l.created_at)<7*day}).length;
+  var last30=leads.filter(function(l){return now-new Date(l.created_at)<30*day}).length;
+  var won=leads.filter(function(l){return l.status==="won"}).length;
+  var fresh=leads.filter(function(l){return l.status==="new"}).length;
+  $("kpis").innerHTML=[["Total leads",leads.length],["Last 7 days",last7],["Last 30 days",last30],["Still new",fresh],["Won",won]].map(function(k){return'<div class="card kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("");
+  // daily chart
+  var days=[],i;for(i=29;i>=0;i--){var d=new Date(now-i*day);days.push(d.toISOString().slice(0,10))}
+  var per={};leads.forEach(function(l){var k=new Date(l.created_at).toISOString().slice(0,10);per[k]=(per[k]||0)+1});
+  var vals=days.map(function(k){return per[k]||0}),mx=Math.max.apply(null,vals.concat([1])),bw=600/30,h="";
+  vals.forEach(function(v,j){var bh=v/mx*120;h+='<rect x="'+(j*bw+2)+'" y="'+(140-bh)+'" width="'+(bw-4)+'" height="'+Math.max(bh,1)+'" rx="2" fill="#6ea8ff"><title>'+days[j]+': '+v+'</title></rect>'});
+  $("daily").innerHTML=h+'<text x="0" y="156" fill="#9aa6d6" font-size="10">'+days[0]+'</text><text x="600" y="156" fill="#9aa6d6" font-size="10" text-anchor="end">'+days[29]+' (max '+mx+')</text>';
+  bars($("by-service"),count(leads,function(l){return l.service}));
+  bars($("by-country"),count(leads,function(l){return l.country}));
+  bars($("by-status"),count(leads,function(l){return LABEL[l.status]||l.status}));
+  var fs=$("f-service"),cur=fs.value;fs.innerHTML='<option value="">All services</option>'+count(leads,function(l){return l.service}).map(function(r){return'<option>'+esc(r[0])+'</option>'}).join("");fs.value=cur;
+  list();
+}
+function list(){
+  var q=$("q").value.toLowerCase(),st=$("f-status").value,sv=$("f-service").value;
+  var rows=leads.filter(function(l){
+    if(st&&l.status!==st)return false;if(sv&&l.service!==sv)return false;
+    return !q||[l.name,l.email,l.company,l.message,l.website,l.country].join(" ").toLowerCase().indexOf(q)>-1});
+  $("empty").hidden=leads.length>0;
+  $("list").innerHTML=rows.map(function(l){
+    var wa=l.phone?"https://wa.me/"+l.phone.replace(/\D/g,""):"";
+    return'<details class="card lead" data-id="'+esc(l.id)+'"><summary><b>'+esc(l.name)+'</b><span class="muted">'+esc(l.email)+'</span><span>'+esc(l.service)+'</span><span class="muted">'+new Date(l.created_at).toLocaleString()+'</span><span class="pill s-'+esc(l.status)+'">'+esc(LABEL[l.status]||l.status)+'</span></summary>'+
+    '<div class="detail"><dl><dt>Email</dt><dd><a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a></dd><dt>Phone / WhatsApp</dt><dd>'+(wa?'<a href="'+esc(wa)+'" target="_blank" rel="noopener">'+esc(l.phone)+'</a>':'Not given')+'</dd><dt>Country</dt><dd>'+esc(l.country||"Not given")+'</dd><dt>Company</dt><dd>'+esc(l.company||"Not given")+'</dd><dt>Website</dt><dd>'+esc(l.website||"Not given")+'</dd><dt>Business type</dt><dd>'+esc(l.business_type||"Not given")+'</dd><dt>Main goal</dt><dd>'+esc(l.goal||"Not given")+'</dd><dt>Monthly budget</dt><dd>'+esc(l.budget||"Not given")+'</dd><dt>Preferred contact</dt><dd>'+esc(l.preferred_contact||"Not given")+'</dd><dt>Page it came from</dt><dd>'+esc(l.source||"Not given")+'</dd></dl>'+
+    '<div><dl><dt>Message</dt><dd>'+esc(l.message||"No message")+'</dd></dl><label class="muted" for="st-'+esc(l.id)+'">Status</label><br><select id="st-'+esc(l.id)+'" class="js-status">'+STATUSES.map(function(s){return'<option value="'+s[0]+'"'+(s[0]===l.status?" selected":"")+'>'+s[1]+'</option>'}).join("")+'</select><br><br><label class="muted" for="nt-'+esc(l.id)+'">Your private notes</label><textarea id="nt-'+esc(l.id)+'" class="js-notes">'+esc(l.notes)+'</textarea><br><button class="btn js-save" type="button">Save</button> <span class="muted js-msg"></span></div></div></details>'}).join("");
+}
+$("list").addEventListener("click",function(e){
+  var b=e.target.closest(".js-save");if(!b)return;
+  var box=b.closest(".lead"),id=box.getAttribute("data-id"),msg=box.querySelector(".js-msg");
+  var status=box.querySelector(".js-status").value,notes=box.querySelector(".js-notes").value;
+  msg.textContent="Saving...";
+  api("/api/lead-update",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,status:status,notes:notes})})
+   .then(function(r){if(!r.ok)throw 0;leads.forEach(function(l){if(l.id===id){l.status=status;l.notes=notes}});msg.textContent="Saved";var p=box.querySelector(".pill");p.className="pill s-"+status;p.textContent=LABEL[status];
+     // refresh charts without closing the panel
+     var open=box.open;render();var again=document.querySelector('.lead[data-id="'+id+'"]');if(again&&open)again.open=true})
+   .catch(function(){msg.textContent="Could not save"})});
+$("login-form").addEventListener("submit",function(e){e.preventDefault();KEY=$("key").value.trim();USER=$("user").value.trim();try{sessionStorage.setItem("adminKey",KEY);sessionStorage.setItem("adminUser",USER)}catch(x){}$("login-err").textContent="";load()});
+$("logout").addEventListener("click",function(){try{sessionStorage.removeItem("adminKey");sessionStorage.removeItem("adminUser")}catch(x){}KEY="";USER="";leads=[];show(false)});
+$("refresh").addEventListener("click",load);
+["q","f-status","f-service"].forEach(function(id){$(id).addEventListener("input",list)});
+$("f-status").innerHTML+=STATUSES.map(function(s){return'<option value="'+s[0]+'">'+s[1]+'</option>'}).join("");
+$("csv").addEventListener("click",function(){
+  var cols=["created_at","name","email","phone","country","company","website","service","budget","preferred_contact","message","source","status","notes"];
+  var csv=[cols.join(",")].concat(leads.map(function(l){return cols.map(function(c){return'"'+String(l[c]||"").replace(/"/g,'""')+'"'}).join(",")})).join("\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="leads.csv";a.click()});
+
+/* ---- visitor activity tab ---- */
+function setTab(t){$("tab-leads").hidden=t!=="leads";$("tab-activity").hidden=t!=="activity";$("tab-scans").hidden=t!=="scans";$("t-leads").setAttribute("aria-selected",t==="leads");$("t-activity").setAttribute("aria-selected",t==="activity");$("t-scans").setAttribute("aria-selected",t==="scans");if(t==="activity")loadAct();if(t==="scans")loadScans()}
+$("t-leads").addEventListener("click",function(){setTab("leads")});$("t-scans").addEventListener("click",function(){setTab("scans")});$("t-activity").addEventListener("click",function(){setTab("activity")});
+function mergeRows(days,key){var m={};days.forEach(function(d){var o=d[key]||{};Object.keys(o).forEach(function(k){m[k]=(m[k]||0)+o[k]})});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function tot(rows){return rows.reduce(function(a,r){return a+r[1]},0)}
+function loadAct(){
+  $("a-err").textContent="";
+  api("/api/activity?days="+$("act-days").value).then(function(r){if(r.status===401)throw new Error("auth");if(!r.ok)throw new Error("error "+r.status);return r.json()}).then(function(d){renderAct(d.days)}).catch(function(e){$("a-err").textContent=e.message==="auth"?"Wrong username or password.":"Could not load activity ("+e.message+"). It needs the Git-connected deploy, see ADMIN-SETUP.md."})
+}
+function renderAct(days){
+  var pv=days.map(function(d){return tot(Object.keys(d.pv||{}).map(function(k){return[k,d.pv[k]]}))});
+  var totalPV=pv.reduce(function(a,b){return a+b},0),sessions=days.reduce(function(a,d){return a+(d.sessions||0)},0);
+  var evAll=mergeRows(days,"ev"),ev={};evAll.forEach(function(r){ev[r[0]]=r[1]});
+  var wa=ev.whatsapp_click||0,mail=ev.email_click||0,book=ev.booking_click||0,leadsN=ev.generate_lead||0,contact=wa+mail+book+leadsN;
+  $("a-empty").hidden=totalPV>0;
+  $("a-kpis").innerHTML=[["Page views",totalPV],["Visits (sessions)",sessions],["WhatsApp clicks",wa],["Email clicks",mail],["Booking clicks",book],["Enquiries sent",leadsN]].map(function(k){return'<div class="card kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("");
+  var mx=Math.max.apply(null,pv.concat([1])),n=pv.length,bw=600/n,h="";
+  pv.forEach(function(v,j){var bh=v/mx*120;h+='<rect x="'+(j*bw+1)+'" y="'+(140-bh)+'" width="'+Math.max(1,bw-2)+'" height="'+Math.max(bh,1)+'" rx="2" fill="#6ea8ff"><title>'+days[j].day+': '+v+'</title></rect>'});
+  $("a-daily").innerHTML=h+'<text x="0" y="156" fill="#9aa6d6" font-size="10">'+days[0].day+'</text><text x="600" y="156" fill="#9aa6d6" font-size="10" text-anchor="end">'+days[n-1].day+' (max '+mx+')</text>';
+  var pct=function(a,b){return b?Math.round(a/b*100)+"%":"-"};
+  $("a-funnel").innerHTML='<div class="bar"><em>Visits</em><i style="width:55%"></i><span>'+sessions+'</span></div><div class="bar"><em>Contact actions</em><i style="width:'+Math.max(2,sessions?contact/sessions*55:2)+'%"></i><span>'+contact+' ('+pct(contact,sessions)+')</span></div><div class="bar"><em>Enquiries</em><i style="width:'+Math.max(2,sessions?leadsN/sessions*55:2)+'%"></i><span>'+leadsN+' ('+pct(leadsN,sessions)+')</span></div><p class="muted">Contact actions = WhatsApp, email and booking clicks plus enquiries.</p>';
+  bars($("a-pages"),mergeRows(days,"pv"));bars($("a-ref"),mergeRows(days,"ref"));bars($("a-cc"),mergeRows(days,"cc"));bars($("a-dev"),mergeRows(days,"dev"));bars($("a-src"),mergeRows(days,"src"));
+  bars($("a-ev"),evAll.filter(function(r){return r[0].indexOf(" @ ")>-1}));
+}
+
+/* ---- site scans tab (tracking checker usage) ---- */
+function esc2(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function loadScans(){
+  $("s-err").textContent="";
+  api("/api/scans").then(function(r){if(r.status===401)throw new Error("auth");if(r.status===404)throw new Error("none");if(!r.ok)throw new Error("error "+r.status);return r.json()}).then(renderScans).catch(function(e){$("s-err").textContent=e.message==="auth"?"Wrong username or password.":e.message==="none"?"Scan history needs the Hostinger (PHP) backend.":"Could not load scans ("+e.message+")."});
+}
+function renderScans(d){
+  $("s-empty").hidden=d.total>0;
+  $("s-kpis").innerHTML=[["Total scans",d.total],["Last 24 hours",d.last24h],["Last 7 days",d.last7d],["Different sites",d.unique_sites],["Service sites",d.services],["Online stores",d.stores]].map(function(k){return'<div class="card kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join("");
+  var days=[],i;for(i=29;i>=0;i--){var dt=new Date(Date.now()-i*864e5).toISOString().slice(0,10);days.push([dt,(d.per_day||{})[dt]||0])}
+  var mx=Math.max.apply(null,days.map(function(x){return x[1]}).concat([1])),bw=600/30,h="";
+  days.forEach(function(x,j){var bh=x[1]/mx*120;h+='<rect x="'+(j*bw+1)+'" y="'+(140-bh)+'" width="'+(bw-2)+'" height="'+Math.max(bh,1)+'" rx="2" fill="#6ea8ff"><title>'+x[0]+': '+x[1]+'</title></rect>'});
+  $("s-daily").innerHTML=h+'<text x="0" y="156" fill="#9aa6d6" font-size="10">'+days[0][0]+'</text><text x="600" y="156" fill="#9aa6d6" font-size="10" text-anchor="end">'+days[29][0]+' (max '+mx+')</text>';
+  var cnt={};d.scans.forEach(function(s){cnt[s.host]=(cnt[s.host]||0)+1});bars($("s-top"),Object.keys(cnt).map(function(k){return[k,cnt[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,10));
+  $("s-list").innerHTML=d.scans.map(function(s){var sm=s.summary||{};
+    return'<details class="card lead"><summary><span><b><a href="'+esc2(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc2(s.host||s.url)+'</a></b><br><span class="muted">'+esc2((s.created_at||"").replace("T"," ").slice(0,16))+' UTC</span></span><span>'+(s.type==="store"?"Online store":"Service site")+(s.platform?' &middot; '+esc2(s.platform):"")+'</span><span class="muted">Tags '+s.tags_found+' &middot; Events '+s.events_found+'/'+s.events_total+'</span><span class="pill '+(s.issues>2?"s-lost":"s-new")+'">'+s.issues+' issue'+(s.issues===1?"":"s")+'</span><span class="pill">'+esc2(s.status)+'</span></summary>'+
+    '<div class="detail"><dl><dt>Full address scanned</dt><dd><a href="'+esc2(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc2(s.url)+'</a></dd><dt>Tags found</dt><dd>'+((sm.tags||[]).map(esc2).join("<br>")||"none")+'</dd></dl><dl><dt>Events missing</dt><dd>'+((sm.events_missing||[]).map(esc2).join(", ")||"none")+'</dd><dt>Problems flagged</dt><dd>'+((sm.issues||[]).map(esc2).join("<br>")||"none")+'</dd></dl></div></details>'}).join("");
+}
+$("act-days").addEventListener("change",loadAct);
+if(KEY)load();
+})();
+</script>
+</body>
+</html>

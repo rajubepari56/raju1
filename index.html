@@ -1,0 +1,106 @@
+---
+title: Google Ads & Conversion Tracking Specialist
+crumb: Home
+description: "I'm Raju Bepari. I show you which ads bring customers, stop the waste and help you get more calls, leads and sales. Book a free 30-minute call."
+faqs:
+  - q: What happens on the free call?
+    a: You show me your ads. I tell you what I see and what I would fix first. You can use that advice even if you do not hire me.
+  - q: Who does the work?
+    a: I do. I work alone, so the person you talk to is the person who works on your ads.
+  - q: How is your price set?
+    a: It depends on the service and how much needs fixing. I send you a clear quote before any work starts.
+  - q: Can you promise results?
+    a: No honest person can promise ad results. I promise careful work, clear reports and honest advice.
+---
+{% assign S = site.data.settings %}
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <h1>Know which ads bring you customers</h1>
+      <p class="lead">I'm Raju Bepari. I find out where your ad money really goes, stop the waste, and put more behind the ads that bring calls, leads and sales.</p>
+      <div class="btns">
+        {% include book.html loc="hero" %}
+        {% include whatsapp.html loc="hero" %}
+      </div>
+    </div>
+    {% include id-card.html %}
+  </div>
+</section>
+
+<section class="facts" aria-label="My experience">
+  <div class="wrap">
+    <p><b data-count="7">{{ S.experience | split: " " | first }}</b>years of experience</p>
+    {% for st in S.hero_stats %}{% if st.count %}<p><b data-count="{{ st.count }}">{{ st.count }}{{ st.suffix }}</b>{{ st.label | downcase }}</p>{% endif %}{% endfor %}
+    <a href="{{ S.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="trust_strip">See my Upwork profile</a>
+  </div>
+</section>
+
+<section class="sec" id="report">
+  <div class="wrap split split--mid">
+    <div>
+      <h2>Most ad reports stop at clicks</h2>
+      <p class="lead">Clicks cost you money. Customers bring it back. I add the part that is missing, so you can see which searches to keep and which to stop.</p>
+    </div>
+    {% include statement.html %}
+  </div>
+</section>
+
+<section class="sec sec--rule" id="services">
+  <div class="wrap">
+    <h2>Does one of these sound like you?</h2>
+    {% include picker.html %}
+    <p class="more"><a href="/services/">See all {{ site.data.services.size }} services</a></p>
+  </div>
+</section>
+
+<section class="sec sec--rule" id="results">
+  <div class="wrap">
+    <h2>What changed for two of my clients</h2>
+    {% assign cases = site.case_studies | sort: "order" %}
+    <div class="cases">{% for c in cases limit:2 %}{% include case.html c=c loc="home_results" %}{% endfor %}</div>
+    <p class="more"><a href="/results/">See more results and screenshots</a></p>
+  </div>
+</section>
+
+<section class="sec sec--rule" id="reviews">
+  <div class="wrap">
+    <h2 class="sr">What clients say</h2>
+    {% assign picks = site.data.reviews.items | where: "home", true %}
+    <div class="slides" id="slides" tabindex="0" role="group" aria-label="Client reviews">{% for r in picks %}<div>{% include review.html r=r big=true short=true %}</div>{% endfor %}</div>
+    <div class="slides__nav"><button type="button" data-go="-1" aria-label="Previous review"></button><button type="button" data-go="1" aria-label="Next review"></button><p><span id="slide-n">1</span> of {{ picks.size }}</p><a href="/results/#reviews">Read all reviews</a></div>
+  </div>
+</section>
+
+<section class="sec sec--rule" id="process">
+  <div class="wrap split">
+    {% include reveal-photo.html %}
+    <div>
+      <h2>How we work together</h2>
+      <ol class="steps">
+        <li><h3>We talk</h3><p>A free 30-minute call. You show me your ads and tell me what you want.</p></li>
+        <li><h3>You get a plan and a price</h3><p>I write down what I will do, how long it takes and what it costs. Nothing starts until you say yes.</p></li>
+        <li><h3>I do the work and show you</h3><p>I test everything myself, then send you the results in plain English.</p></li>
+      </ol>
+      <p class="more"><a href="/about/">More about me</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec check">
+  <div class="wrap split">
+    <div><h2>Check your website, free</h2><p>Get a report in seconds. It shows if your calls, forms and sales are counted, and what to fix first.</p></div>
+    <form action="/tracking-checker/" method="get">
+      <label class="sr" for="hc-url">Your website address</label>
+      <input id="hc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
+      <button class="btn" type="submit">Check my website</button>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap split">
+    <h2>Before you book</h2>
+    {% include faq.html items=page.faqs %}
+  </div>
+</section>
+{% include close.html loc="final_cta" %}

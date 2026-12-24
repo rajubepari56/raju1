@@ -1,0 +1,7 @@
+<div class="faq">
+  {% for f in include.items %}<details data-faq="{{ f.q | escape }}">
+    <summary>{{ f.q }}</summary>
+    <p>{{ f.a }}</p>
+  </details>
+  {% endfor %}
+</div>

@@ -1,0 +1,43 @@
+{%- comment -%} Home page: five problems. Picking one shows what changes. Texts are here; the small moving pictures are in /assets/css/main.css (.sc-). {%- endcomment -%}
+<div class="pick" id="pick">
+  <div class="pick__i is-on">
+    <h3><button type="button" aria-expanded="true" aria-controls="pk1">I pay for clicks, but few become customers.</button></h3>
+    <div class="pick__p" id="pk1">
+      <div class="scene sc-dots" aria-hidden="true"><p>Every dot is a click you paid for</p><div>{% for i in (1..40) %}<i{% if i == 4 or i == 11 or i == 18 or i == 26 or i == 33 or i == 37 %} class="g"{% endif %} style="--i:{{ i }}"></i>{% endfor %}</div><p class="end"><span>These became customers</span></p></div>
+      <p>I aim your Google Ads at people who are ready to buy, and block the searches that waste your money.</p>
+      <a href="/services/google-ads/" data-event="cta_click" data-cta-text="Problem: few customers" data-link-location="home_services">Google Ads that bring customers</a>
+    </div>
+  </div>
+  <div class="pick__i">
+    <h3><button type="button" aria-expanded="false" aria-controls="pk2">I can't tell which ad works.</button></h3>
+    <div class="pick__p" id="pk2">
+      <div class="scene sc-links" aria-hidden="true"><svg viewBox="0 0 480 230"><g class="ln"><path pathLength="1" d="M120 45C240 45 240 115 352 115"/><path pathLength="1" d="M120 45C240 45 240 45 352 45"/><path pathLength="1" d="M120 185C240 185 240 185 352 185" class="d3"/></g><g class="n"><rect x="1" y="24" width="119" height="42" rx="4"/><text x="60" y="51">Ad one</text><rect x="1" y="94" width="119" height="42" rx="4" class="off"/><text x="60" y="121" class="off">Ad two</text><rect x="1" y="164" width="119" height="42" rx="4"/><text x="60" y="191">Ad three</text></g><g class="t"><rect x="352" y="24" width="126" height="42" rx="4"/><text x="415" y="51">A call</text><rect x="352" y="94" width="126" height="42" rx="4"/><text x="415" y="121">A form</text><rect x="352" y="164" width="126" height="42" rx="4"/><text x="415" y="191">A sale</text></g></svg></div>
+      <p>I count every call, form and sale, and show you the ad that brought it.</p>
+      <a href="/services/google-tag-manager/" data-event="cta_click" data-cta-text="Problem: which ad works" data-link-location="home_services">See which ad brought each lead</a>
+    </div>
+  </div>
+  <div class="pick__i">
+    <h3><button type="button" aria-expanded="false" aria-controls="pk3">My reports never match my real sales.</button></h3>
+    <div class="pick__p" id="pk3">
+      <div class="scene sc-match" aria-hidden="true"><p>Your report</p><i class="a"></i><p>Your real sales</p><i class="b"></i><p class="end"><span>Now they match</span></p></div>
+      <p>I find what is missing or counted twice, and fix it so you can trust your numbers.</p>
+      <a href="/services/ga4/" data-event="cta_click" data-cta-text="Problem: reports do not match" data-link-location="home_services">Website reports you can trust</a>
+    </div>
+  </div>
+  <div class="pick__i">
+    <h3><button type="button" aria-expanded="false" aria-controls="pk4">People nearby can't find me on Google Maps.</button></h3>
+    <div class="pick__p" id="pk4">
+      <div class="scene sc-map" aria-hidden="true"><svg viewBox="0 0 480 230"><g class="r"><path d="M-10 70L490 30M-10 170L490 140M90 -10L130 240M250 -10L236 240M390 -10L420 240"/></g><g class="o"><circle cx="70" cy="116" r="9"/><circle cx="330" cy="70" r="9"/><circle cx="376" cy="190" r="9"/></g><circle class="w" cx="238" cy="150" r="20"/><g class="p"><path d="M238 150c-26-34-36-50-36-68a36 36 0 0 1 72 0c0 18-10 34-36 68z"/><circle cx="238" cy="82" r="13"/></g></svg></div>
+      <p>I improve your Google profile and website so local customers find you and call you.</p>
+      <a href="/services/local-seo/" data-event="cta_click" data-cta-text="Problem: Google Maps" data-link-location="home_services">Get found on Google Maps</a>
+    </div>
+  </div>
+  <div class="pick__i">
+    <h3><button type="button" aria-expanded="false" aria-controls="pk5">Google stopped showing my products.</button></h3>
+    <div class="pick__p" id="pk5">
+      <div class="scene sc-shop" aria-hidden="true">{% for i in (1..3) %}<div style="--i:{{ i }}"><svg viewBox="0 0 100 80">{% case i %}{% when 1 %}<path d="M30 14h40l4 52H26zM38 14a12 10 0 0 1 24 0"/>{% when 2 %}<path d="M14 58c0-10 8-14 20-14l10-14 12 2c2 14 12 14 28 18 4 2 4 8 2 12H14z"/>{% else %}<path d="M36 12h28l-4 14h-20zM32 26h36l8 40H24z"/>{% endcase %}</svg><b><span>Not shown</span><span>Shown</span></b></div>{% endfor %}</div>
+      <p>I find the reason, fix it and ask Google to review your shop again.</p>
+      <a href="/services/merchant-center/" data-event="cta_click" data-cta-text="Problem: products rejected" data-link-location="home_services">Get your products back on Google</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+{%- assign _t = include.text | default: "Hi Raju, I need help with Google Ads" -%}https://wa.me/{{ site.data.settings.whatsapp }}?text={{ _t | uri_escape | replace: "&", "%26" | replace: "#", "%23" }}

@@ -1,0 +1,21 @@
+---
+layout: default
+title: "Thank you"
+crumb: Thank you
+description: "Thanks for contacting Raju Bepari. Your message was received and I will reply to you myself."
+permalink: /thank-you/
+noindex: true
+sitemap: false
+---
+<header class="head">
+  <div class="wrap">
+    <h1>Thank you. I have your message.</h1>
+    <p class="lead">I read every message myself{% if site.data.settings.reply_time != "" %} and usually reply within {{ site.data.settings.reply_time }}{% endif %}. Next, I look at your website and reply to you with my first thoughts or a question.</p>
+    <div class="btns">{% include book.html label="Book a call now" loc="thank_you_booking" %}{% include whatsapp.html text="Hi Raju, I just sent the contact form on your website" loc="thank_you" service="Thank you page" %}</div>
+  </div>
+</header>
+<section class="sec"><div class="wrap prose">
+  <div id="ty-box" hidden><h2>What you sent me</h2><dl class="entries" id="ty-entries"></dl></div>
+  <p id="ty-empty" class="small" hidden>There are no form details to show here.</p>
+</div></section>
+<script src="/assets/js/thank-you.js" defer></script>

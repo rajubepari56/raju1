@@ -1,0 +1,33 @@
+---
+layout: default
+title: "Free Website Tracking Checker"
+crumb: Free website check
+description: "Enter your website address and see in seconds if it is set up to count your leads and sales. Free, no sign-up."
+permalink: /tracking-checker/
+---
+<header class="head">
+  <div class="wrap">
+    <h1>Is your website counting your leads and sales?</h1>
+    <p class="lead">Enter your address. You get a report that shows which calls, forms and sales are counted, what is missing, and what to fix first.</p>
+    <form class="tcf" id="tc-form" action="/tracking-checker/" method="get" novalidate data-checker="tc" data-api="{{ site.data.settings.check_api | default: '/api/scan' }}" data-wa="{{ site.data.settings.whatsapp }}" data-book="{{ site.data.settings.booking_url }}">
+      <fieldset class="tcf__type"><legend class="sr">What kind of website is it?</legend>
+        <label class="tcf__opt"><input type="radio" name="type" value="leads" checked><span>I want calls and leads</span></label>
+        <label class="tcf__opt"><input type="radio" name="type" value="store"><span>I sell online</span></label>
+      </fieldset>
+      <label class="sr" for="tc-url">Your website address</label>
+      <input class="tcf__in" id="tc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
+      <button class="btn" type="submit">Get my report</button>
+      <p class="tcf__err" id="tc-err" role="alert" hidden></p>
+    </form>
+  </div>
+</header>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sr">Your report</h2>
+    <div id="tc-out" class="rep" aria-live="polite" hidden></div>
+    <div id="tc-demo" class="rep" hidden></div>
+    <p class="small rep__keep">I keep the website address you check, so I can see how the tool is used. I do not keep your name or email.</p>
+  </div>
+</section>
+<script type="application/json" id="tc-sample">{% include example-report.json %}</script>
+{% include close.html title="Want me to check it properly?" loc="tracking_checker" %}

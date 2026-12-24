@@ -1,0 +1,15 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/">Raju Bepari</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/services/"{% if page.url contains "/services/" %} aria-current="page"{% endif %}>Services</a>
+      <a href="/results/"{% if page.url contains "/results/" %} aria-current="page"{% endif %}>Results</a>
+      <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+      <a href="/insights/"{% if page.url == "/insights/" or page.layout == "post" %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a>
+      {% include book.html class="btn--sm" label="Book a free call" loc="header" %}
+    </nav>
+  </div>
+</header>

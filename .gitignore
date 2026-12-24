@@ -1,0 +1,9 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+Gemfile.lock
+vendor/
+node_modules/
+.env
+*.zip
+dist-hostinger
