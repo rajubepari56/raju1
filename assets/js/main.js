@@ -116,6 +116,7 @@
     var stateOf = function (t) {
       if (!t || !t.closest) return 'default';
       if (t.closest(TYPE) || t.closest('.idc-card,.hr-hit')) return 'text';
+      if (t.closest('#contact-form') && !t.closest('button,a')) return 'text';   // nothing may cover the tick boxes and lists of the form
       if (t.closest('select')) return 'select';
       var a = t.closest('a,button,summary,label'); if (a) return a.tagName === 'A' && (a.target === '_blank' || a.host !== location.host && /^http/.test(a.href)) ? 'ext' : 'link';
       return 'default';
