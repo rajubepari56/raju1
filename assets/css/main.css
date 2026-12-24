@@ -237,6 +237,7 @@ pre{overflow-x:auto;background:var(--wash);padding:18px;border-radius:4px;font-s
 .f input[type=radio],.f input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);flex:none;margin:2px 0 0}
 .hp{position:absolute;left:-9999px}
 .form-summary{border:2px solid var(--bad);padding:14px 18px;margin-bottom:24px;color:var(--ink)}
+.form-summary--next{border-color:var(--blue)}.form-summary--next p{margin:0 0 14px;font-weight:600}
 .entries{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px 24px;margin:20px 0 0}.entries dt{color:var(--soft)}.entries dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
 
 /* free website check */

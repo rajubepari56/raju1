@@ -101,6 +101,18 @@
     Object.keys(o).forEach(function (k) { if (k !== 'elapsed_ms') body.append(k, k === 'consent' ? 'on' : o[k]); });
     return timed('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
   }
+  /* Hosting without a server (GitHub Pages): the visitor sends the ready-made message from their own WhatsApp or email */
+  function handOver(o) {
+    var text = 'Hi Raju,\n\n' + Object.keys(LABELS).filter(function (k) { return o[k]; }).map(function (k) { return LABELS[k] + ': ' + o[k]; }).join('\n');
+    var links = [['WhatsApp', 'https://wa.me/' + (form.getAttribute('data-wa') || '') + '?text=' + encodeURIComponent(text)], ['Email', 'mailto:' + (form.getAttribute('data-mail') || '') + '?subject=' + encodeURIComponent('Website enquiry from ' + o.name) + '&body=' + encodeURIComponent(text)]];
+    if (o.preferred_contact !== 'WhatsApp') links.reverse();
+    summary.className = 'form-summary form-summary--next'; summary.textContent = '';
+    var p = document.createElement('p'), row = document.createElement('div'); row.className = 'btns';
+    p.textContent = 'One last step. Your message is ready, but it is not sent yet. Open it and press send.';
+    links.forEach(function (l, i) { var a = document.createElement('a'); a.className = 'btn' + (i ? ' btn--line' : ''); a.href = l[1]; if (l[0] === 'WhatsApp') { a.target = '_blank'; a.rel = 'noopener'; } a.textContent = 'Send by ' + l[0]; row.appendChild(a); });
+    summary.appendChild(p); summary.appendChild(row); summary.hidden = false; summary.focus();
+    summary.scrollIntoView({ block: 'center' });
+  }
   function success(o) {
     var entries = []; Object.keys(LABELS).forEach(function (k) { if (o[k]) entries.push([LABELS[k], String(o[k])]); });
     try {
@@ -118,7 +130,9 @@
     if (form.elements['bot-field'].value) return;          // honeypot filled: do nothing
     if (!showErrors(checks())) return;
     if (!navigator.onLine) { problem('You appear to be offline. Please reconnect and try again.', false); return; }
-    var o = payload(); setSending(true); summary.hidden = true;
+    var o = payload();
+    if (form.getAttribute('data-static')) { handOver(o); return; }
+    setSending(true); summary.hidden = true;
     timed('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) })
       .then(function (res) {
         if (res.status === 404 || res.status === 405) {      // function not deployed (for example a ZIP deploy): use Netlify Forms instead

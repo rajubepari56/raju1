@@ -46,6 +46,8 @@ Share images: run `python3 scripts/make-share-images.py` after you add a blog po
 Environment variables: see `.env.example`. Real values go only in Netlify, never in the repo.
 
 ## Deploy modes
+
+- **GitHub Pages:** every change on `main` runs `.github/workflows/pages.yml`, which builds the website and saves it to the `gh-pages` branch. One time: repository Settings > Pages > Deploy from a branch > `gh-pages` > `/ (root)` > Save. `/admin/`, `/dashboard/` and visitor counting are left out there, and the contact form opens the finished message in WhatsApp or email. Settings for this copy are in `scripts/github-pages.mjs`. If you rename the repository, the links follow by themselves.
 - **ZIP / drag and drop (what you use today):** static pages work. Functions and `/admin/` do not run. The contact form falls back to Netlify Forms.
 - **Git-connected deploy:** also enables `/api/lead` (n8n), `/dashboard/` and `/admin/`. See `ADMIN-SETUP.md`.
 
