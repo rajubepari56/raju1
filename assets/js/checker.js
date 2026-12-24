@@ -116,7 +116,7 @@
     if (j.blocked) h += '<h2>' + esc(j.headline) + '</h2></div><p class="rep__note">' + esc(j.blocked) + ' So I will not guess a result. Send me your address and I will check it by hand.</p>';
     else {
       h += '<h2>The short answer</h2></div><div class="rep__sum"><p>' + esc(you) + esc(j.headline) + '</p><p><b>Your main problem:</b> ' + esc(main) + '</p>' +
-        (p ? '<p><b>About what bothers you:</b> ' + esc(p[0]) + '. ' + esc(p[1]) + ' <a href="' + esc(form.getAttribute('data-root') + p[2]) + '">' + esc(p[3]) + '</a></p>' : '') + '</div>' +
+        (p ? '<p><b>About what bothers you:</b> ' + esc(p[0]) + '. ' + esc(p[1]) + ' <a href="' + esc(p[2]) + '">' + esc(p[3]) + '</a></p>' : '') + '</div>' +
         (j.score == null ? '' : '<div class="rep__score"><p><b data-count="' + j.score + '">' + j.score + '</b> out of 100 for counting your leads and sales</p><span class="rep__bar"><i style="--w:' + j.score + '%"></i></span></div>');
     }
     var part = function (g, open) {
