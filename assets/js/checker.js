@@ -75,7 +75,7 @@
     label(); drawLog(); if (quiet) return;
     var box = steps[q].querySelector('input[type=text]'), phone = window.matchMedia('(pointer:coarse)').matches;            // on a phone the keyboard would cover the question
     (box && !phone ? box : steps[q].querySelector('legend')).focus({ preventScroll: true });
-    var top = form.getBoundingClientRect().top; if (top < 100 || top > innerHeight * .6) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var top = num.getBoundingClientRect().top; if (top < 80 || top > innerHeight * .7) form.scrollIntoView({ behavior: 'auto', block: 'start' });   // the question stays where it is; only move when it is out of sight
   }
   function next() {
     clearTimeout(moving); var n, a = answers(), p;
@@ -104,7 +104,7 @@
   form.addEventListener('click', function (e) {
     var t = e.target; if (!t.matches('.wz__o input') || !e.detail) return;                                                 // a tap or a mouse click; with the keyboard people press Next themselves
     clearTimeout(moving); if (t.value === 'other') return others(t.name, true);
-    if (t.type === 'radio') moving = setTimeout(next, 320);                                                                // long enough to see the choice light up
+    if (t.type === 'radio') moving = setTimeout(next, 130);                                                                // long enough to see the choice light up
   });
   form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName === 'TEXTAREA') { e.preventDefault(); next(); } });
 
@@ -249,5 +249,13 @@
   if (q.get('type') === 'store') form.querySelector('input[name=biz][value=store]').checked = true;
   ['biz', 'ads', 'pain'].forEach(function (n) { others(n, false); });                                                      // the browser may bring old answers back
   form.classList.add('is-on'); go('biz', true);
+  /* keep the box as tall as the longest question, so nothing jumps between questions */
+  var body = d.getElementById('wz-body'), wide = 0;
+  function hold() {
+    if (form.clientWidth === wide) return; wide = form.clientWidth; body.style.minHeight = '';
+    var here = steps[at].offsetHeight, tall = Math.max.apply(null, order.map(function (q) { var s = steps[q], h = s.hidden, o = s.querySelector('.wz__other'), oh = o && o.hidden, v; s.hidden = false; if (o) o.hidden = true; v = s.offsetHeight; s.hidden = h; if (o) o.hidden = oh; return v; }));
+    body.style.minHeight = (body.offsetHeight - here - (log.hidden ? 0 : log.offsetHeight) + tall + 76) + 'px';
+  }
+  hold(); window.addEventListener('resize', hold); if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { wide = 0; hold(); });
   var data = d.getElementById('tc-sample'); if (demo && data) { var ex = JSON.parse(data.textContent); show(demo, report(ex.me, ex.answers, ex.rivals, true)); }
 })();

@@ -39,7 +39,7 @@
     if ('ResizeObserver' in w) new ResizeObserver(size).observe(cv);
     if (!small && !soft) w.addEventListener('pointermove', function (e) { tx = (e.clientX / w.innerWidth - .5) * 40; ty = (e.clientY / w.innerHeight - .5) * 26; }, { passive: true });
     var frame = function (t) {
-      if (!on) return; var dt = Math.min(3, (t - last) / 16.7 || 1); last = t; px += (tx - px) * .04; py += (ty - py) * .04;
+      if (!on) return; if (t - last < 30) { w.requestAnimationFrame(frame); return; } var dt = Math.min(4, (t - last) / 16.7 || 1); last = t; px += (tx - px) * .08; py += (ty - py) * .08;
       if (t > pulse) { P[Math.random() * COUNT | 0].g = 1; pulse = t + 420; }
       cx.clearRect(0, 0, W, H);
       P.forEach(function (p) { p.x += p.a * dt; p.y += p.b * dt; if (p.x < -20 || p.x > W + 20) p.a *= -1; if (p.y < -20 || p.y > H + 20) p.b *= -1; p.g *= .97; p.X = p.x + px * p.z; p.Y = p.y + py * p.z; });

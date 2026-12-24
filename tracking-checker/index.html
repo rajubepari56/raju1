@@ -12,8 +12,8 @@ permalink: /tracking-checker/
     <p class="lead">I ask you a few quick questions, one at a time. Then I read your website and your competitors' websites, and show you the main problem, what to fix first and where they are ahead of you.</p>
     <form class="wz glass" id="tc-form" action="/tracking-checker/" method="get" novalidate data-checker="tc" data-api="{{ site.data.settings.check_api | default: '/api/scan' }}" data-wa="{{ site.data.settings.whatsapp }}" data-book="{{ site.data.settings.booking_url }}">
       <div class="wz__bar" aria-hidden="true"><i id="wz-bar"></i></div>
-      <ul class="wz__log" id="wz-log" aria-label="Your answers so far" hidden></ul>
-      <div class="wz__who"><img src="/assets/images/raju.webp" width="52" height="52" alt=""><p class="wz__n" id="wz-n">Question 1</p></div>
+      <div class="wz__body" id="wz-body">
+      <div class="wz__who"><img src="/assets/images/raju.webp" width="40" height="40" alt=""><p class="wz__n" id="wz-n">Question 1</p></div>
 
       <fieldset class="wz__s" data-q="biz">
         <legend tabindex="-1">What type of business do you have?</legend>
@@ -96,6 +96,8 @@ permalink: /tracking-checker/
       <div class="wz__nav">
         <button class="btn btn--ghost" type="button" id="wz-back" hidden>Back</button>
         <button class="btn" type="submit" id="wz-next">Next</button>
+      </div>
+      <ul class="wz__log" id="wz-log" aria-label="Your answers so far" hidden></ul>
       </div>
       <noscript><p>This check needs JavaScript. Please <a href="/contact/">send me a message</a> and I will check your website by hand.</p></noscript>
     </form>
