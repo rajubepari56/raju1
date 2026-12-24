@@ -23,11 +23,13 @@ for (const f of await readdir("_site", { recursive: true })) {
       .replace(/(?:<li>)?<a [^>]*href="\/(?:dashboard|admin)\/"[^>]*>[^<]*<\/a>(?:<\/li>)?/g, "")
       .replace(/Your enquiry is processed by my hosting provider \(Netlify\)[^.]*\./, "The contact form does not store anything on this website. It prepares a message, and you send it yourself from your own WhatsApp or email. The pages are hosted by GitHub Pages.")
       .replace(/(<form\b[^>]*id="contact-form")/, '$1 data-static="1"')
+      .replace('data-root=""', `data-root="${base}"`)
       .replace(/\b(href|src|action|data-[a-z-]+|poster)="\/(?!\/)/g, `$1="${base}/`)
       .replace(/\bsrcset="([^"]*)"/g, (m, s) => `srcset="${s.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`)}"`);
   }
   if (ext === ".js") t = t.replace(/(["'`])\/(contact|thank-you|tracking-checker|services|insights|results)\//g, `$1${base}/$2/`);
   t = t.split(OLD).join(url);
+  if (f.endsWith("raju-chat.js")) { const h = new URL(url).hostname; t = t.replace(/rajubepari\.netlify\.app/g, h).replace(/rajubepari\\\.netlify\\\.app/g, h.replace(/\./g, "\\.")); }   // the chat only trusts links to this website
   await writeFile(p, t); n++;
 }
 for (const line of (await readFile("_redirects", "utf8")).split("\n")) {

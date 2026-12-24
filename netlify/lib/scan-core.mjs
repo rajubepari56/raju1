@@ -25,6 +25,19 @@ export function slim(html) {
   return out.join("\n");
 }
 
+/* What a visitor sees on the home page, used to compare a website with its competitors. One word at a time through plain text, because that costs
+   almost no computing time. slimmed: the same page after slim(), enough to find a chat tool. */
+export function pageFacts(raw, slimmed = raw) {
+  const low = raw.slice(0, 5e5).toLowerCase();
+  const near = (word, after, re) => { for (let i = low.indexOf(word), n = 0; i >= 0 && n < 400; i = low.indexOf(word, i + 1), n++) if (re.test(low.slice(Math.max(0, i - 24), i + after))) return true; return false; };
+  return {
+    reviews: near("testimonial", 12, /testimonials?/) || near("review", 24, /google reviews?|star reviews?|reviews from|client reviews|customer reviews|"review"|aggregate/) || near("trust", 10, /trustpilot|trustindex/) || near("elfsight", 8, /elfsight/) || near("s say", 6, /(client|customer)s say/),
+    offer: near("free ", 24, /free (quote|estimate|consult|inspection|call|case review|trial|shipping|delivery|returns|audit|demo)/),
+    chat: /tawk\.to|intercom(?:cdn|\.io)|crisp\.chat|livechatinc|tidio|js\.driftt|zdassets|wa\.me\/|api\.whatsapp/.test(slimmed),
+    desc: (raw.slice(0, 60000).match(/<meta[^>]{10,700}>/gi) || []).some((t) => /name=["']?description/i.test(t) && /content=["'][^"']{20,}/i.test(t)),
+  };
+}
+
 export async function runScan({ input, type, get }) {
   input = String(input || "").trim().slice(0, 300);
   if (!input) return { status: 400, body: { error: "Enter your website address." } };
@@ -36,7 +49,9 @@ export async function runScan({ input, type, get }) {
   }
 
   const size = page.text.length, start = page.text.slice(0, 8000);
-  page.text = slim(page.text);
+  const raw = page.text;
+  page.text = slim(raw);
+  const facts = pageFacts(raw, page.text);
 
   /* everything else is read at the same time, with short limits, so the report stays fast */
   const soft = (url) => get(url, 4e5, 2, 2400).then((r) => (r.status < 400 ? { url: r.url, text: slim(r.text) } : null)).catch(() => null);
@@ -53,7 +68,7 @@ export async function runScan({ input, type, get }) {
   const report = analyze({ type, url: page.url, status: page.status, size, start, pages: [{ url: page.url, html: page.text }, ...more.map((p) => ({ url: p.url, html: p.text }))], gtm, gtag });
   const missing = report.checks.filter((c) => c.status !== "ok"), when = new Date().toISOString();
   return {
-    status: 200, body: { ok: true, page: page.url, siteType: type, ...report },
+    status: 200, body: { ok: true, page: page.url, siteType: type, ...report, facts: { ...report.ways, ...facts } },
     log: {
       created_at: when, url: page.url.slice(0, 300), host: new URL(page.url).hostname, type, platform: report.platform, score: report.score,
       tags_found: report.tools.length, events_found: report.counted, events_total: report.found, issues: missing.length,

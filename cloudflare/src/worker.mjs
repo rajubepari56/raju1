@@ -29,7 +29,7 @@ const seen = new Map();
 function tooMany(ip) {
   const now = Date.now(), list = (seen.get(ip) || []).filter((t) => now - t < 3600e3);
   list.push(now); seen.set(ip, list); if (seen.size > 5000) seen.clear();
-  return list.length > 20;
+  return list.length > 45;                                                                                     // one report with two competitors is three checks
 }
 
 /* a plain page at the Worker's own address, to run a check without the website */

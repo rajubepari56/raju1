@@ -205,6 +205,7 @@ export function analyze(input) {
   return {
     score, headline,
     blocked, platform, checks: blocked ? [] : checks.map(({ weight, ...c }) => c), counted, found, keyEvents,
+    ways: { form: act.form > 0, call: act.call.length > 0, booking: !!act.booking, whatsapp: act.whatsapp },
     pages: pages.map((p) => p.url), events: gEvents.slice(0, 12), metaEvents,
     tools: [
       tool("Google Tag Manager", gtm.length, gtm.map((g) => g.id).join(", ")), tool("Google Analytics", ga4.length, ga4.join(", ")), tool("Google Ads", ads.length, ads.join(", ")),

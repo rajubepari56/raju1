@@ -1,6 +1,7 @@
 // Quick test of the report engine on made-up sites: node scripts/test-analyze.mjs
 import assert from "node:assert/strict";
 import { analyze, nextPages, readContainer } from "../netlify/lib/analyze.mjs";
+import { pageFacts, runScan } from "../netlify/lib/scan-core.mjs";
 
 const pad = "<p>" + "Some page text. ".repeat(150) + "</p>";
 const lib = ';var x="ad_storage ad_user_data analytics_storage server_container_url gtag";';               // Google's library mentions these in EVERY container
@@ -54,4 +55,11 @@ assert.deepEqual(nextPages('<a href="/about">a</a><a href="/contact-us/">c</a><a
 r = run("leads", contact + '<a href="https://www.medical.com/x">m</a><a href="tel:+12065550101">a</a><a href="tel:206-555-0101">b</a>'); assert.equal(st(r, "booking"), undefined);
 for (const u of ["https://cal.com/raju", "https://app.cal.com/embed.js", "https:\\/\\/calendly.com\\/raju"]) assert.equal(st(run("leads", contact + `<a href="${u}">b</a>`), "booking"), "bad", u);
 assert.ok(run("leads", '<a href="tel:+12065550101">a</a><a href="tel:206-555-0101">b</a>').checks.find((c) => c.id === "call").why?.includes("1 phone number ") ?? true);
+// 10. what the comparison uses
+assert.deepEqual(run("leads", contact).ways, { form: true, call: true, booking: false, whatsapp: true });
+assert.deepEqual(pageFacts('<meta content="We fix roofs in Austin and nearby towns." name="description"><h2>What our customers say</h2><a>Get a Free Estimate</a>'), { reviews: true, offer: true, chat: false, desc: true });
+assert.deepEqual(pageFacts("<p>hello</p>"), { reviews: false, offer: false, chat: false, desc: false });
+const site = pad + contact + '<meta name="description" content="Kitchen remodeling for busy families">';
+const full = await runScan({ input: "x.com", type: "leads", get: async (url) => ({ status: 200, url, text: site }) });
+assert.deepEqual(full.body.facts, { form: true, call: true, booking: false, whatsapp: true, reviews: false, offer: false, chat: true, desc: true });
 console.log("report engine: all tests passed");

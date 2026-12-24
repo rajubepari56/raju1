@@ -7,6 +7,9 @@ booking_url: https://calendly.com/rajubepari/30min
 reply_time: ''
 # Address of the free website check. Empty = /api/scan on this website. This one is the Cloudflare Worker.
 check_api: https://website-check.rajubepari.workers.dev
+# AI chat (assets/js/raju-chat.js). Empty = buttons and built-in answers only. To turn on the AI: the chat Worker address and the public Turnstile SITE key.
+chat_worker: ''
+chat_turnstile: ''
 gtm_id: GTM-TZVTKKVM
 ga4_id: ''
 google_site_verification: ''

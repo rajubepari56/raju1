@@ -68,8 +68,11 @@ Put the verification code (the `content` value of the Google meta tag) in `_data
 7. Search Console: add the verification code to `_data/settings.yml`, deploy, verify, and submit `https://rajubepari.netlify.app/sitemap.xml`.
 9. Run Lighthouse on the live URL.
 
+## AI chat button (`assets/js/raju-chat.js`)
+The "Ask me" button on every page. The file is kept exactly as Claude Duet made it (version 1.2). For new facts or answers ask Claude Duet (https://claude.ai/duet, task "Add an AI chat bot to my portfolio site") and replace the file. Today it uses its buttons and built-in answers. To turn on the AI, put the chat Worker address and the public Turnstile SITE key in `_data/settings.yml` (`chat_worker`, `chat_turnstile`). Its dark look comes from `assets/css/main.css`.
+
 ## Free website check (`/tracking-checker/`)
-Visitors enter their website address and get a report: which calls, forms, bookings and sales are counted, what is missing, and what to fix first.
+Visitors answer four questions (business, where they run ads, what bothers them, their website and up to two competitors). `assets/js/checker.js` checks each website, writes the summary and the main problem, and compares the websites.
 
 - `netlify/lib/analyze.mjs` writes the report. It reads the page, the tags published in Tag Manager (and what makes them fire) and the public Google Analytics settings. Test it with `npm test`.
 - `netlify/lib/scan-core.mjs` fetches the home page plus up to two more pages (contact, or product and cart).

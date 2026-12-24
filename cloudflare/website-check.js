@@ -56,10 +56,10 @@ function readActions(pages) {
   return {
     form: forms.length || (embeds.length ? 1 : 0),
     formTool: embeds[0] || "",
-    call: match(/href=["']tel:([^"']+)/gi, code).map((n) => n.replace(/[^\d+]/g, "")).filter((n, i, a) => n && a.indexOf(n) === i),
+    call: match(/href=["']tel:([^"']+)/gi, code).map((n) => n.replace(/\D/g, "").slice(-10)).filter((n, i, a) => n && a.indexOf(n) === i),
     email: match(/href=["']mailto:([^"'?]+@[^"'?]+)/gi, code),
     whatsapp: /href=["'][^"']*(wa\.me\/|api\.whatsapp\.com|whatsapp:\/\/)/i.test(code),
-    booking: (code.match(/(calendly\.com|cal\.com\/|acuityscheduling\.com|squareup\.com\/appointments|setmore\.com|simplybook|housecallpro\.com|opentable\.|bookings\.|booksy\.com|fresha\.com|tidycal\.com)/i) || [])[1] || ""
+    booking: ((code.match(/\\?\/\\?\/(?:[\w-]+\.)*(calendly\.com|cal\.com|acuityscheduling\.com|squareup\.com\\?\/appointments|setmore\.com|simplybook\.(?:me|it)|housecallpro\.com|opentable\.(?:com|co\.uk|com\.au)|booksy\.com|fresha\.com|tidycal\.com)(?=[\\\/"'?])/i) || [])[1] || "").replace(/\\/g, "")
   };
 }
 var ALIAS = {
@@ -114,7 +114,7 @@ function analyze(input) {
   else if (empty.length) add("gtm", 15, "bad", "Your Tag Manager is empty", `${empty[0].id} is on your page, but there is nothing published inside it. It counts nothing today.`, "Add your Google Analytics and lead counting inside it, then press Publish.");
   if (ga4.length) add("analytics", 15, "ok", "Google Analytics is on your website", `I found ${ga4.slice(0, 2).join(" and ")}. It counts your visitors.`);
   else if (oldGa.length) add("analytics", 15, "bad", "Your Google Analytics is the old version", `${oldGa[0]} stopped collecting data in 2023. You have no visitor numbers from it.`, "Set up Google Analytics 4 and connect it to your website.");
-  else add("analytics", 15, "bad", "I found no Google Analytics", "You cannot see how many people visit your website or where they come from.", "Set up Google Analytics 4 and connect it to your website.");
+  else add("analytics", 15, "bad", "I found no Google Analytics", "Without it, you cannot see how many people visit or where they come from. If yours runs from a private server, I cannot see it.", "Set up Google Analytics 4 and connect it to your website.");
   const act = readActions(pages);
   let found = 0, counted = 0;
   const evidence = (k) => {
@@ -192,6 +192,7 @@ function analyze(input) {
     counted,
     found,
     keyEvents,
+    ways: { form: act.form > 0, call: act.call.length > 0, booking: !!act.booking, whatsapp: act.whatsapp },
     pages: pages.map((p) => p.url),
     events: gEvents.slice(0, 12),
     metaEvents,
@@ -260,6 +261,19 @@ function slim(html) {
   single('<div class="calendly', 5);
   return out.join("\n");
 }
+function pageFacts(raw, slimmed = raw) {
+  const low = raw.slice(0, 5e5).toLowerCase();
+  const near = (word, after, re) => {
+    for (let i = low.indexOf(word), n = 0; i >= 0 && n < 400; i = low.indexOf(word, i + 1), n++) if (re.test(low.slice(Math.max(0, i - 24), i + after))) return true;
+    return false;
+  };
+  return {
+    reviews: near("testimonial", 12, /testimonials?/) || near("review", 24, /google reviews?|star reviews?|reviews from|client reviews|customer reviews|"review"|aggregate/) || near("trust", 10, /trustpilot|trustindex/) || near("elfsight", 8, /elfsight/) || near("s say", 6, /(client|customer)s say/),
+    offer: near("free ", 24, /free (quote|estimate|consult|inspection|call|case review|trial|shipping|delivery|returns|audit|demo)/),
+    chat: /tawk\.to|intercom(?:cdn|\.io)|crisp\.chat|livechatinc|tidio|js\.driftt|zdassets|wa\.me\/|api\.whatsapp/.test(slimmed),
+    desc: (raw.slice(0, 6e4).match(/<meta[^>]{10,700}>/gi) || []).some((t) => /name=["']?description/i.test(t) && /content=["'][^"']{20,}/i.test(t))
+  };
+}
 async function runScan({ input, type, get: get2 }) {
   input = String(input || "").trim().slice(0, 300);
   if (!input) return { status: 400, body: { error: "Enter your website address." } };
@@ -273,7 +287,9 @@ async function runScan({ input, type, get: get2 }) {
     return { status: 422, body: { error: /not a public|Only|Enter a full|redirect/.test(m) ? m : "I could not open that website. Check the address and try again." } };
   }
   const size = page.text.length, start = page.text.slice(0, 8e3);
-  page.text = slim(page.text);
+  const raw = page.text;
+  page.text = slim(raw);
+  const facts = pageFacts(raw, page.text);
   const soft = (url) => get2(url, 4e5, 2, 2400).then((r) => r.status < 400 ? { url: r.url, text: slim(r.text) } : null).catch(() => null);
   const google = (id, path) => get2(`https://www.googletagmanager.com/${path}?id=${id}`, 12e5, 0, 2400, '"runtime":').then((r) => ({ id, ok: r.status === 200, js: r.text })).catch(() => null);
   const gtmIds = uniq2(page.text.match(/\bGTM-[A-Z0-9]{5,9}\b/g) || []).slice(0, 2);
@@ -287,7 +303,7 @@ async function runScan({ input, type, get: get2 }) {
   const missing = report.checks.filter((c) => c.status !== "ok"), when = (/* @__PURE__ */ new Date()).toISOString();
   return {
     status: 200,
-    body: { ok: true, page: page.url, siteType: type, ...report },
+    body: { ok: true, page: page.url, siteType: type, ...report, facts: { ...report.ways, ...facts } },
     log: {
       created_at: when,
       url: page.url.slice(0, 300),
@@ -347,7 +363,7 @@ function tooMany(ip) {
   list.push(now);
   seen.set(ip, list);
   if (seen.size > 5e3) seen.clear();
-  return list.length > 20;
+  return list.length > 45;
 }
 var PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Website check | Raju Bepari</title>
 <style>body{font:18px/1.55 system-ui,sans-serif;color:#33405a;max-width:720px;margin:0 auto;padding:40px 20px}h1,h2,b{color:#101b33;line-height:1.15}form{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}input,select,button{font:inherit;min-height:50px;padding:10px 14px;border:1px solid #8a94a8;border-radius:6px;background:#fff}input{flex:1 1 240px}button{background:#2b3ccb;color:#fff;border-color:#2b3ccb;font-weight:600}li{margin:0 0 14px}.ok b{background:#ffe168}</style>

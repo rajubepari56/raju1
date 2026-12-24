@@ -32,6 +32,7 @@
   <script src="/assets/js/motion.js" defer></script>
   {% if page.url == "/" %}<script src="/assets/js/home.js" defer></script>{% endif %}
   {% if page.url == "/" or page.url == "/about/" %}<script src="/assets/js/effects.js" defer></script>{% endif %}
+  <script src="/assets/js/raju-chat.js" data-worker="{{ site.data.settings.chat_worker }}" data-turnstile="{{ site.data.settings.chat_turnstile }}" data-position="left" data-color="#2B2FC7" data-greeting-delay="{% if page.url == "/tracking-checker/" or page.url == "/contact/" or page.url == "/thank-you/" %}0{% else %}9{% endif %}" defer></script>
   {% if page.url == "/tracking-checker/" %}<script src="/assets/js/checker.js" defer></script>{% endif %}
 </body>
 </html>

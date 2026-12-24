@@ -1,24 +1,73 @@
 ---
 layout: default
-title: "Free Website Tracking Checker"
+title: "Free Website and Ads Check"
 crumb: Free website check
-description: "Enter your website address and see in seconds if it is set up to count your leads and sales. Free, no sign-up."
+description: "Answer 4 quick questions and see what is holding your ads back, what to fix first, and where your competitors are ahead. Free, no sign-up."
 permalink: /tracking-checker/
 ---
 <header class="head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Free website check</span></nav>
-    <h1>Is your website counting your leads and sales?</h1>
-    <p class="lead">Enter your address. You get a report that shows which calls, forms and sales are counted, what is missing, and what to fix first.</p>
-    <form class="tcf" id="tc-form" action="/tracking-checker/" method="get" novalidate data-checker="tc" data-api="{{ site.data.settings.check_api | default: '/api/scan' }}" data-wa="{{ site.data.settings.whatsapp }}" data-book="{{ site.data.settings.booking_url }}">
-      <fieldset class="tcf__type"><legend class="sr">What kind of website is it?</legend>
-        <label class="tcf__opt"><input type="radio" name="type" value="leads" checked><span>I want calls and leads</span></label>
-        <label class="tcf__opt"><input type="radio" name="type" value="store"><span>I sell online</span></label>
+    <h1>What is holding your ads back?</h1>
+    <p class="lead">Answer 4 quick questions. I read your website and your competitors' websites, then show you the main problem, what to fix first and where they are ahead of you.</p>
+    <form class="wz glass" id="tc-form" action="/tracking-checker/" method="get" novalidate data-checker="tc" data-root="" data-api="{{ site.data.settings.check_api | default: '/api/scan' }}" data-wa="{{ site.data.settings.whatsapp }}" data-book="{{ site.data.settings.booking_url }}">
+      <div class="wz__bar" aria-hidden="true"><i id="wz-bar"></i></div>
+      <p class="wz__n" id="wz-n">Question 1 of 4</p>
+
+      <fieldset class="wz__s">
+        <legend tabindex="-1">What does your business do?</legend>
+        <div class="wz__os">
+          <label class="wz__o"><input type="radio" name="biz" value="service"><span>Local service, like home repair or cleaning</span></label>
+          <label class="wz__o"><input type="radio" name="biz" value="store"><span>Online shop</span></label>
+          <label class="wz__o"><input type="radio" name="biz" value="pro"><span>Professional, like a law firm or clinic</span></label>
+          <label class="wz__o"><input type="radio" name="biz" value="food"><span>Restaurant or caf&eacute;</span></label>
+          <label class="wz__o"><input type="radio" name="biz" value="other"><span>Something else</span></label>
+        </div>
+        <label class="wz__l" for="wz-what">What do you sell, and where? <span class="small">(optional)</span></label>
+        <input class="field" id="wz-what" name="what" type="text" maxlength="80" placeholder="Kitchen remodeling in Seattle">
       </fieldset>
-      <label class="sr" for="tc-url">Your website address</label>
-      <input class="tcf__in field" id="tc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
-      <button class="btn" type="submit">Get my report</button>
+
+      <fieldset class="wz__s" hidden>
+        <legend tabindex="-1">Where do you run ads now?</legend>
+        <p class="small">Pick all that you use.</p>
+        <div class="wz__os">
+          <label class="wz__o"><input type="checkbox" name="ads" value="google"><span>Google Ads</span></label>
+          <label class="wz__o"><input type="checkbox" name="ads" value="meta"><span>Facebook and Instagram</span></label>
+          <label class="wz__o"><input type="checkbox" name="ads" value="microsoft"><span>Microsoft (Bing)</span></label>
+          <label class="wz__o"><input type="checkbox" name="ads" value="tiktok"><span>TikTok</span></label>
+          <label class="wz__o"><input type="checkbox" name="ads" value="linkedin"><span>LinkedIn</span></label>
+          <label class="wz__o"><input type="checkbox" name="ads" value="none"><span>I do not run ads yet</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="wz__s" hidden>
+        <legend tabindex="-1">What bothers you most right now?</legend>
+        <div class="wz__os">
+          <label class="wz__o"><input type="radio" name="pain" value="customers"><span>I pay for clicks, but get few customers</span></label>
+          <label class="wz__o"><input type="radio" name="pain" value="which"><span>I cannot tell which ad works</span></label>
+          <label class="wz__o"><input type="radio" name="pain" value="match"><span>My reports do not match my real sales</span></label>
+          <label class="wz__o"><input type="radio" name="pain" value="maps"><span>People nearby do not find me on Google</span></label>
+          <label class="wz__o"><input type="radio" name="pain" value="rejected"><span>Google rejected my products or ads</span></label>
+          <label class="wz__o"><input type="radio" name="pain" value="unsure"><span>I am not sure, I just want a check</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="wz__s" hidden>
+        <legend tabindex="-1">Which websites should I compare?</legend>
+        <label class="wz__l" for="tc-url">Your website</label>
+        <input class="field" id="tc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com">
+        <div class="f-row">
+          <div><label class="wz__l" for="wz-r1">A competitor <span class="small">(optional)</span></label><input class="field" id="wz-r1" name="r1" type="text" inputmode="url" autocomplete="off" placeholder="theirwebsite.com"></div>
+          <div><label class="wz__l" for="wz-r2">Another competitor <span class="small">(optional)</span></label><input class="field" id="wz-r2" name="r2" type="text" inputmode="url" autocomplete="off" placeholder="theirwebsite.com"></div>
+        </div>
+      </fieldset>
+
       <p class="tcf__err" id="tc-err" role="alert" hidden></p>
+      <div class="wz__nav">
+        <button class="btn btn--ghost" type="button" id="wz-back" hidden>Back</button>
+        <button class="btn" type="submit" id="wz-next">Next</button>
+      </div>
+      <noscript><p>This check needs JavaScript. Please <a href="/contact/">send me a message</a> and I will check your website by hand.</p></noscript>
     </form>
   </div>
 </header>
@@ -27,7 +76,7 @@ permalink: /tracking-checker/
     <h2 class="sr">Your report</h2>
     <div id="tc-out" class="rep" aria-live="polite" hidden></div>
     <div id="tc-demo" class="rep" hidden></div>
-    <p class="small rep__keep">I keep the website address you check, so I can see how the tool is used. I do not keep your name or email.</p>
+    <p class="small rep__keep">I keep the website addresses you check, so I can see how the tool is used. Your answers stay in your browser until you choose to send them to me.</p>
   </div>
 </section>
 <script type="application/json" id="tc-sample">{% include example-report.json %}</script>
