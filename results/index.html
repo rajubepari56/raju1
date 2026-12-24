@@ -10,7 +10,7 @@ permalink: /results/
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Results</span></nav>
     <h1>Real accounts, real numbers</h1>
-    <p class="lead">Every number here comes from a real ad account or from the client's own reports. I keep client names private. Results are different for every business and are never guaranteed.</p>
+    <p class="lead">Every number here comes from a real ad account or from the client's own reports. Client names are kept private. Results differ for every business and are never guaranteed.</p>
   </div>
 </header>
 <section class="sec" id="case-studies">
@@ -28,9 +28,9 @@ permalink: /results/
 </section>
 <section class="sec" id="reviews">
   <div class="wrap">
-    <h2>What clients wrote about me</h2>
-    <p class="lead">Copied exactly as written on Upwork. Some clients came back for a second or third project. <a href="{{ site.data.settings.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="results">See my Upwork profile</a></p>
-    <div class="quotes quotes--all">{% for r in site.data.reviews.items %}{% include review.html r=r %}{% endfor %}</div>
+    <h2>Client reviews</h2>
+    <p class="lead">Copied exactly as clients wrote them on Upwork. Several clients came back for a second or third project. <a href="{{ site.data.settings.socials.upwork }}" target="_blank" rel="noopener me" data-event="upwork_click" data-link-location="results">See my Upwork profile</a></p>
+    {% include reviews-slider.html %}
   </div>
 </section>
-{% include close.html title="Want to see what is possible for you?" loc="results" %}
+{% include close.html title="Would you like to know what is possible for your business?" loc="results" %}

@@ -55,8 +55,11 @@
     seo: { label: 'Get found on Google Maps', url: SITE + '/services/local-seo/', text: 'Show up when nearby customers search, and turn those views into calls and bookings.' },
     aeo: { label: 'Get mentioned by ChatGPT', url: SITE + '/services/ai-search-optimization/', text: 'Make your business easy for ChatGPT and Google\u2019s AI answers to understand and mention.' }
   };
+  var AI = !!(CFG.worker && CFG.siteKey), NAME = AI ? 'Raju\u2019s AI assistant' : 'Raju\u2019s assistant';   // without the AI, the answers are written by Raju
   var L = {
     allServices: { label: 'All services', url: SITE + '/services/' },
+    check: { label: 'Free website check', url: SITE + '/tracking-checker/' },
+    book: { label: 'Book a free 30-minute call', url: 'https://calendly.com/rajubepari/30min' },
     cases: { label: 'Case studies', url: SITE + '/results/' },
     upwork: { label: 'Client reviews on Upwork', url: UPWORK },
     wa: { label: 'Message Raju on WhatsApp', url: WA_HELLO },
@@ -73,10 +76,17 @@
   ];
   var ACTION_CHIPS = { cases: { id: 'cases', label: 'See case studies' }, contact: { id: 'contact', label: 'Contact Raju' }, services: { id: 'services', label: 'Services' } };
 
+  // Buttons that lead from one answer to the next.
+  var C = {
+    sales: { id: 'sales', label: 'I want more sales' }, leads: { id: 'leads', label: 'I want more leads' }, adsRun: { id: 'adsRun', label: 'My ads are running' }, adsNone: { id: 'adsNone', label: 'I have no ads yet' },
+    clicks: { id: 'clicks', label: 'Clicks, but no customers' }, which: { id: 'which', label: 'I can\u2019t tell which ad works' }, match: { id: 'match', label: 'My numbers don\u2019t match' }, maps: { id: 'maps', label: 'Not found on Google Maps' },
+    rejected: { id: 'rejected', label: 'Products rejected' }, fast: { id: 'fast', label: 'How fast can it work?' }, spend: { id: 'spend', label: 'How much should I spend?' }, price: { id: 'pricing', label: 'Pricing' }, call: { id: 'contact', label: 'Book a free call' }, proof: { id: 'cases', label: 'See case studies' }
+  };
+
   function svc(k) { return { text: S[k].label + ': ' + S[k].text + '\nRead more:', links: [S[k], L.cases, L.wa] }; }
   var ANSWERS = {
     greet: function () {
-      return { text: 'Hi! I\u2019m Raju\u2019s AI assistant. Ask me how to get more customers from your ads, or tap a button below.', chips: CHIPS };
+      return { text: 'Hi! I\u2019m ' + NAME + '. What would you like to improve? Tap one, or type your question.', chips: [C.sales, C.leads, C.which, C.maps, C.price] };
     },
     services: function () {
       return { text: 'Raju offers 9 services. Tap one to read more, or ask me about it.', links: [S.ads, S.ga4, S.gtm, S.meta, S.sgtm, S.enh, S.gmc, S.seo, S.aeo, L.allServices], chips: [CHIPS[1], CHIPS[2]] };
@@ -89,8 +99,8 @@
     },
     contact: function () {
       return {
-        text: 'The fastest way to reach Raju is WhatsApp. He usually replies within a few hours (he works from Bangladesh, UTC+6). There\u2019s no booking calendar, so to set up a call, just message him and pick a time that suits you.',
-        links: [L.wa, L.email, L.form, L.upwork], chips: [CHIPS[1], CHIPS[3]]
+        text: 'The fastest way to reach Raju is WhatsApp. He usually replies within a few hours (he works from Bangladesh, UTC+6). You can also pick a time for a free 30-minute call yourself.',
+        links: [L.wa, L.book, L.email, L.form], chips: [CHIPS[1], CHIPS[3]]
       };
     },
     pricing: function () {
@@ -104,31 +114,66 @@
     timezone: function () { return { text: 'Raju is in Bangladesh (UTC+6). He overlaps with US, UK and Australian working hours and usually replies on WhatsApp within a few hours.', links: [L.wa], chips: [CHIPS[2]] }; },
     agency: function () { return { text: 'Yes. Raju works behind the scenes for agencies on tracking and Google Ads, with clear notes your team can reuse.', links: [L.wa, L.allServices], chips: [CHIPS[1], CHIPS[3]] }; },
     guarantee: function () { return { text: 'No honest specialist can promise ad results. What Raju does promise is careful setup, testing and clear reporting, so you know what is working.', links: [L.cases], chips: [CHIPS[1], CHIPS[2]] }; },
-    unsure: function () { return { text: 'I\u2019m not sure about that one. Raju can answer it himself on WhatsApp, usually within a few hours.', links: [L.wa, L.email], chips: CHIPS }; }
+    sales: function () { return { text: 'Low sales usually come from one of three things:\n- The wrong people see your ads or your website.\n- People visit, but the page does not make them buy.\n- Sales are not counted properly, so the budget goes to the wrong ads.\nThe free website check shows which one to look at first. Are you running ads now?', links: [L.check, S.ads], chips: [C.adsRun, C.adsNone, C.fast] }; },
+    leads: function () { return { text: 'To get more leads, Raju works in this order:\n- Show your ads to people who are searching for your service now.\n- Stop paying for searches that never bring a customer.\n- Count every call and form, so Google learns who your real customers are.\nAre you running ads now?', links: [S.ads, L.check], chips: [C.adsRun, C.adsNone, C.fast] }; },
+    fast: function () { return { text: 'Here is an honest answer. For Google Ads, the first check takes 2 to 3 days and the first changes usually go live within about a week. You can often see early signs in a few weeks, because Google needs time to learn. Nobody can promise a number of leads or sales in one week. If it is urgent, message Raju today and tell him what you sell and where.', links: [L.wa, L.book], chips: [C.adsRun, C.adsNone, C.price] }; },
+    adsRun: function () { return { text: 'Good, then there is something to improve right away. Which one sounds most like you?', links: [L.check], chips: [C.clicks, C.which, C.match, C.rejected] }; },
+    adsNone: function () { return { text: 'Then you can start the right way. Before you spend anything, three things should be ready:\n- One clear page for what you sell.\n- Calls, forms and sales counted correctly.\n- A short list of the searches your buyers really use.\nTell Raju what you sell and where, and he will say whether ads make sense for you.', links: [L.wa, L.book, S.ads], chips: [C.spend, C.price, C.proof] }; },
+    clicks: function () { return { text: 'If you get clicks but few customers, the ads are often showing for the wrong searches, or the page does not match what people looked for. Raju checks the real search words, blocks the ones that waste money and makes the ads learn from real leads and sales.', links: [S.ads, L.check, L.cases], chips: [C.call, C.price, C.fast] }; },
+    which: function () { return { text: 'That is a counting problem, and it can be fixed. Raju sets up your website so every call, form and sale is counted once, next to the ad that brought it. Then you know which ad to keep and which one to stop.', links: [S.gtm, L.check], chips: [C.call, C.price, C.proof] }; },
+    match: function () { return { text: 'Small differences between reports are normal. Big ones usually mean that something is missing or counted twice. Raju compares your reports with your real orders or leads, finds the reason and fixes it.', links: [S.ga4, S.sgtm, L.check], chips: [C.call, C.price] }; },
+    maps: function () { return { text: 'To show up on Google Maps you need a complete Google profile, real reviews and clear pages for your service and area. Raju improves all three, so nearby customers can find you and call you.', links: [S.seo, L.wa], chips: [C.call, C.price] }; },
+    rejected: function () { return { text: 'Google always has a reason for rejected products or a suspended account, but its message is often unclear. Raju finds the exact reason, fixes it on your website and in the account, and then asks Google for a new review.', links: [S.gmc, L.wa], chips: [C.call, C.price] }; },
+    spend: function () { return { text: 'It depends on what one customer is worth to you and how much a click costs in your area, so a fixed number would be a guess. You pay Google directly and set the daily limit yourself. In a free call Raju can look at your market and suggest a safe amount to start with.', links: [L.book, L.wa], chips: [C.price, C.proof] }; },
+    trust: function () { return { text: 'You can check Raju\u2019s work before you decide: his Upwork profile shows client reviews, and the results page has case studies with real numbers. You get a written quote before work starts, and your accounts stay in your name.', links: [L.upwork, L.cases], chips: [C.call, C.price] }; },
+    access: function () { return { text: 'Your ad and analytics accounts stay in your name. You give Raju access to the accounts he works on, and you can remove it at any time. Please never send passwords in this chat.', links: [L.wa], chips: [C.call, C.price] }; },
+    who: function () { return { text: 'Raju Bepari is an independent Google Ads and tracking specialist with 7+ years of hands-on digital marketing experience. He works alone, so the person you talk to is the person who does the work.', links: [{ label: 'About Raju', url: SITE + '/about/' }, L.upwork], chips: [CHIPS[0], C.proof, C.call] }; },
+    rivals: function () { return { text: 'The free website check compares your website with a competitor\u2019s. It shows what they have and you don\u2019t, and what to fix first. It takes about a minute.', links: [L.check], chips: [C.sales, C.leads] }; },
+    site: function () { return { text: 'Raju\u2019s main work is ads, tracking and local SEO. For your website he can tell you what stops visitors from calling or buying. Start with the free check, or send him your address.', links: [L.check, L.wa], chips: [CHIPS[0], C.price] }; },
+    thanks: function () { return { text: 'You\u2019re welcome! If you want Raju to look at your ads himself, message him or book a free call.', links: [L.wa, L.book], chips: [CHIPS[0], C.proof] }; },
+    hello: function () { return { text: 'Hello! What would you like to improve?', chips: [C.sales, C.leads, C.which, C.maps, C.price] }; },
+    unsure: function () { return { text: 'I want to give you a useful answer. Which of these is closest to your question? You can also ask Raju directly on WhatsApp.', links: [L.wa], chips: [C.sales, C.leads, C.which, C.maps, C.price] }; }
   };
+  // The first line that fits wins, so the special questions come before the general ones. Common Bangla words written in English letters are included.
   var RULES = [
-    [/(price|pricing|cost|quote|rate|charge|fee|budget|how much|package)/i, 'pricing'],
-    [/(case stud|portfolio|result|example|proof|sample|past work|previous work|review|testimonial|roas)/i, 'cases'],
-    [/(guarantee|promise)/i, 'guarantee'],
+    [/^\W*(hi+|hello|hey|salam|assalamu.*|good (morning|evening|afternoon)|yo|hola)\W*$/i, 'hello'],
+    [/^\W*(ok(ay)?[ ,]*)?(thanks?|thank you|thx|dhonnobad|great|nice|cool|bye)\b.{0,20}$/i, 'thanks'],
+    [/(guarantee|promise|guaranty)/i, 'guarantee'],
+    [/(password|access|safe|secur|my account stay|own the account)/i, 'access'],
+    [/(trust|scam|fake|legit|genuine|why (should|choose|hire)|biswas)/i, 'trust'],
+    [/(with[ie]n|in) (a|one|1|2|two|few|\d+)?\s*(day|week|month)|\b(fast|quick|quickly|urgent|asap|immediately|how soon|tara ?tari|joldi)\b|(how soon|when will i see)/i, 'fast'],
+    [/(how long|how many days|timeline|turnaround|deadline|take to|koto ?din)/i, 'timeline'],
+    [/(ad|ads|daily|monthly|google|start(ing)?) (budget|spend)|(how much|what).{0,25}\b(spend|invest)\b|minimum budget/i, 'spend'],
+    [/(price|pricing|cost|quote|\brates?\b|charge|\bfees?\b|budget|how much|package|koto taka|\btaka\b|\bdam\b|\u09A6\u09BE\u09AE|\u099F\u09BE\u0995\u09BE)/i, 'pricing'],
     [/(agency|agencies|white.?label)/i, 'agency'],
-    [/(time ?zone|where are you|location|located|bangladesh|available|hours)/i, 'timezone'],
-    [/(how long|how many days|timeline|turnaround|deadline|take to)/i, 'timeline'],
-    [/(shopify|woocommerce|wix|wordpress|webflow|platform|cms)/i, 'platforms'],
-    [/(merchant|feed|disapprov|suspen)/i, 'gmc'],
-    [/(server.?side|sgtm|stape)/i, 'sgtm'],
-    [/(enhanced|offline conv|crm|hubspot|salesforce)/i, 'enh'],
-    [/(meta|facebook|instagram|pixel|capi|conversions api)/i, 'meta'],
+    [/(merchant|\bfeed\b|disapprov|suspen|reject|products? not (show|approv))/i, 'rejected'],
+    [/(competitor|compare|rival)/i, 'rivals'],
+    [/(which|what) (ad|ads|campaign|keyword)s?\b.{0,25}(work|bring|best)|can.?t tell|don.?t know (which|what|where).{0,30}(work|from|ad)/i, 'which'],
+    [/(don.?t|do not|not|doesn.?t|never) (match|add up)|mismatch|wrong (number|data|report)|double count|duplicate|numbers? (is|are) (wrong|different)|missing (sale|order|conversion|purchase)/i, 'match'],
+    [/(click|traffic|visitor).{0,40}\b(no|not|but|few|without|nai|zero)\b|\b(waste|wasting|losing money|low roas)\b|\bads?\b.{0,12}not work/i, 'clicks'],
+    [/(near ?by|google maps?|map pack|local seo|\bgbp\b|business profile|citation|local customers)/i, 'maps'],
+    [/(case stud|portfolio|result|example|proof|sample|past work|previous work|review|testimonial|\broas\b)/i, 'cases'],
+    [/(server.?side|sgtm|stape|ad ?block)/i, 'sgtm'],
+    [/(enhanced|offline conv|\bcrm\b|hubspot|salesforce)/i, 'enh'],
+    [/(ai search|\baeo\b|\bgeo\b|\bllm|chatgpt|perplexity|gemini)/i, 'aeo'],
+    [/(\bpixel\b|\bcapi\b|conversions api|\bmeta\b|facebook|instagram)/i, 'meta'],
     [/(ga4|google analytics|analytics)/i, 'ga4'],
-    [/(gtm|tag manager|consent)/i, 'gtm'],
-    [/(local seo|gbp|business profile|map pack|google maps|citation)/i, 'seo'],
-    [/(ai search|aeo|geo\b|llm|chatgpt|perplexity)/i, 'aeo'],
-    [/(google ads|adwords|ppc|performance max|pmax|shopping ads|search ads|campaign)/i, 'ads'],
-    [/(contact|whatsapp|e-?mail|call|book|meeting|talk|hire|reach|phone|upwork)/i, 'contact'],
-    [/(service|offer|what do you do|help with|skills)/i, 'services']
+    [/(gtm|tag manager|consent|tracking|conversion)/i, 'gtm'],
+    [/(no ads|not running|never (run|ran|tried)|new business|just start|want to start|start(ing)? (ads|google|a business))/i, 'adsNone'],
+    [/(\bleads?\b|enquir|inquir|more calls?|phone calls?|no calls?|booking|appointment|\bclients?\b|customers?|\bcustomar|\u09B2\u09BF\u09A1|\u0995\u09BE\u09B8\u09CD\u099F\u09AE\u09BE\u09B0)/i, 'leads'],
+    [/(\bsales?\b|\bsells?\b|selling|\borders?\b|revenue|\bprofit|\bgrow|bikri|bechakena|\u09B8\u09C7\u09B2|\u09AC\u09BF\u0995\u09CD\u09B0\u09BF|business (is )?(slow|down|bad))/i, 'sales'],
+    [/(google ads|adwords|\bppc\b|performance max|pmax|shopping ads|search ads|campaign|\bads?\b)/i, 'ads'],
+    [/(shopify|woocommerce|\bwix\b|wordpress|webflow|platform|\bcms\b)/i, 'platforms'],
+    [/(time ?zone|where (are you|is raju|do you)|location|located|bangladesh|working hours|open now)/i, 'timezone'],
+    [/(who (are|is)|about (you|raju)|experience|your name|certif)/i, 'who'],
+    [/(contact|whatsapp|e-?mail|\bcall\b|\bbook\b|meeting|\btalk\b|\bhire\b|reach|phone|number|upwork|calendly|jogajog)/i, 'contact'],
+    [/(\bseo\b|rank|google search)/i, 'maps'],
+    [/(website|web ?site|landing page|\bpage\b)/i, 'site'],
+    [/(service|offer|what do you do|help|skills|ki koren)/i, 'services']
   ];
   function localAnswer(q) {
     for (var i = 0; i < RULES.length; i++) {
-      if (RULES[i][0].test(q)) { var k = RULES[i][1]; return S[k] ? svc(k) : ANSWERS[k](); }
+      if (RULES[i][0].test(q)) { var k = RULES[i][1]; return ANSWERS[k] ? ANSWERS[k]() : svc(k); }
     }
     return ANSWERS.unsure();
   }
@@ -140,6 +185,7 @@
       var x = new URL(u);
       if (x.protocol !== 'https:') return false;
       if (x.hostname === 'rajubepari.netlify.app') return true;
+      if (x.hostname === 'calendly.com' && x.pathname.indexOf('/rajubepari/30min') === 0) return true;
       if (x.hostname === 'wa.me' && x.pathname === '/8801710992866') return true;
       if (x.hostname === 'www.upwork.com' && x.pathname.indexOf('/freelancers/~016342bc13e6f8ffb5') === 0) return true;
       if (x.hostname === 'www.linkedin.com' && x.pathname.indexOf('/in/rajubepari0-seo-expert') === 0) return true;
@@ -149,6 +195,7 @@
   function linkType(u) {
     if (/^mailto:/i.test(u)) return 'email';
     if (/wa\.me/.test(u)) return 'whatsapp';
+    if (/calendly\.com/.test(u)) return 'booking';
     if (/upwork\.com/.test(u)) return 'upwork';
     if (/linkedin\.com/.test(u)) return 'linkedin';
     if (/\/results\//.test(u)) return 'case_studies';
@@ -225,7 +272,7 @@
   function build() {
     var style = el('style', { id: 'rc-style' }); style.textContent = css; document.head.appendChild(style);
     root = el('div', { id: 'rc-root' }); root.style.setProperty('--rc-c', CFG.color);
-    var btn = el('button', { id: 'rc-btn', type: 'button', 'aria-label': 'Open chat with Raju\u2019s AI assistant', 'aria-expanded': 'false' });
+    var btn = el('button', { id: 'rc-btn', type: 'button', 'aria-label': 'Open chat with ' + NAME, 'aria-expanded': 'false' });
     btn.innerHTML = ICON_CHAT; btn.appendChild(document.createTextNode('Ask me'));
     btn.addEventListener('click', function () { openChat('button'); });
 
@@ -233,7 +280,7 @@
     av.addEventListener('error', function () { var d = el('div', { id: 'rc-av', text: 'RB' }); av.parentNode.replaceChild(d, av); });
     var close = el('button', { id: 'rc-close', type: 'button', 'aria-label': 'Close chat', text: '\u00d7' });
     close.addEventListener('click', closeChat);
-    var head = el('div', { id: 'rc-head' }, [av, el('div', { cls: 'rc-t' }, [el('b', { text: 'Raju\u2019s AI assistant' }), el('span', { text: 'Ask about services, results or pricing' })]), close]);
+    var head = el('div', { id: 'rc-head' }, [av, el('div', { cls: 'rc-t' }, [el('b', { text: NAME }), el('span', { text: 'Ask about services, results or pricing' })]), close]);
 
     msgsBox = el('div', { id: 'rc-msgs', role: 'log', 'aria-live': 'polite' });
     tsBox = el('div', { id: 'rc-ts' });
@@ -244,10 +291,10 @@
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input.value); } });
     input.addEventListener('input', function () { input.style.height = '44px'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; });
     var foot = el('div', { id: 'rc-foot' });
-    foot.appendChild(document.createTextNode('AI answers can be wrong. For a quote, message Raju. '));
+    foot.appendChild(document.createTextNode(AI ? 'AI answers can be wrong. For a quote, message Raju. ' : 'Quick answers. For a quote, message Raju. '));
     foot.appendChild(el('a', { href: L.privacy.url, text: 'Privacy' }));
 
-    panel = el('div', { id: 'rc-panel', role: 'dialog', 'aria-label': 'Chat with Raju\u2019s AI assistant' }, [head, msgsBox, tsBox, form, foot]);
+    panel = el('div', { id: 'rc-panel', role: 'dialog', 'aria-label': 'Chat with ' + NAME }, [head, msgsBox, tsBox, form, foot]);
     root.appendChild(panel); root.appendChild(btn);
     document.body.appendChild(root);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('rc-open')) closeChat(); });

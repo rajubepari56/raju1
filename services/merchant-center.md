@@ -12,7 +12,7 @@ related:
 - ga4
 - meta-pixel-capi
 h1: Get your products showing on Google again
-outcome: If Google rejected your products or suspended your shop account, I find the reason, fix it and ask Google to review it again.
+outcome: When Google rejects your products or suspends your account, I find the exact reason, correct it and send a clear review request.
 also: Google Merchant Center, product disapprovals, account suspension, product feed
 pairs:
 - now: Your products are rejected and the message from Google is hard to understand.

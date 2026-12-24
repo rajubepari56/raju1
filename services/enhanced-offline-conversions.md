@@ -10,8 +10,8 @@ related:
 - google-ads
 - server-side-tracking
 - ga4
-h1: Teach Google who your real customers are
-outcome: A form is not a sale. I send your closed sales back to Google Ads, so it learns to find people who really buy.
+h1: Show Google who your real customers are
+outcome: Not every lead becomes a customer. I send your closed sales back to Google Ads, so it learns to find people who really buy.
 also: Offline conversion tracking, enhanced conversions, CRM import for Google Ads
 pairs:
 - now: Google treats a spam form and a signed job the same.

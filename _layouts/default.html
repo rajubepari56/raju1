@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>(function(e){e.className="js";try{if(!sessionStorage.getItem("rb_pl")){e.className+=" has-preloader";sessionStorage.setItem("rb_pl","1")}}catch(x){}})(document.documentElement);</script>
+  <script>(function(e){e.className="js";try{if(!sessionStorage.getItem("rb_pl")){e.className+=" has-preloader";sessionStorage.setItem("rb_pl","1")}}catch(x){}try{var m=/[?&]motion=(on|off)/.exec(location.search);if(m)localStorage.setItem("rb_motion",m[1]);var v=localStorage.getItem("rb_motion")}catch(x){}if(v==="off"||(v!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))e.className+=" calm"})(document.documentElement);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0A0B1E">
   {% if site.data.settings.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.data.settings.google_site_verification }}">{% endif %}
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/main.css?v={{ site.time | date: '%s' }}">
   {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {%- assign page_title = page.meta_title | default: page.title -%}{%- capture full_title -%}{{ page_title }} | {{ site.title }}{%- endcapture -%}
   <title>{% if full_title.size > 60 %}{{ page_title | escape }}{% else %}{{ full_title | escape }}{% endif %}</title>
@@ -28,11 +28,11 @@
   {% include footer.html %}
   {% include consent-banner.html %}
   <script src="/assets/js/activity.js" defer></script>
-  <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/motion.js" defer></script>
-  {% if page.url == "/" %}<script src="/assets/js/home.js" defer></script>{% endif %}
-  {% if page.url == "/" or page.url == "/about/" %}<script src="/assets/js/effects.js" defer></script>{% endif %}
-  <script src="/assets/js/raju-chat.js" data-worker="{{ site.data.settings.chat_worker }}" data-turnstile="{{ site.data.settings.chat_turnstile }}" data-position="left" data-color="#2B2FC7" data-greeting-delay="{% if page.url == "/tracking-checker/" or page.url == "/contact/" or page.url == "/thank-you/" %}0{% else %}9{% endif %}" defer></script>
-  {% if page.url == "/tracking-checker/" %}<script src="/assets/js/checker.js" defer></script>{% endif %}
+  <script src="/assets/js/main.js?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="/assets/js/motion.js?v={{ site.time | date: '%s' }}" defer></script>
+  {% if page.url == "/" %}<script src="/assets/js/home.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {% if page.url == "/" or page.url == "/about/" %}<script src="/assets/js/effects.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  <script src="/assets/js/raju-chat.js?v={{ site.time | date: '%s' }}" data-worker="{{ site.data.settings.chat_worker }}" data-turnstile="{{ site.data.settings.chat_turnstile }}" data-position="left" data-color="#2B2FC7" data-greeting-delay="{% if page.url == "/tracking-checker/" or page.url == "/contact/" or page.url == "/thank-you/" %}0{% else %}9{% endif %}" defer></script>
+  {% if page.url == "/tracking-checker/" %}<script src="/assets/js/checker.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </body>
 </html>

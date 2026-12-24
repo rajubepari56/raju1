@@ -11,7 +11,7 @@ related:
 - ga4
 - google-tag-manager
 h1: Get found on Google Maps by people near you
-outcome: When someone nearby needs what you sell, your business should be easy to find, easy to trust and easy to call.
+outcome: When someone nearby needs what you offer, your business should be easy to find, easy to trust and easy to call. I improve your Google profile, your local pages and your reviews.
 also: Local SEO, Google Business Profile, citations, local pages
 pairs:
 - now: Competitors show up on Google Maps and you do not.

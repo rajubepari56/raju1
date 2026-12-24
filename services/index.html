@@ -2,20 +2,20 @@
 layout: default
 title: "Google Ads and Tracking Services"
 crumb: Services
-description: "Google Ads, tracking, Google Analytics, Merchant Center and local SEO from one independent specialist. Simple words, clear quotes, honest advice."
+description: "Google Ads, tracking, Google Analytics, Merchant Center and local SEO from one independent specialist. Clear quotes, tested work and honest advice."
 permalink: /services/
 ---
 <header class="head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Services</span></nav>
-    <h1>What I can fix for you</h1>
-    <p class="lead">Pick the one that sounds like your problem. If you are not sure, book a free call and I will tell you where to start.</p>
+    <h1>Google Ads, tracking and local SEO services</h1>
+    <p class="lead">Choose the service that fits your goal. If you are not sure, book a free call and I will tell you where to start.</p>
     <div class="btns">{% include whatsapp.html class="magnetic" loc="services_hub" %}{% include book.html class="btn--ghost" loc="services_hub" %}</div>
   </div>
 </header>
 {% assign ads = site.data.services | where: "group", "Ads" %}{% assign tr = site.data.services | where: "group", "Tracking" %}{% assign seo = site.data.services | where: "group", "SEO" %}
 <section class="sec"><div class="wrap"><h2 class="reveal">Get more from your ads</h2>{% include services-list.html items=ads loc="services_hub" %}</div></section>
-<section class="sec"><div class="wrap"><h2 class="reveal">Know what is working</h2>{% include services-list.html items=tr class="cards--3" loc="services_hub" %}</div></section>
-<section class="sec"><div class="wrap"><h2 class="reveal">Be easy to find</h2>{% include services-list.html items=seo loc="services_hub" %}</div></section>
+<section class="sec"><div class="wrap"><h2 class="reveal">Know what works</h2>{% include services-list.html items=tr class="cards--3" loc="services_hub" %}</div></section>
+<section class="sec"><div class="wrap"><h2 class="reveal">Get found by more customers</h2>{% include services-list.html items=seo loc="services_hub" %}</div></section>
 <section class="sec"><div class="wrap"><h2 class="reveal">Services by industry</h2>{% include industries-list.html class="cards--4" loc="services_hub" %}</div></section>
-{% include close.html title="Not sure what you need?" text="Tell me what is going wrong. In a free 30-minute call I look at your setup and tell you what to fix first." loc="services_cta" form="audit" %}
+{% include close.html title="Not sure where to start?" text="Tell me about your goal. In a free 30-minute call I review your setup and tell you what to fix first." loc="services_cta" form="audit" %}

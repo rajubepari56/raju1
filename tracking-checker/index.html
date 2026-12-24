@@ -2,20 +2,21 @@
 layout: default
 title: "Free Website and Ads Check"
 crumb: Free website check
-description: "Answer 4 quick questions and see what is holding your ads back, what to fix first, and where your competitors are ahead. Free, no sign-up."
+description: "Answer a few quick questions and see what is holding your ads back, what to fix first, and where your competitors are ahead. Free, no sign-up."
 permalink: /tracking-checker/
 ---
 <header class="head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Free website check</span></nav>
     <h1>What is holding your ads back?</h1>
-    <p class="lead">Answer 4 quick questions. I read your website and your competitors' websites, then show you the main problem, what to fix first and where they are ahead of you.</p>
+    <p class="lead">I ask you a few quick questions, one at a time. Then I read your website and your competitors' websites, and show you the main problem, what to fix first and where they are ahead of you.</p>
     <form class="wz glass" id="tc-form" action="/tracking-checker/" method="get" novalidate data-checker="tc" data-api="{{ site.data.settings.check_api | default: '/api/scan' }}" data-wa="{{ site.data.settings.whatsapp }}" data-book="{{ site.data.settings.booking_url }}">
       <div class="wz__bar" aria-hidden="true"><i id="wz-bar"></i></div>
-      <p class="wz__n" id="wz-n">Question 1 of 4</p>
+      <ul class="wz__log" id="wz-log" aria-label="Your answers so far" hidden></ul>
+      <div class="wz__who"><img src="/assets/images/raju.webp" width="52" height="52" alt=""><p class="wz__n" id="wz-n">Question 1</p></div>
 
-      <fieldset class="wz__s">
-        <legend tabindex="-1">What does your business do?</legend>
+      <fieldset class="wz__s" data-q="biz">
+        <legend tabindex="-1">What type of business do you have?</legend>
         <div class="wz__os">
           <label class="wz__o"><input type="radio" name="biz" value="service"><span>Local service, like home repair or cleaning</span></label>
           <label class="wz__o"><input type="radio" name="biz" value="store"><span>Online shop</span></label>
@@ -23,24 +24,45 @@ permalink: /tracking-checker/
           <label class="wz__o"><input type="radio" name="biz" value="food"><span>Restaurant or caf&eacute;</span></label>
           <label class="wz__o"><input type="radio" name="biz" value="other"><span>Something else</span></label>
         </div>
-        <label class="wz__l" for="wz-what">What do you sell, and where? <span class="small">(optional)</span></label>
-        <input class="field" id="wz-what" name="what" type="text" maxlength="80" placeholder="Kitchen remodeling in Seattle">
+        <div class="wz__other" data-other="biz" hidden>
+          <label class="wz__l" for="wz-biz-other">Tell me what your business does</label>
+          <textarea class="field" id="wz-biz-other" name="biz_other" rows="2" maxlength="120" placeholder="I run a dance school for children in Austin"></textarea>
+        </div>
       </fieldset>
 
-      <fieldset class="wz__s" hidden>
-        <legend tabindex="-1">Where do you run ads now?</legend>
-        <p class="small">Pick all that you use.</p>
+      <fieldset class="wz__s" data-q="what" hidden>
+        <legend tabindex="-1">What do you sell, and where?</legend>
+        <p class="small">One short line is enough. You can skip this.</p>
+        <input class="field" id="wz-what" name="what" type="text" maxlength="100" aria-label="What do you sell, and where?" placeholder="Kitchen remodeling in Seattle">
+      </fieldset>
+
+      <fieldset class="wz__s" data-q="run" hidden>
+        <legend tabindex="-1">Are you running ads now?</legend>
+        <div class="wz__os">
+          <label class="wz__o"><input type="radio" name="run" value="yes"><span>Yes, my ads are running</span></label>
+          <label class="wz__o"><input type="radio" name="run" value="before"><span>I ran ads before, but stopped</span></label>
+          <label class="wz__o"><input type="radio" name="run" value="no"><span>No, not yet</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="wz__s" data-q="ads" hidden>
+        <legend tabindex="-1">Where do your ads run?</legend>
+        <p class="small">Pick all that you use, then press Next.</p>
         <div class="wz__os">
           <label class="wz__o"><input type="checkbox" name="ads" value="google"><span>Google Ads</span></label>
           <label class="wz__o"><input type="checkbox" name="ads" value="meta"><span>Facebook and Instagram</span></label>
           <label class="wz__o"><input type="checkbox" name="ads" value="microsoft"><span>Microsoft (Bing)</span></label>
           <label class="wz__o"><input type="checkbox" name="ads" value="tiktok"><span>TikTok</span></label>
           <label class="wz__o"><input type="checkbox" name="ads" value="linkedin"><span>LinkedIn</span></label>
-          <label class="wz__o"><input type="checkbox" name="ads" value="none"><span>I do not run ads yet</span></label>
+          <label class="wz__o"><input type="checkbox" name="ads" value="other"><span>Somewhere else</span></label>
+        </div>
+        <div class="wz__other" data-other="ads" hidden>
+          <label class="wz__l" for="wz-ads-other">Where else do you run ads?</label>
+          <textarea class="field" id="wz-ads-other" name="ads_other" rows="2" maxlength="80" placeholder="Yelp and Nextdoor"></textarea>
         </div>
       </fieldset>
 
-      <fieldset class="wz__s" hidden>
+      <fieldset class="wz__s" data-q="pain" hidden>
         <legend tabindex="-1">What bothers you most right now?</legend>
         <div class="wz__os">
           <label class="wz__o"><input type="radio" name="pain" value="customers"><span>I pay for clicks, but get few customers</span></label>
@@ -49,17 +71,25 @@ permalink: /tracking-checker/
           <label class="wz__o"><input type="radio" name="pain" value="maps"><span>People nearby do not find me on Google</span></label>
           <label class="wz__o"><input type="radio" name="pain" value="rejected"><span>Google rejected my products or ads</span></label>
           <label class="wz__o"><input type="radio" name="pain" value="unsure"><span>I am not sure, I just want a check</span></label>
+          <label class="wz__o"><input type="radio" name="pain" value="other"><span>Something else</span></label>
+        </div>
+        <div class="wz__other" data-other="pain" hidden>
+          <label class="wz__l" for="wz-pain-other">Tell me what is going wrong</label>
+          <textarea class="field" id="wz-pain-other" name="pain_other" rows="2" maxlength="200" placeholder="My calls dropped by half since September"></textarea>
         </div>
       </fieldset>
 
-      <fieldset class="wz__s" hidden>
-        <legend tabindex="-1">Which websites should I compare?</legend>
-        <label class="wz__l" for="tc-url">Your website</label>
-        <input class="field" id="tc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com">
-        <div class="f-row">
-          <div><label class="wz__l" for="wz-r1">A competitor <span class="small">(optional)</span></label><input class="field" id="wz-r1" name="r1" type="text" inputmode="url" autocomplete="off" placeholder="theirwebsite.com"></div>
-          <div><label class="wz__l" for="wz-r2">Another competitor <span class="small">(optional)</span></label><input class="field" id="wz-r2" name="r2" type="text" inputmode="url" autocomplete="off" placeholder="theirwebsite.com"></div>
-        </div>
+      <fieldset class="wz__s" data-q="url" hidden>
+        <legend tabindex="-1">What is your website address?</legend>
+        <input class="field" id="tc-url" name="url" type="text" inputmode="url" autocomplete="url" aria-label="Your website address" placeholder="yourwebsite.com">
+      </fieldset>
+
+      <fieldset class="wz__s" data-q="rivals" hidden>
+        <legend tabindex="-1">Which competitor should I compare you with?</legend>
+        <p class="small">Type the website of a business you lose customers to. You can skip this.</p>
+        <input class="field" id="wz-r1" name="r1" type="text" inputmode="url" autocomplete="off" aria-label="Competitor website" placeholder="theirwebsite.com">
+        <button class="linklike wz__add" type="button" id="wz-add">Add one more competitor</button>
+        <input class="field" id="wz-r2" name="r2" type="text" inputmode="url" autocomplete="off" aria-label="Second competitor website" placeholder="anotherwebsite.com" hidden>
       </fieldset>
 
       <p class="tcf__err" id="tc-err" role="alert" hidden></p>

@@ -1,7 +1,7 @@
 ---
 seo:
   type: Article
-title: An online roofing shop sold 120% more in about 5 months
+title: 120% more sales for an online roofing supplier in about 5 months
 meta_title: '4x ROAS Case Study: Roofing Supplier'
 description: 'Google Ads, Shopping and Performance Max rebuild for an e-commerce roofing supplier in Belgium: 4x average ROAS and 120% sales growth over about 5 months.'
 order: 1

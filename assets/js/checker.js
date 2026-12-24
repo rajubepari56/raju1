@@ -1,4 +1,4 @@
-/* Free website check: asks four questions, reads the visitor's website and up to two competitors, and writes the report. */
+/* Free website check: asks one question at a time, reads the visitor's website and up to two competitors, and writes the report. */
 (function () {
   'use strict';
   var d = document, form = d.querySelector('form[data-checker]'); if (!form) return;
@@ -19,7 +19,7 @@
     return j;
   }
 
-  /* ---------- the four questions ---------- */
+  /* ---------- the questions, one at a time ---------- */
   var ADS = { google: 'Google Ads', meta: 'Facebook and Instagram', microsoft: 'Microsoft (Bing)', tiktok: 'TikTok', linkedin: 'LinkedIn' };
   var BIZ = { service: 'a local service business', store: 'an online shop', pro: 'a professional business', food: 'a restaurant or caf\u00e9', other: 'a business' };
   var PAIN = {
@@ -29,21 +29,80 @@
     maps: ['People nearby do not find you on Google', 'Improve your Google profile, reviews and local pages. This website check cannot see your Google profile, so I look at that by hand.', '/services/local-seo/', 'Get found on Google Maps'],
     rejected: ['Google rejected your products or ads', 'Find the exact reason, fix it on the website and in the account, then ask for a new review. The reason is inside your account, so I look at that with you.', '/services/merchant-center/', 'Get your products back on Google']
   };
-  var steps = [].slice.call(form.querySelectorAll('.wz__s')), at = 0, back = d.getElementById('wz-back'), bar = d.getElementById('wz-bar'), num = d.getElementById('wz-n');
-  function picked(name) { return [].map.call(form.querySelectorAll('input[name=' + name + ']:checked'), function (x) { return x.value; }); }
-  function answers() { return { biz: picked('biz')[0] || '', what: form.elements.what.value.trim(), ads: picked('ads'), pain: picked('pain')[0] || '' }; }
-  function say(m, el) { err.textContent = m; err.hidden = !m; if (el) el.focus(); }
-  function go(i, quiet) {
-    at = i; steps.forEach(function (s, k) { s.hidden = k !== i; }); back.hidden = i === 0; say('');
-    btn.textContent = i === steps.length - 1 ? 'Get my report' : 'Next'; num.textContent = 'Question ' + (i + 1) + ' of ' + steps.length; bar.style.width = (i + 1) / steps.length * 100 + '%';
-    if (!quiet) { steps[i].querySelector('legend').focus({ preventScroll: true }); if (form.getBoundingClientRect().top < 100) form.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  }
+  var steps = {}, order = [], at = 'biz', seen = {}, given = false, back = d.getElementById('wz-back'), bar = d.getElementById('wz-bar'), num = d.getElementById('wz-n'), log = d.getElementById('wz-log'), add = d.getElementById('wz-add'), F = form.elements, moving = 0;
+  [].forEach.call(form.querySelectorAll('.wz__s'), function (s) { var q = s.getAttribute('data-q'); steps[q] = s; order.push(q); });
   var URLISH = /^(https?:\/\/)?[^\s\/]+\.[^\s\/.]{2,}(\/\S*)?$/i;
-  back.addEventListener('click', function () { go(at - 1); });
-  form.addEventListener('change', function (e) {
-    var t = e.target; if (t.name !== 'ads') return;                                        // "no ads yet" and the platforms exclude each other
-    [].forEach.call(form.querySelectorAll('input[name=ads]'), function (x) { if (t.checked && x !== t && (t.value === 'none' || x.value === 'none')) x.checked = false; });
+  function picked(name) { return [].map.call(form.querySelectorAll('input[name=' + name + ']:checked'), function (x) { return x.value; }); }
+  function text(name) { return F[name].value.trim().replace(/\s+/g, ' '); }
+  function own(name) { return picked(name).indexOf('other') >= 0 ? text(name + '_other') : ''; }                     // what they wrote after "Something else"
+  function answers() {
+    var biz = picked('biz')[0] || '', runs = picked('run')[0] || '';
+    return { biz: biz, what: biz === 'other' ? own('biz') : text('what'), run: runs, ads: runs === 'yes' ? picked('ads').filter(function (x) { return x !== 'other'; }) : ['none'], adsOther: runs === 'yes' ? own('ads') : '', pain: picked('pain')[0] || '', painOther: own('pain') };
+  }
+  /* the questions that fit this visitor: whoever wrote what they do is not asked again, and only people with ads are asked where */
+  function path() {
+    var biz = picked('biz')[0], runs = picked('run')[0];
+    return order.filter(function (q) { return !(q === 'what' && biz === 'other') && !(q === 'ads' && runs && runs !== 'yes') && !(q === 'url' && given); });
+  }
+  function say(m, el) { err.textContent = m; err.hidden = !m; if (el) el.focus(); }
+  function label() {
+    var p = path(), last = p[p.length - 1] === at, empty = (at === 'what' && !text('what')) || (at === 'rivals' && !text('r1') && !text('r2'));
+    btn.textContent = last ? (empty ? 'Skip and show my report' : 'Show my report') : empty ? 'Skip' : 'Next';
+  }
+  var SHORT = { service: 'Local service', store: 'Online shop', pro: 'Professional', food: 'Restaurant or caf\u00e9' };
+  function told(q) {
+    var a = answers();
+    if (q === 'biz') return a.biz === 'other' ? a.what : SHORT[a.biz];
+    if (q === 'what') return text('what');
+    if (q === 'run') return { yes: 'Ads are running', before: 'Stopped my ads', no: 'No ads yet' }[a.run];
+    if (q === 'ads') return places(a);
+    if (q === 'pain') return a.pain === 'other' ? a.painOther : a.pain ? form.querySelector('input[name=pain]:checked + span').textContent : '';
+    if (q === 'url') return text('url');
+    return '';
+  }
+  function places(a) { return list(a.ads.map(function (x) { return ADS[x]; }).filter(Boolean).concat(a.adsOther ? [a.adsOther] : [])); }
+  function drawLog() {
+    var p = path(), h = (given && at !== 'url' ? ['url'] : []).concat(p.filter(function (q) { return q !== at && seen[q]; })).map(function (q) { var t = told(q); return t ? '<li><button type="button" data-to="' + q + '" title="Change this answer"><span>' + esc(t) + '</span><span class="sr">, change this answer</span></button></li>' : ''; }).join('');
+    log.innerHTML = h; log.hidden = !h;
+  }
+  function go(q, quiet) {
+    at = q; order.forEach(function (k) { steps[k].hidden = k !== q; }); say('');
+    var p = path(), i = p.indexOf(q); back.hidden = i < 1; num.textContent = 'Question ' + (i + 1) + ' of ' + p.length; bar.style.width = (i + 1) / p.length * 100 + '%';
+    label(); drawLog(); if (quiet) return;
+    var box = steps[q].querySelector('input[type=text]'), phone = window.matchMedia('(pointer:coarse)').matches;            // on a phone the keyboard would cover the question
+    (box && !phone ? box : steps[q].querySelector('legend')).focus({ preventScroll: true });
+    var top = form.getBoundingClientRect().top; if (top < 100 || top > innerHeight * .6) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function next() {
+    clearTimeout(moving); var n, a = answers(), p;
+    if (at === 'biz' && !a.biz) return say('Pick the one that fits best.');
+    if (at === 'biz' && a.biz === 'other' && a.what.length < 3) return say('Write a few words about your business.', F.biz_other);
+    if (at === 'run' && !a.run) return say('Pick the one that fits best.');
+    if (at === 'ads' && !picked('ads').length) return say('Pick at least one.');
+    if (at === 'ads' && picked('ads').indexOf('other') >= 0 && a.adsOther.length < 2) return say('Write where else you run ads.', F.ads_other);
+    if (at === 'pain' && !a.pain) return say('Pick the one that bothers you most.');
+    if (at === 'pain' && a.pain === 'other' && a.painOther.length < 3) return say('Write a few words about the problem.', F.pain_other);
+    if (at === 'url' && !URLISH.test(text('url'))) return say('Enter your website address, like yourwebsite.com.', input);
+    if (at === 'rivals') { n = [F.r1, F.r2].filter(function (x) { return x.value.trim() && !URLISH.test(x.value.trim()); })[0]; if (n) return say('This address does not look right. Use something like theirwebsite.com.', n); }
+    seen[at] = true; p = path(); push('tracker_question', { step: at });
+    if (at === p[p.length - 1]) { drawLog(); say(''); return run(); }
+    go(p[p.indexOf(at) + 1]);
+  }
+  back.addEventListener('click', function () { clearTimeout(moving); var p = path(); go(p[p.indexOf(at) - 1]); });
+  log.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (!b || busy) return; clearTimeout(moving); if (b.getAttribute('data-to') === 'url') given = false; go(b.getAttribute('data-to')); });
+  add.addEventListener('click', function () { F.r2.hidden = false; add.hidden = true; F.r2.focus(); });
+  function others(name, focus) {
+    var box = form.querySelector('[data-other=' + name + ']'); if (!box) return;
+    var on = picked(name).indexOf('other') >= 0, was = !box.hidden; box.hidden = !on; if (on && !was && focus) F[name + '_other'].focus();
+  }
+  form.addEventListener('change', function (e) { others(e.target.name, false); });
+  form.addEventListener('input', function () { say(''); label(); });                                                        // on typing, not on leaving the box: the button must not move under the mouse
+  form.addEventListener('click', function (e) {
+    var t = e.target; if (!t.matches('.wz__o input') || !e.detail) return;                                                 // a tap or a mouse click; with the keyboard people press Next themselves
+    clearTimeout(moving); if (t.value === 'other') return others(t.name, true);
+    if (t.type === 'radio') moving = setTimeout(next, 320);                                                                // long enough to see the choice light up
   });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName === 'TEXTAREA') { e.preventDefault(); next(); } });
 
   /* ---------- what the answers add to the check ---------- */
   function tool(j, n) { return (j.tools || []).some(function (t) { return t.name === n; }); }
@@ -98,13 +157,13 @@
   var GROUPS = [['bad', 'What to fix first'], ['warn', 'Check these'], ['ok', 'This works']];
   function report(j, a, rivals, sample) {
     j = upgrade(j); a = a || { ads: [] }; rivals = rivals || [];
-    var name = sample ? 'You' : host(j.page), names, h, store = a.biz === 'store', pays = a.ads.filter(function (x) { return ADS[x]; }), extra = j.blocked ? [] : withAds(j, a);
-    var checks = extra.concat(j.checks), bad = checks.filter(function (c) { return c.status === 'bad'; }), c = j.facts && !j.blocked ? compare(j, rivals, store) : null, p = PAIN[a.pain];
+    var name = sample ? 'You' : host(j.page), names, h, store = a.biz === 'store', pays = a.ads.filter(function (x) { return ADS[x]; }).map(function (x) { return ADS[x]; }).concat(a.adsOther ? [a.adsOther] : []), extra = j.blocked ? [] : withAds(j, a);
+    var checks = extra.concat(j.checks), bad = checks.filter(function (c) { return c.status === 'bad'; }), c = j.facts && !j.blocked ? compare(j, rivals, store) : null, p = a.pain === 'other' && a.painOther ? [a.painOther, 'This check cannot answer that by itself. Send me the report and I will look into it with you.', '/contact/?service=audit', 'Ask me about this'] : PAIN[a.pain];
     if (c) names = c.ok.map(function (r, i) { return sample ? 'Competitor' : host(r.page); });
 
     /* the short answer */
-    var you = a.what ? 'You told me: ' + a.what + '. ' : a.biz ? 'You run ' + BIZ[a.biz] + '. ' : '';
-    you += pays.length ? 'You pay for ads on ' + list(pays.map(function (x) { return ADS[x]; })) + '. ' : a.ads.indexOf('none') >= 0 ? 'You do not run ads yet, so this is the best time to get the basics right. ' : '';
+    var you = a.what ? 'You told me: ' + a.what.replace(/[.!?\s]+$/, '') + '. ' : a.biz ? 'You run ' + BIZ[a.biz] + '. ' : '';
+    you += pays.length ? 'You pay for ads on ' + list(pays) + '. ' : a.run === 'before' ? 'You stopped your ads. Fix these things before you start again. ' : a.ads.indexOf('none') >= 0 ? 'You do not run ads yet, so this is the best time to get the basics right. ' : '';
     var paid = extra.filter(function (x) { return x.status === 'bad'; })[0], main, miss = j.found - j.counted;
     if (paid) main = paid.title + '. ' + paid.text;
     else if (bad.length && miss > 0 && j.found) main = (store ? miss + ' of the 4 steps to a sale ' + (miss === 1 ? 'is' : 'are') + ' not counted.' : miss + ' of the ' + j.found + ' ways customers can reach you ' + (miss === 1 ? 'is' : 'are') + ' not counted.') + (pays.length ? ' So your ads cannot learn who becomes a customer, and you cannot see which ad to stop.' : ' When you start ads, you will not see which one works.');
@@ -116,7 +175,7 @@
     if (j.blocked) h += '<h2>' + esc(j.headline) + '</h2></div><p class="rep__note">' + esc(j.blocked) + ' So I will not guess a result. Send me your address and I will check it by hand.</p>';
     else {
       h += '<h2>The short answer</h2></div><div class="rep__sum"><p>' + esc(you) + esc(j.headline) + '</p><p><b>Your main problem:</b> ' + esc(main) + '</p>' +
-        (p ? '<p><b>About what bothers you:</b> ' + esc(p[0]) + '. ' + esc(p[1]) + ' <a href="' + esc(p[2]) + '">' + esc(p[3]) + '</a></p>' : '') + '</div>' +
+        (p ? '<p><b>About what bothers you:</b> ' + esc(p[0].replace(/[.!?\s]+$/, '')) + '. ' + esc(p[1]) + ' <a href="' + esc(p[2]) + '">' + esc(p[3]) + '</a></p>' : '') + '</div>' +
         (j.score == null ? '' : '<div class="rep__score"><p><b data-count="' + j.score + '">' + j.score + '</b> out of 100 for counting your leads and sales</p><span class="rep__bar"><i style="--w:' + j.score + '%"></i></span></div>');
     }
     var part = function (g, open) {
@@ -137,7 +196,7 @@
     if (j.tools && j.tools.length) h += '<h3>Tools I found on ' + (sample ? 'the' : 'your') + ' website</h3><ul class="rep__tools">' + j.tools.map(function (t) { return '<li>' + esc(t.name) + (t.detail && !sample ? ' <small>' + esc(t.detail) + '</small>' : '') + '</li>'; }).join('') + '</ul>';
     h += '<p class="rep__small">' + (sample ? 'These are made-up websites, to show what your report looks like.' : 'I read ' + (j.pages.length === 1 ? '1 page' : j.pages.length + ' pages') + ' (' + j.pages.map(function (x) { try { return esc(new URL(x).pathname); } catch (e) { return ''; } }).join(', ') + ') and what your website shows to everyone. Some things load only after a click, a login or a cookie choice, so this check can miss them. Only a real test proves that each action is counted.') + '</p>';
     if (!sample) {
-      var msg = 'Hi Raju, I checked ' + name + ' on your website.' + (a.what ? '\nWhat we do: ' + a.what : a.biz ? '\nWe are ' + BIZ[a.biz] : '') + (pays.length ? '\nAds: ' + list(pays.map(function (x) { return ADS[x]; })) : '') + (p ? '\nMain worry: ' + p[0].replace(/^You /, 'We ').replace(/^Your /, 'Our ') : '') + (j.score == null ? '' : '\nScore: ' + j.score + ' out of 100') + (bad.length ? '\nTo fix:\n' + bad.slice(0, 3).map(function (x) { return '- ' + x.title; }).join('\n') : '') + (c && c.behind.length ? '\nCompetitors have, we do not: ' + list(c.behind.slice(0, 3).map(function (x) { return x[0][0].toLowerCase(); })) : '') + '\nCan you help?';
+      var msg = 'Hi Raju, I checked ' + name + ' on your website.' + (a.what ? '\nWhat we do: ' + a.what : a.biz ? '\nWe are ' + BIZ[a.biz] : '') + (pays.length ? '\nAds: ' + list(pays) : a.run === 'before' ? '\nAds: we ran ads before and stopped' : a.run === 'no' ? '\nAds: not yet' : '') + (p ? '\nMain worry: ' + (a.pain === 'other' ? p[0] : p[0].replace(/^You /, 'We ').replace(/^Your /, 'Our ')) : '') + (j.score == null ? '' : '\nScore: ' + j.score + ' out of 100') + (bad.length ? '\nTo fix:\n' + bad.slice(0, 3).map(function (x) { return '- ' + x.title; }).join('\n') : '') + (c && c.behind.length ? '\nCompetitors have, we do not: ' + list(c.behind.slice(0, 3).map(function (x) { return x[0][0].toLowerCase(); })) : '') + '\nCan you help?';
       h += '<div class="rep__cta"><p><b>Want me to fix this for you?</b> Send me this report. I will look at it myself and tell you the first step.</p><div class="btns">' +
         '<a class="btn btn--wa" href="https://wa.me/' + esc(WA) + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-event="whatsapp_click" data-link-location="tracker_result" data-service="Website check">Send this report on WhatsApp</a>' +
         '<a class="btn btn--ghost" href="' + esc(BOOK || '/contact/') + '" target="_blank" rel="noopener" data-event="booking_click" data-link-location="tracker_result">Book a free 30-minute call</a></div></div>';
@@ -165,7 +224,7 @@
     if (busy) return; busy = true; btn.disabled = true;
     var a = answers(), type = a.biz === 'store' ? 'store' : 'leads', started = Date.now(), url = input.value.trim(), rivals = [form.elements.r1.value.trim(), form.elements.r2.value.trim()].filter(Boolean);
     if (demo) demo.hidden = true;
-    wait(true, rivals.length); push('tracker_scan_start', { link_location: 'tc', business_type: a.biz, ad_platforms: a.ads.join(','), main_problem: a.pain, competitors: rivals.length });
+    wait(true, rivals.length); push('tracker_scan_start', { link_location: 'tc', business_type: a.biz, ad_platforms: a.ads.concat(a.adsOther ? ['other'] : []).join(','), main_problem: a.pain, competitors: rivals.length });
     try { out.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
     Promise.all([check(url, type)].concat(rivals.map(function (r) { return check(r, type).then(function (x) { return x.ok ? Object.assign(x.j, { asked: r }) : { asked: r }; }).catch(function () { return { asked: r }; }); })))
       .then(function (x) { return new Promise(function (ok) { setTimeout(function () { ok(x); }, Math.max(0, 1600 - (Date.now() - started))); }); })
@@ -178,23 +237,13 @@
       .catch(function () { wait(false); fail('The check is not working right now.', true); push('tracker_scan_error'); })
       .then(function () { busy = false; btn.disabled = false; });
   }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (at === 0 && !picked('biz').length) return say('Pick the one that fits best.');
-    if (at === 1 && !picked('ads').length) return say('Pick at least one, or "I do not run ads yet".');
-    if (at === 2 && !picked('pain').length) return say('Pick the one that bothers you most.');
-    if (at < steps.length - 1) { push('tracker_question', { step: at + 1 }); return go(at + 1); }
-    if (!URLISH.test(input.value.trim())) return say('Enter your website address, like yourwebsite.com.', input);
-    var odd = [form.elements.r1, form.elements.r2].filter(function (x) { return x.value.trim() && !URLISH.test(x.value.trim()); })[0];
-    if (odd) return say('This competitor address does not look right. Use something like theirwebsite.com.', odd);
-    say(''); run();
-  });
-  out.addEventListener('click', function (e) { if (!e.target.closest('[data-again]')) return; go(steps.length - 1, true); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); form.elements.r1.focus({ preventScroll: true }); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (!busy) next(); });
+  out.addEventListener('click', function (e) { if (!e.target.closest('[data-again]')) return; go('rivals', true); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); F.r1.focus({ preventScroll: true }); });
 
-  var q = new URLSearchParams(location.search), site = q.get('url');
-  if (site) input.value = site.slice(0, 200);
+  var q = new URLSearchParams(location.search), site = (q.get('url') || '').trim().slice(0, 200);
+  if (site) { input.value = site; given = URLISH.test(site); }                                                             // they typed it on the home page already
   if (q.get('type') === 'store') form.querySelector('input[name=biz][value=store]').checked = true;
-  form.classList.add('is-on'); go(0, true);
-  if (site) num.textContent = 'I have your website. Question 1 of ' + steps.length;
+  ['biz', 'ads', 'pain'].forEach(function (n) { others(n, false); });                                                      // the browser may bring old answers back
+  form.classList.add('is-on'); go('biz', true);
   var data = d.getElementById('tc-sample'); if (demo && data) { var ex = JSON.parse(data.textContent); show(demo, report(ex.me, ex.answers, ex.rivals, true)); }
 })();

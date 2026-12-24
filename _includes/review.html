@@ -1,5 +1,5 @@
 {%- assign r = include.r -%}
-<figure class="review reveal">
+<figure class="review glass">
   <p class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span>5.0</span></p>
   <blockquote><p>{% if include.short and r.short %}{{ r.short }}{% else %}{{ r.text }}{% endif %}</p></blockquote>
   <figcaption>{{ r.project }}, {{ r.date }}{% if r.repeat %}<br>{{ r.repeat }}{% endif %}</figcaption>

@@ -1,7 +1,7 @@
 ---
 seo:
   type: Article
-title: A Sydney café paid less for every click and every visit
+title: Lower cost per click and per visit for a Sydney café
 meta_title: 'Local Google Ads Case Study: Sydney Café'
 description: 'Local Google Ads rebuild for a Sydney café: average CPC down from A$0.37 to A$0.20 and a lower cost per store visit with Performance Max.'
 order: 2

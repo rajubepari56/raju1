@@ -11,14 +11,14 @@ related:
 - server-side-tracking
 - meta-pixel-capi
 h1: See which ad brought each call, form and sale
-outcome: I set up your website so every real action is counted once and shown next to the ad that brought it. Then you know what to spend more on.
+outcome: Every real action on your website is counted once and matched to the ad that brought it, so you know where to spend more and where to stop.
 also: Google Tag Manager, conversion tracking, call tracking, consent setup
 pairs:
 - now: You cannot tell which ad brought a customer.
   after: Every call, form and sale is matched to its ad.
 - now: Some leads are counted twice and some are missed.
   after: Each lead is counted once.
-- now: Old codes from past helpers are still on your site and nobody knows what they do.
+- now: Old tracking codes are still on your site and nobody knows what they do.
   after: Only what you need stays, with a clear name and note.
 - now: Your site ignores the visitor's cookie choice.
   after: Tracking follows the choice each visitor makes.

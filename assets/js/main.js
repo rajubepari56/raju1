@@ -1,7 +1,7 @@
 /* Shared script: click tracking for Tag Manager, cookie choice, mobile menu and the moving parts of the pages. */
 (function () {
   'use strict';
-  var d = document, w = window, calm = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d = document, w = window, calm = d.documentElement.classList.contains('calm');
   w.dataLayer = w.dataLayer || [];
   function push(o) { w.dataLayer.push(o); }
 
@@ -74,6 +74,9 @@
   var pl = d.getElementById('preloader'); if (pl) setTimeout(function () { pl.remove(); }, 1000);
 
   /* everything below only moves when it is on screen, and stays still for people who ask for less motion */
+  /* footer switch: moving pictures on or off. Without a choice the site follows the visitor's computer setting. */
+  var mo = d.getElementById('motion-btn');
+  if (mo) { mo.textContent = calm ? 'Turn motion on' : 'Turn motion off'; mo.addEventListener('click', function () { try { w.localStorage.setItem('rb_motion', calm ? 'on' : 'off'); } catch (e) {} location.reload(); }); }
   var RB = w.RB = { calm: calm };
   function onSee(list, amount, fn) {
     list = [].slice.call(list); if (!list.length) return;
@@ -146,4 +149,30 @@
   /* steps light up one after another */
   var stp = d.querySelector('.steps');
   if (stp && !calm) onSee([stp], .4, function () { var li = stp.children, k = 0; (function go() { if (!d.hidden) { [].forEach.call(li, function (x, i) { x.classList.toggle('on', i === k % li.length); }); k++; } setTimeout(go, 1600); })(); });
+
+  /* client reviews: a slider. Long reviews are shortened, with a button to open them. */
+  [].forEach.call(d.querySelectorAll('[data-slider]'), function (box) {
+    var tr = box.querySelector('.sld__track'), it = tr.children, bar = box.querySelector('.sld__bar i'), stop = calm, over = false, timer;
+    function step() { return it.length > 1 ? it[1].offsetLeft - it[0].offsetLeft : tr.clientWidth; }
+    function end() { return tr.scrollWidth - tr.clientWidth; }
+    function move(n) {
+      var x = tr.scrollLeft, to = n > 0 && x >= end() - 4 ? 0 : n < 0 && x <= 4 ? end() : (Math.round(x / step()) + n) * step();                  // after the last one it starts again
+      tr.scrollTo({ left: to, behavior: calm ? 'auto' : 'smooth' });
+    }
+    function draw() { var part = tr.clientWidth / tr.scrollWidth, e = end(); bar.style.width = part * 100 + '%'; bar.style.transform = 'translateX(' + (e > 0 ? tr.scrollLeft / e * (1 / part - 1) * 100 : 0) + '%)'; }
+    function halt() { stop = true; clearInterval(timer); }
+    [].forEach.call(box.querySelectorAll('.sld__b'), function (b) { b.addEventListener('click', function () { halt(); move(+b.getAttribute('data-dir')); }); });
+    tr.addEventListener('keydown', function (e) { if (e.target !== tr) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); halt(); move(e.key === 'ArrowRight' ? 1 : -1); } });
+    tr.addEventListener('scroll', draw, { passive: true }); w.addEventListener('resize', draw);
+    tr.addEventListener('pointerdown', halt); tr.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) halt(); }, { passive: true });
+    box.addEventListener('mouseenter', function () { over = true; }); box.addEventListener('mouseleave', function () { over = false; });
+    box.addEventListener('focusin', function () { over = true; }); box.addEventListener('focusout', function () { over = false; });
+    [].forEach.call(box.querySelectorAll('blockquote'), function (q) {
+      if (q.textContent.trim().length < 270) return;
+      var b = d.createElement('button'); b.type = 'button'; b.className = 'sld__more'; b.textContent = 'Read more'; b.setAttribute('aria-expanded', 'false'); q.classList.add('is-cut'); q.parentNode.insertBefore(b, q.nextSibling);
+      b.addEventListener('click', function () { halt(); var cut = q.classList.toggle('is-cut'); b.textContent = cut ? 'Read more' : 'Show less'; b.setAttribute('aria-expanded', String(!cut)); });
+    });
+    draw(); if (stop) return;
+    RB.onSee([box], .3, function () { if (!stop) timer = setInterval(function () { if (!over && !d.hidden) move(1); }, 4500); });
+  });
 })();

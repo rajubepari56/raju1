@@ -6,7 +6,7 @@
    Full license: /assets/effects/LICENSE-portfolio-effects.txt */
 (function () {
   'use strict';
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = document.documentElement.classList.contains('calm');
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var raf = window.requestAnimationFrame.bind(window);

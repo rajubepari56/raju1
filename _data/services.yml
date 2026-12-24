@@ -6,7 +6,7 @@
   color: blue
   name: Google Ads Management
   plain: Google Ads that bring customers
-  line: I run your ads around calls, leads and sales, and cut the searches that waste money.
+  line: Campaigns built around calls, leads and sales, with regular checks to remove wasted spend.
   group: Ads
   short: Google Ads set up and managed around real leads and sales, not clicks.
   url: /services/google-ads/
@@ -15,7 +15,7 @@
   color: yellow
   name: Google Merchant Center
   plain: Get your products back on Google
-  line: I fix rejected products and suspended shop accounts so people can see your products again.
+  line: I resolve rejected products and suspended accounts, so shoppers can find you on Google again.
   group: Ads
   short: Fix rejected products and account suspensions, and keep your products showing on Google.
   url: /services/merchant-center/
@@ -24,7 +24,7 @@
   color: green
   name: Google Tag Manager
   plain: See which ad brought each lead
-  line: I set up your website so every call, form and sale is counted once, next to the ad that brought it.
+  line: Every call, form and sale is counted once and matched to the ad that brought it.
   group: Tracking
   short: Every call, form and sale counted once and matched to the ad that brought it.
   url: /services/google-tag-manager/
@@ -33,7 +33,7 @@
   color: blue
   name: GA4 Setup & Audit
   plain: Website reports you can trust
-  line: I fix your Google Analytics so the numbers match what really happens in your business.
+  line: Google Analytics set up correctly, so your reports reflect what really happens in your business.
   group: Tracking
   short: Google Analytics fixed and set up so your reports match your real leads and sales.
   url: /services/ga4/
@@ -42,7 +42,7 @@
   color: red
   name: Meta Pixel & Conversions API
   plain: Count sales from Facebook and Instagram ads
-  line: I connect your shop or website to Meta so your ads learn from every real sale.
+  line: Your website connected to Meta correctly, so your ads can learn from real sales.
   group: Tracking
   short: Sales and leads from Facebook and Instagram ads counted properly, with no doubles.
   url: /services/meta-pixel-capi/
@@ -50,8 +50,8 @@
   tag: Server-side
   color: green
   name: Server-Side Tracking (sGTM)
-  plain: Stop losing sales from your reports
-  line: Some browsers block tracking. I set up a safer route so fewer sales go missing.
+  plain: Reports that miss fewer sales
+  line: Some browsers block normal tracking. A stronger setup means fewer sales go missing.
   group: Tracking
   short: A stronger tracking setup, so fewer sales go missing when browsers block things.
   url: /services/server-side-tracking/
@@ -59,8 +59,8 @@
   tag: Real sales
   color: yellow
   name: Enhanced & Offline Conversions
-  plain: Teach Google who your real customers are
-  line: I send your closed sales back to Google Ads, so it looks for more people like your best customers.
+  plain: Show Google who your real customers are
+  line: Your closed sales go back to Google Ads, so it can look for more people like your best customers.
   group: Tracking
   short: Your real, closed sales sent back to Google Ads so it can find more people like them.
   url: /services/enhanced-offline-conversions/
@@ -69,7 +69,7 @@
   color: red
   name: Local SEO
   plain: Get found on Google Maps
-  line: I improve your Google profile and website so people nearby find you, call you and visit.
+  line: A stronger Google profile and website, so people nearby can find you, call you and visit.
   group: SEO
   short: Better visibility on Google Maps and local search, for more calls and visits.
   url: /services/local-seo/
@@ -78,7 +78,7 @@
   color: green
   name: AI Search Optimization (AEO, GEO & LLM)
   plain: Get mentioned in AI answers
-  line: I make your business easy for ChatGPT, Gemini and Google's AI answers to understand and mention.
+  line: Clear pages and facts that ChatGPT, Gemini and Google's AI answers can understand and mention.
   group: SEO
   short: Help ChatGPT, Gemini and Google's AI answers understand and mention your business.
   url: /services/ai-search-optimization/

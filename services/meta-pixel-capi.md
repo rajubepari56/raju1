@@ -11,7 +11,7 @@ related:
 - google-tag-manager
 - ga4
 h1: Count every sale from your Facebook and Instagram ads
-outcome: Meta can only find more buyers if it knows who bought. I connect your website to Meta properly, so your ads learn from real sales and leads.
+outcome: Meta finds more buyers when it knows who bought. I connect your website to Meta correctly, so your ads learn from real sales and leads.
 also: Meta Pixel, Conversions API, CAPI, event deduplication
 pairs:
 - now: Meta shows fewer sales than your shop.

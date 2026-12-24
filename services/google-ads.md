@@ -13,16 +13,16 @@ related:
 - enhanced-offline-conversions
 - merchant-center
 h1: Google Ads that bring customers, not just clicks
-outcome: You pay Google every day. I make sure that money goes to people who want to call you, book you or buy from you.
+outcome: Your budget should reach people who are ready to call, book or buy. I build and manage your campaigns around that, and report on real leads and sales.
 also: Google Ads management, Search ads, Shopping ads, Performance Max
 pairs:
 - now: You get clicks, but the phone stays quiet.
   after: Your ads show to people who are ready to buy.
 - now: Part of your budget goes to searches that never bring a customer.
   after: I block those searches every month, so more of your budget works for you.
-- now: Your report talks about clicks and views.
-  after: Your report talks about calls, leads and sales.
-- now: Nobody has checked your account properly for months.
+- now: Your report shows clicks and views.
+  after: Your report shows calls, leads and sales.
+- now: Your account has not had a full check for months.
   after: I check it regularly and tell you what I changed.
 included:
 - A full check of your account before I change anything

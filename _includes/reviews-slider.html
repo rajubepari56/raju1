@@ -1,0 +1,9 @@
+{%- comment -%} Client reviews as a slider. All reviews come from _data/reviews.yml. Moves by itself until the visitor touches it (assets/js/main.js). {%- endcomment -%}
+<div class="sld reveal" data-slider role="region" aria-roledescription="carousel" aria-label="Client reviews">
+  <div class="sld__track" tabindex="0">{% for r in site.data.reviews.items %}<div class="sld__i">{% include review.html r=r %}</div>{% endfor %}</div>
+  <div class="sld__nav">
+    <button type="button" class="sld__b" data-dir="-1" aria-label="Previous reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="sld__bar" aria-hidden="true"><i></i></div>
+    <button type="button" class="sld__b" data-dir="1" aria-label="Next reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>

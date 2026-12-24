@@ -14,14 +14,14 @@ layout: default
 
 <section class="sec">
   <div class="wrap">
-    <h2 class="reveal">The results in numbers</h2>
+    <h2 class="reveal">Results</h2>
     <dl class="stats">{% for m in c.metrics %}<div class="stat glass reveal"><dt>{{ m.label }}</dt><dd>{{ m.value }}{% if m.before and m.before != "" %} <small>was {{ m.before }}</small>{% endif %}</dd>{% if m.note and m.note != "" %}<dd class="stat__n">{{ m.note }}</dd>{% endif %}</div>{% endfor %}</dl>
   </div>
 </section>
 <section class="sec">
   <div class="wrap split">
-    <div class="reveal"><h2>The problem</h2><p>{{ c.challenge }}</p>{% if c.baseline and c.baseline != "" %}<p>{{ c.baseline }}</p>{% endif %}</div>
-    <div class="reveal"><h2>What I did</h2><ul class="ticks">{% for w in c.work %}<li>{{ w }}</li>{% endfor %}</ul></div>
+    <div class="reveal"><h2>The challenge</h2><p>{{ c.challenge }}</p>{% if c.baseline and c.baseline != "" %}<p>{{ c.baseline }}</p>{% endif %}</div>
+    <div class="reveal"><h2>The work</h2><ul class="ticks">{% for w in c.work %}<li>{{ w }}</li>{% endfor %}</ul></div>
   </div>
 </section>
 
@@ -42,4 +42,4 @@ layout: default
 {% if c.data_note and c.data_note != "" %}<div class="wrap"><p class="small" style="padding-block:28px">{{ c.data_note }} Results are different for every business and are never guaranteed.</p></div>{% endif %}
 </article>
 {{ content }}
-{% include close.html title="Want me to look at your ads?" loc="case_study" %}
+{% include close.html title="Would you like a review of your ads?" loc="case_study" %}

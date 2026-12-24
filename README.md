@@ -72,10 +72,19 @@ Put the verification code (the `content` value of the Google meta tag) in `_data
 The "Ask me" button on every page. The file is kept exactly as Claude Duet made it (version 1.2). For new facts or answers ask Claude Duet (https://claude.ai/duet, task "Add an AI chat bot to my portfolio site") and replace the file. Today it uses its buttons and built-in answers. To turn on the AI, put the chat Worker address and the public Turnstile SITE key in `_data/settings.yml` (`chat_worker`, `chat_turnstile`). Its dark look comes from `assets/css/main.css`.
 
 ## Free website check (`/tracking-checker/`)
-Visitors answer four questions (business, where they run ads, what bothers them, their website and up to two competitors). `assets/js/checker.js` checks each website, writes the summary and the main problem, and compares the websites.
+Visitors answer up to seven questions, one on the screen at a time (business, what they sell, if and where they run ads, what bothers them, their website, a competitor). Picking "Something else" opens a writing box. `assets/js/checker.js` checks each website, writes the summary and the main problem, and compares the websites.
 
 - `netlify/lib/analyze.mjs` writes the report. It reads the page, the tags published in Tag Manager (and what makes them fire) and the public Google Analytics settings. Test it with `npm test`.
 - `netlify/lib/scan-core.mjs` fetches the home page plus up to two more pages (contact, or product and cart).
 - It runs on Netlify (`netlify/functions/scan.mjs`, needs a Git or CLI deploy) or on Cloudflare (`cloudflare/SETUP.md`, works with any hosting). Put the Cloudflare address in `check_api` in `_data/settings.yml`.
 - It blocks private addresses, follows only a few redirects and has short time limits.
 - The PHP version in `hostinger/` still uses the older, simpler check. The page can show both.
+
+## Motion
+The site follows the visitor's computer setting ("animation effects"). Anyone can change it with "Turn motion on / off" in the footer, or by opening any page once with `?motion=on`.
+
+## Client reviews
+`_includes/reviews-slider.html` shows every review in `_data/reviews.yml` as a slider on the home page and the results page.
+
+## Chat without the AI
+While `chat_worker` is empty, `assets/js/raju-chat.js` answers from its own list (`ANSWERS` and `RULES`). To add an answer, write it in `ANSWERS` and add the words people type to `RULES`.

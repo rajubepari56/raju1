@@ -10,8 +10,8 @@ related:
 - meta-pixel-capi
 - google-tag-manager
 - enhanced-offline-conversions
-h1: Stop losing sales from your reports
-outcome: Ad blockers and some browsers stop normal tracking from working. I set up a stronger route, so more of your real sales show up in your ad accounts.
+h1: Tracking that misses fewer sales
+outcome: Ad blockers and some browsers stop normal tracking. I set up a stronger, more private route, so more of your real sales reach your ad accounts.
 also: Server-side tracking, server-side Google Tag Manager, sGTM
 pairs:
 - now: Your ad accounts show fewer sales than you really had.

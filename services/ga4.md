@@ -11,7 +11,7 @@ related:
 - server-side-tracking
 - enhanced-offline-conversions
 h1: Website reports that match your real business
-outcome: If your reports say one thing and your sales say another, you cannot make good decisions. I fix Google Analytics so you can trust the numbers.
+outcome: Good decisions need correct numbers. I set up and repair Google Analytics so your reports match your real leads and sales.
 also: Google Analytics 4, GA4 setup, GA4 audit
 pairs:
 - now: Your reports do not match your real leads or sales.
@@ -36,7 +36,7 @@ faqs:
 - q: Why do Google Ads and Google Analytics show different numbers?
   a: They count in different ways, and mistakes in the setup make the gap bigger. I fix the mistakes and explain the rest.
 - q: Will I understand the report?
-  a: Yes. That is the point. I use simple words and show you how to read it.
+  a: Yes. I keep it short, use plain words and show you how to read it.
 - q: How long does it take?
   a: A check takes 2 to 3 days. A full setup takes a few days to a week, depending on your site.
 ---

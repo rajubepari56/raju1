@@ -8,5 +8,5 @@
     {% if c.bars %}<dl class="bars">{% for b in c.bars %}<div{% if b.good %} class="good"{% endif %}><dt>{{ b.label }}</dt><dd><i style="--w:{{ b.width }}%"></i><span>{{ b.value }}</span></dd></div>{% endfor %}</dl>{% endif %}
   </div>
   <p>{{ c.summary }}</p>
-  <p class="case__go"><a href="{{ c.url }}" tabindex="-1" aria-hidden="true">Read the full story</a></p>
+  <p class="case__go"><a href="{{ c.url }}" tabindex="-1" aria-hidden="true">Read the case study</a></p>
 </article>
