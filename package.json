@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "bash scripts/build.sh",
-    "test": "node scripts/test-analyze.mjs",
+    "test": "node scripts/test-analyze.mjs && node scripts/test-chat.mjs",
     "build:worker": "esbuild cloudflare/src/worker.mjs --bundle --format=esm --target=es2022 --charset=utf8 --outfile=cloudflare/website-check.js"
   }
 }

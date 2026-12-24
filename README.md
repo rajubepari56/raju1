@@ -69,7 +69,9 @@ Put the verification code (the `content` value of the Google meta tag) in `_data
 9. Run Lighthouse on the live URL.
 
 ## AI chat button (`assets/js/raju-chat.js`)
-The "Ask me" button on every page. The file is kept exactly as Claude Duet made it (version 1.2). For new facts or answers ask Claude Duet (https://claude.ai/duet, task "Add an AI chat bot to my portfolio site") and replace the file. Today it uses its buttons and built-in answers. To turn on the AI, put the chat Worker address and the public Turnstile SITE key in `_data/settings.yml` (`chat_worker`, `chat_turnstile`). Its dark look comes from `assets/css/main.css`.
+The "Ask me" button on every page. Based on the Claude Duet package, version 1.2, changed on December 24, 2026: new built-in answers and buttons, booking link, new website address.
+Typed questions go to the Cloudflare Worker `raju-chat-ai` (`cloudflare/chat/`). If the AI cannot answer, the built-in answers are used.
+Before anyone changes the chat elsewhere (for example in Claude Duet, https://claude.ai/duet), give them this file and `cloudflare/chat/worker.mjs`, so the new answers are not lost.
 
 ## Free website check (`/tracking-checker/`)
 Visitors answer up to seven questions, one on the screen at a time (business, what they sell, if and where they run ads, what bothers them, their website, a competitor). Picking "Something else" opens a writing box. `assets/js/checker.js` checks each website, writes the summary and the main problem, and compares the websites.
@@ -86,5 +88,5 @@ Normal computers get all the motion. When a computer has "animation effects" swi
 ## Client reviews
 `_includes/reviews-slider.html` shows every review in `_data/reviews.yml` as a slider on the home page and the results page.
 
-## Chat without the AI
-While `chat_worker` is empty, `assets/js/raju-chat.js` answers from its own list (`ANSWERS` and `RULES`). To add an answer, write it in `ANSWERS` and add the words people type to `RULES`.
+## Built-in chat answers
+The buttons, and typed questions while the AI is off or busy, are answered by `assets/js/raju-chat.js` from its own list (`ANSWERS` and `RULES`). To add an answer, write it in `ANSWERS` and add the words people type to `RULES`.

@@ -1,0 +1,12 @@
+import w from '../cloudflare/chat/worker.mjs'; import assert from 'assert';
+const kv=new Map(), O='https://rajubepari56.github.io'; let ai='Raju sends a clear quote. See https://rajubepari56.github.io/raju1/services/google-ads/ and https://evil.com/x now. It costs $500. You will double your sales. It is difficult to guarantee leads.\n\n[[CONTACT]]', seenMsgs;
+const env={ALLOWED_ORIGINS:O+',https://rajubepari.netlify.app',LIMITS:{get:async k=>kv.get(k)??null,put:async(k,v)=>kv.set(k,v)},TURNSTILE_SECRET:'x',SESSION_SECRET:'s'.repeat(40),AI:{run:async(m,p)=>{seenMsgs=p.messages;return{choices:[{message:{content:ai}}]}}},MESSAGES_PER_SESSION:'2'};
+globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'rajubepari56.github.io',action:'raju_chat'}));
+const call=(p,b,o=O)=>w.fetch(new Request('https://w.dev'+p,{method:'POST',headers:{Origin:o,'CF-Connecting-IP':'1.1.1.1'},body:JSON.stringify(b)}),env);
+assert.equal((await call('/session',{turnstile:'t'},'https://evil.com')).status,403);
+const s=await (await call('/session',{turnstile:'t'})).json(); assert(s.session);
+assert.equal((await call('/chat',{session:'bad',message:'hello'})).status,401);
+const r=await (await call('/chat',{session:s.session,message:'price?',history:[{role:'bot',text:'Hi'},{role:'user',text:'hello'},{role:'bot',text:'Hey'}]})).json(); 
+assert(!/evil|500|double/.test(r.reply)&&/difficult/.test(r.reply)&&r.actions[0]==='contact'); assert.deepEqual(seenMsgs.map(m=>m.role),['system','user','assistant','user']);
+assert.equal((await call('/chat',{session:s.session,message:'4111 1111 1111 1111'})).status,400);
+await call('/chat',{session:s.session,message:'again'}); const l=await call('/chat',{session:s.session,message:'third'}); assert.equal(l.status,429); console.log('chat server: all tests passed');
