@@ -417,7 +417,12 @@
   }
 
   /* ---------------- talking to the AI server ---------------- */
-  var tsWidget = null, tsWaiter = null;
+  var tsWidget = null, tsWaiter = null, tsLate = null, tsNote = null, tsMore = null;
+  // Most visitors never see the check. When Cloudflare wants a click, say why and give them time.
+  function askHuman(on) {
+    if (on && !tsNote) { tsNote = el('p', { id: 'rc-ts-note', text: 'One quick check before I answer. Please tick the box below.' }); tsBox.parentNode.insertBefore(tsNote, tsBox); }
+    if (!on && tsNote) { tsNote.parentNode.removeChild(tsNote); tsNote = null; }
+  }
   function loadTurnstile() {
     return new Promise(function (res, rej) {
       if (window.turnstile) return res();
@@ -428,16 +433,19 @@
     });
   }
   function humanToken() {
+    if (tsLate && Date.now() - tsLate.at < 240000) { var late = tsLate.t; tsLate = null; return Promise.resolve(late); }
     return loadTurnstile().then(function () {
       return new Promise(function (res, rej) {
         var done = false;
-        var timer = setTimeout(function () { if (!done) { done = true; rej(new Error('ts-timeout')); } }, 45000);
+        var giveUp = function () { if (!done) { done = true; tsWaiter = null; askHuman(false); rej(new Error('ts-timeout')); } }, timer = setTimeout(giveUp, 45000);
+        tsMore = function () { if (!done) { clearTimeout(timer); timer = setTimeout(giveUp, 180000); } };
         tsWaiter = function (err, token) { if (done) return; done = true; clearTimeout(timer); tsWaiter = null; if (err) rej(err); else res(token); };
         if (tsWidget === null) {
           tsWidget = window.turnstile.render(tsBox, {
             sitekey: CFG.siteKey, action: 'raju_chat', appearance: 'interaction-only', size: 'flexible',
-            callback: function (t) { if (tsWaiter) tsWaiter(null, t); },
-            'error-callback': function () { if (tsWaiter) tsWaiter(new Error('ts-error')); },
+            callback: function (t) { askHuman(false); if (tsWaiter) tsWaiter(null, t); else tsLate = { t: t, at: Date.now() }; },
+            'before-interactive-callback': function () { askHuman(true); if (tsMore) tsMore(); },
+            'error-callback': function () { askHuman(false); if (tsWaiter) tsWaiter(new Error('ts-error')); },
             'expired-callback': function () {}
           });
         } else {

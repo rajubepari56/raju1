@@ -26,7 +26,7 @@ for (const f of await readdir("_site", { recursive: true })) {
       .replace(/\b(href|src|action|data-[a-z-]+|poster)="\/(?!\/)/g, `$1="${base}/`)
       .replace(/\bsrcset="([^"]*)"/g, (m, s) => `srcset="${s.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`)}"`);
   }
-  if (ext === ".js") t = t.replace(/(["'`])\/(contact|thank-you|tracking-checker|services|insights|results)\//g, `$1${base}/$2/`);
+  if (ext === ".js" && !f.endsWith("raju-chat.js")) t = t.replace(/(["'`])\/(contact|thank-you|tracking-checker|services|insights|results)\//g, `$1${base}/$2/`);
   t = t.split(OLD).join(url);
   if (f.endsWith("raju-chat.js")) { const h = new URL(url).hostname; t = t.replace(/rajubepari\.netlify\.app/g, h).replace(/rajubepari\\\.netlify\\\.app/g, h.replace(/\./g, "\\.")); }   // the chat only trusts links to this website
   await writeFile(p, t); n++;

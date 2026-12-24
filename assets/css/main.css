@@ -264,6 +264,7 @@ html body #rc-root{font-family:var(--bf);color:var(--text);z-index:64}html body 
 html body #rc-root #rc-btn{background:var(--bg-2);border:1px solid var(--yellow);min-height:54px;box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 22px rgba(251,188,5,.18)}html body #rc-root #rc-btn svg{color:var(--yellow)}
 html body #rc-root :is(#rc-panel,#rc-greet,#rc-form,#rc-foot,#rc-in){background:var(--bg-2);color:var(--text)}html body #rc-root :is(#rc-panel,#rc-greet){border:1px solid rgba(167,169,214,.34)}html body #rc-root :is(#rc-msgs,#rc-ts){background:var(--bg)}html body #rc-root #rc-form{border-color:var(--line)}html body #rc-root #rc-in{border-color:rgba(167,169,214,.45)}html body #rc-root :is(#rc-foot,#rc-foot a,#rc-greet-x,.rc-links small){color:var(--muted)}
 html body #rc-root :is(.rc-bot,.rc-typing){background:var(--bg-2);border-color:var(--line)}html body #rc-root .rc-links a{background:rgba(10,11,30,.6);border-color:rgba(167,169,214,.3);color:var(--text)}html body #rc-root :is(.rc-links a b,.rc-bot>a){color:var(--link)}html body #rc-root .rc-links a:hover{border-color:var(--blue)}html body #rc-root .rc-chip{background:transparent;border-color:var(--link);color:var(--link)}html body #rc-root .rc-chip:hover{background:var(--indigo);color:#fff}
+html body #rc-root #rc-ts-note{margin:0;padding:10px 16px 6px;background:var(--bg);color:var(--yellow);font-size:14px;text-align:center}
 body:has(#consent:not([hidden])) #rc-root:not(.rc-open){visibility:hidden}
 
 /* cookie choice */
