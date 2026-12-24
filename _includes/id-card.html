@@ -1,5 +1,6 @@
 {%- comment -%} My pass, hanging from the header. Visitors can pull it and let go. Effect: /assets/js/effects.js {%- endcomment -%}
-<div class="idc" data-id-card>
+<div class="idc {{ include.class }}" data-id-card>
+  {% if include.orbit %}<span class="orbit" aria-hidden="true"></span><span class="orbit orbit--in" aria-hidden="true"></span>{% endif %}
   <div class="idc__stage" data-idc-anchor>
     <svg class="idc__svg" aria-hidden="true">
       <path id="idcStrapPath" class="idc__strap" d="" />
@@ -11,10 +12,12 @@
         <div class="idc-card__photo"><img src="/assets/images/raju.webp" width="500" height="500" fetchpriority="high" alt="" draggable="false"></div>
         <p class="idc-card__name">Raju Bepari</p>
         <p class="idc-card__role"><span>Google Ads and tracking</span></p>
+        <p class="idc-card__facts"><span>{{ site.data.settings.experience }}</span><span>&#9733; 5.0 on Upwork</span></p>
         <div class="idc-card__holo"></div>
       </div>
       <div class="idc-card__clip"></div>
     </div>
     <p class="idc__hint" aria-hidden="true">Pull the card and let go</p>
   </div>
+  {% if include.orbit %}<span class="chip chip--blue" style="--d:0" aria-hidden="true">GA4</span><span class="chip chip--green" style="--d:1" aria-hidden="true">GTM</span><span class="chip chip--yellow" style="--d:2" aria-hidden="true">Google Ads</span><span class="chip chip--red" style="--d:3" aria-hidden="true">Meta</span>{% endif %}
 </div>
