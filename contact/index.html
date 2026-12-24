@@ -16,7 +16,7 @@ permalink: /contact/
 <section class="sec">
   <div class="wrap contact">
     <div class="glass">
-      <form id="contact-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-mail="{{ S.email }}" data-wa="{{ S.whatsapp }}"{% if S.form_endpoint and S.form_endpoint != "" %} data-endpoint="{{ S.form_endpoint }}"{% endif %} novalidate>
+      <form id="contact-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-mail="{{ S.email }}" data-wa="{{ S.whatsapp }}"{% if S.form_endpoint and S.form_endpoint != "" %} data-endpoint="{{ S.form_endpoint }}"{% endif %}{% if S.form_backup and S.form_backup != "" %} data-backup="{{ S.form_backup }}"{% endif %} novalidate>
         <input type="hidden" name="form-name" value="contact">
         <input type="hidden" name="source" id="f-source" value="">
         <input type="hidden" name="page" id="f-page" value="">

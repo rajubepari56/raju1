@@ -17,3 +17,6 @@ Address: https://raju-chat-ai.rajubepari.workers.dev (add `/health` to see if ev
 4. Set `report_email: true` in `_data/settings.yml`.
 Limits: 5 emails per visitor, 3 per address and 45 in total per day (Gmail allows 100 recipients a day; each report uses 2).
 After changing the script: Deploy > Manage deployments > Edit > New version. The address stays the same.
+
+## Contact form leads (`leads.mjs`)
+The form posts to `/lead`. The message waits in `LIMITS` until the Google Sheet script (`mail-script/leads-to-sheet.gs`) collects it from `/leads`, then it is deleted. The script and the Worker share the secret `LEADS_KEY` (never in GitHub). If the script has not collected for 40 minutes, the website also sends the message through `form_backup` in `_data/settings.yml`.

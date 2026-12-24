@@ -21,7 +21,7 @@ for (const f of await readdir("_site", { recursive: true })) {
   if (ext === ".html") {
     t = t.replace(/\s*<script src="\/assets\/js\/activity\.js"[^>]*><\/script>/g, "")
       .replace(/(?:<li>)?<a [^>]*href="\/(?:dashboard|admin)\/"[^>]*>[^<]*<\/a>(?:<\/li>)?/g, "")
-      .replace(/Your enquiry is processed by my hosting provider \(Netlify\)[^.]*\./, "When you send the contact form, a form delivery service (FormSubmit) passes your message to my email inbox, and I keep a private list of enquiries in Google Sheets. This website does not store it. The pages are hosted by GitHub Pages.")
+      .replace(/Your enquiry is processed by my hosting provider \(Netlify\)[^.]*\./, "When you send the contact form, my server at Cloudflare holds your message until it reaches my private list of enquiries in Google Sheets, usually within minutes and never for more than 90 days. I also get it by email, sometimes through a form delivery service (FormSubmit). You get one automatic reply. The pages are hosted by GitHub Pages.")
       .replace(/(<form\b[^>]*id="contact-form")/, '$1 data-static="1"')
       .replace(/\b(href|src|action|data-[a-z-]+|poster)="\/(?!\/)/g, `$1="${base}/`)
       .replace(/\bsrcset="([^"]*)"/g, (m, s) => `srcset="${s.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`)}"`);

@@ -10,11 +10,15 @@
    POST /chat      { session, message, history[] }  -> { reply, actions[] }
    POST /report    { session, email, site, summary, pdf } -> { sent }   the website check report by email, through Raju's own Gmail (mail-script/report-mail.gs)
 
+   /lead and /leads: the contact form, see leads.mjs (LEADS_KEY secret).
+
    Bindings: AI (Workers AI), LIMITS (KV), TURNSTILE_SECRET and SESSION_SECRET (secrets), ALLOWED_ORIGINS (text).
    For /report: MAIL_URL and MAIL_KEY (secrets).
    Optional text: DAILY_LIMIT_PER_IP (20), DAILY_LIMIT_TOTAL (250), MESSAGES_PER_SESSION (15), MODEL.
    Nothing a visitor types is saved. Only the daily counters are kept, for 48 hours.
    ====================================================================== */
+
+import { leads } from './leads.mjs';
 
 const TURNSTILE_VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const TURNSTILE_ACTION = 'raju_chat';
@@ -287,6 +291,7 @@ export function buildMessages(message, history) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (/^\/leads?(\/done)?$/.test(url.pathname)) return leads(request, env, url.pathname);   // the contact form, leads.mjs
     const origin = (request.headers.get('Origin') || '').replace(/\/+$/, '');
 
     if (request.method === 'GET' && url.pathname === '/health') {

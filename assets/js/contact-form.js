@@ -1,5 +1,5 @@
 /* Qualifying contact form. Validates in the browser for a good experience (the server and n8n validate again),
-   then sends the message to the address in data-endpoint (it arrives in Raju's inbox). If that does not confirm it, the visitor gets
+   then sends the message to Raju's own server (data-endpoint), or to his inbox (data-backup) when that does not answer. If neither confirms it, the visitor gets
    a ready message for WhatsApp or email, so nothing is lost. Without data-endpoint it posts to /api/lead, or Netlify Forms. */
 (function () {
   'use strict';
@@ -102,11 +102,16 @@
     Object.keys(o).forEach(function (k) { if (k !== 'elapsed_ms') body.append(k, k === 'consent' ? 'on' : o[k]); });
     return timed('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
   }
-  function viaInbox(url, o) {
-    var body = { _subject: 'Website enquiry from ' + o.name, _template: 'table', _captcha: 'false', _honey: o['bot-field'], _replyto: o.email, email: o.email };
-    Object.keys(LABELS).forEach(function (k) { if (o[k] && k !== 'email') body[LABELS[k]] = o[k]; });
-    body['Agreed to be contacted'] = 'Yes'; body['Sent from'] = o.page + (o.source ? ' (' + o.source + ')' : '');
-    return timed(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }, 20000)
+  /* Raju's own server keeps the message for his list */
+  function viaServer(url, o) {
+    return timed(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) })
+      .then(function (res) { return res.json().then(function (j) { if (res.status === 422 && j.fields) return j; if (!res.ok || !j.ok) throw new Error('server_' + res.status); return j; }); });
+  }
+  /* A copy straight to the inbox. This service can be slow, so it is only the backup. */
+  function viaInbox(url, o, wait) {
+    var body = new URLSearchParams({ _subject: 'Website enquiry from ' + o.name, _template: 'table', _captcha: 'false', _honey: o['bot-field'], email: o.email });
+    Object.keys(LABELS).forEach(function (k) { if (o[k] && k !== 'email') body.append(LABELS[k], o[k]); });
+    return timed(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body, keepalive: true }, wait)
       .then(function (res) { return res.json().then(function (j) { if (!res.ok || String(j.success) !== 'true') throw new Error('not_confirmed'); }); });
   }
   /* Hosting without a server (GitHub Pages): the visitor sends the ready-made message from their own WhatsApp or email */
@@ -139,10 +144,18 @@
     if (!showErrors(checks())) return;
     if (!navigator.onLine) { problem('You appear to be offline. Please reconnect and try again.', false); return; }
     var o = payload();
-    var inbox = form.getAttribute('data-endpoint');
-    if (inbox) {
+    var server = form.getAttribute('data-endpoint'), backup = form.getAttribute('data-backup');
+    if (server) {
       setSending(true); summary.hidden = true;
-      viaInbox(inbox, o).then(function () { success(o); }, function () { setSending(false); handOver(o); });
+      viaServer(server, o).then(function (j) {
+        if (j.fields) { setSending(false); showErrors(j.fields); return; }
+        if (j.collected || !backup) { success(o); return; }
+        var gone = false, go = function () { if (!gone) { gone = true; success(o); } };           // the message is safe already: do not make the visitor wait for the copy
+        viaInbox(backup, o, 20000).then(go, go); setTimeout(go, 2500);
+      }, function () {
+        if (!backup) { setSending(false); handOver(o); return; }
+        viaInbox(backup, o, 25000).then(function () { success(o); }, function () { setSending(false); handOver(o); });
+      });
       return;
     }
     if (form.getAttribute('data-static')) { handOver(o); return; }
