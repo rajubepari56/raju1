@@ -389,4 +389,5 @@ a.card:hover::after,a.card:focus-visible::after,.case:hover::after{opacity:1;ani
   .case{padding:22px}.snap dl{grid-template-columns:1fr}.entries{grid-template-columns:1fr;gap:2px}.entries dd{margin-bottom:10px}
 }
 html.calm{scroll-behavior:auto}html.calm *,html.calm *::before,html.calm *::after{transition:none!important;animation:none!important}html.calm.js .reveal{opacity:1;translate:none}html.calm.js .bar i,html.calm.js .hero-stats .bar i{transform:none}html.calm.js .bars i{flex-basis:calc(var(--w)*.78)}html.calm.js .flow .draw{stroke-dashoffset:0}html.calm .wi{transform:none}html.calm .vz .ln,html.calm .vz .tx{stroke-dashoffset:0}html.calm .vz .dots,html.calm .vz .run{display:none}html.calm #preloader{display:none!important}html.calm .chip{position:static;margin:4px;display:inline-block}html.calm .marquee__track{flex-wrap:wrap;width:auto;justify-content:center}html.calm .marquee [aria-hidden]{display:none}
+html.soft #preloader{display:none!important}
 html.calm .flow .dot,html.calm .hero__card .chip{display:none}

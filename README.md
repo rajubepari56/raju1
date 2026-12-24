@@ -81,7 +81,7 @@ Visitors answer up to seven questions, one on the screen at a time (business, wh
 - The PHP version in `hostinger/` still uses the older, simpler check. The page can show both.
 
 ## Motion
-The site follows the visitor's computer setting ("animation effects"). Anyone can change it with "Turn motion on / off" in the footer, or by opening any page once with `?motion=on`.
+Normal computers get all the motion. When a computer has "animation effects" switched off, the site keeps the small movements and leaves out the big ones. "Turn motion off" in the footer stops everything; `?motion=on` after any address turns everything on.
 
 ## Client reviews
 `_includes/reviews-slider.html` shows every review in `_data/reviews.yml` as a slider on the home page and the results page.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>(function(e){e.className="js";try{if(!sessionStorage.getItem("rb_pl")){e.className+=" has-preloader";sessionStorage.setItem("rb_pl","1")}}catch(x){}try{var m=/[?&]motion=(on|off)/.exec(location.search);if(m)localStorage.setItem("rb_motion",m[1]);var v=localStorage.getItem("rb_motion")}catch(x){}if(v==="off"||(v!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))e.className+=" calm"})(document.documentElement);</script>
+  <script>(function(e){e.className="js";try{if(!sessionStorage.getItem("rb_pl")){e.className+=" has-preloader";sessionStorage.setItem("rb_pl","1")}}catch(x){}try{var m=/[?&]motion=(on|off)/.exec(location.search);if(m)localStorage.setItem("rb_motion",m[1]);var v=localStorage.getItem("rb_motion")}catch(x){}if(v==="off")e.className+=" calm";else if(v!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches)e.className+=" soft"})(document.documentElement);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0A0B1E">
   {% if site.data.settings.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.data.settings.google_site_verification }}">{% endif %}

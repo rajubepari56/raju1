@@ -1,7 +1,7 @@
 /* Shared script: click tracking for Tag Manager, cookie choice, mobile menu and the moving parts of the pages. */
 (function () {
   'use strict';
-  var d = document, w = window, calm = d.documentElement.classList.contains('calm');
+  var d = document, w = window, calm = d.documentElement.classList.contains('calm'), soft = d.documentElement.classList.contains('soft');
   w.dataLayer = w.dataLayer || [];
   function push(o) { w.dataLayer.push(o); }
 
@@ -74,10 +74,10 @@
   var pl = d.getElementById('preloader'); if (pl) setTimeout(function () { pl.remove(); }, 1000);
 
   /* everything below only moves when it is on screen, and stays still for people who ask for less motion */
-  /* footer switch: moving pictures on or off. Without a choice the site follows the visitor's computer setting. */
+  /* footer switch: moving pictures on or off. When the visitor's computer asks for less motion, the site keeps the small movements and leaves out the big ones (class "soft"). */
   var mo = d.getElementById('motion-btn');
   if (mo) { mo.textContent = calm ? 'Turn motion on' : 'Turn motion off'; mo.addEventListener('click', function () { try { w.localStorage.setItem('rb_motion', calm ? 'on' : 'off'); } catch (e) {} location.reload(); }); }
-  var RB = w.RB = { calm: calm };
+  var RB = w.RB = { calm: calm, soft: soft };
   function onSee(list, amount, fn) {
     list = [].slice.call(list); if (!list.length) return;
     if (!('IntersectionObserver' in w)) { list.forEach(fn); return; }
@@ -98,7 +98,7 @@
   onSee(rv, 0, function (n) { n.classList.add('in'); if (n.querySelector('[data-count]')) RB.count(n); });
 
   /* cards tilt, buttons lean and the closing band glows toward the mouse */
-  if (!calm && w.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (!calm && !soft && w.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     [].forEach.call(d.querySelectorAll('.tilt'), function (c) {
       c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, s = c.style; s.setProperty('--ry', ((x - .5) * 8) + 'deg'); s.setProperty('--rx', ((.5 - y) * 8) + 'deg'); s.setProperty('--mx', x * 100 + '%'); s.setProperty('--my', y * 100 + '%'); });
       c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
