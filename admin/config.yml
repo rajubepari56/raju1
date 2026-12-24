@@ -159,7 +159,7 @@ collections:
           - { label: Context (timeframe and setting), name: context, widget: string }
       - { label: Starting point / baseline (real numbers only), name: baseline, widget: text, required: false }
       - { label: Business challenge, name: challenge, widget: text }
-      - { label: What I did (first person), name: work, widget: list, field: { label: Step, name: step, widget: text } }
+      - { label: What I did (first person), name: work, widget: list, required: false, field: { label: Step, name: step, widget: text } }
       - label: Architecture diagram
         name: flow
         widget: object

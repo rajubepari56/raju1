@@ -16,14 +16,34 @@ layout: default
   <div class="wrap">
     <h2 class="reveal">Results</h2>
     <dl class="stats">{% for m in c.metrics %}<div class="stat glass reveal"><dt>{{ m.label }}</dt><dd>{{ m.value }}{% if m.before and m.before != "" %} <small>was {{ m.before }}</small>{% endif %}</dd>{% if m.note and m.note != "" %}<dd class="stat__n">{{ m.note }}</dd>{% endif %}</div>{% endfor %}</dl>
+    {% if c.table %}<h3 class="sub">{{ c.table.title }}</h3>
+    <div class="cmp reveal" role="region" aria-label="{{ c.table.title }}" tabindex="0"><table class="months"><thead><tr>{% for h in c.table.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for row in c.table.rows %}<tr>{% for v in row %}{% if forloop.first %}<th scope="row">{{ v }}</th>{% else %}<td{% if forloop.last %} class="up"{% endif %}>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    {% if c.table.note %}<p class="small">{{ c.table.note }}</p>{% endif %}{% endif %}
   </div>
 </section>
+{% if c.steps %}
+<section class="sec">
+  <div class="wrap split">
+    <div class="reveal"><h2>The challenge</h2><p>{{ c.challenge }}</p></div>
+    <div class="reveal"><h3>{{ c.problems_title }}</h3><ul class="ticks ticks--red">{% for w in c.problems %}<li><b>{{ w.t }}</b> {{ w.d }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="reveal">The work</h2>
+    {% if c.steps_note %}<p class="lead reveal">{{ c.steps_note }}</p>{% endif %}
+    <ol class="steps steps--wide">{% for w in c.steps %}<li class="reveal"><h3>{{ w.t }}</h3><p>{{ w.d }}</p></li>{% endfor %}</ol>
+    {% if c.early %}<h3 class="sub">{{ c.early.title }}</h3><p class="read">{{ c.early.text }}</p>{% endif %}
+  </div>
+</section>
+{% else %}
 <section class="sec">
   <div class="wrap split">
     <div class="reveal"><h2>The challenge</h2><p>{{ c.challenge }}</p>{% if c.baseline and c.baseline != "" %}<p>{{ c.baseline }}</p>{% endif %}</div>
     <div class="reveal"><h2>The work</h2><ul class="ticks">{% for w in c.work %}<li>{{ w }}</li>{% endfor %}</ul></div>
   </div>
 </section>
+{% endif %}
 
 {% if c.screens and c.screens.size > 0 %}
 <section class="sec">
@@ -31,6 +51,16 @@ layout: default
     <h2>{{ c.screens_title | default: "Screenshots from the account" }}</h2>
     {% if c.screens_note %}<p class="lead">{{ c.screens_note }}</p>{% endif %}
     <div class="snaps">{% for s in c.screens %}<figure class="snap reveal"><img src="{{ s.img }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" alt="{{ s.alt | escape }}"><figcaption>{{ s.cap }}</figcaption></figure>{% endfor %}</div>
+    {% if c.more %}<h3 class="sub">{{ c.more_title }}</h3><p class="read">{{ c.more_note }}</p>
+    <div class="snaps">{% for s in c.more %}<figure class="snap reveal"><img src="{{ s.img }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" alt="{{ s.alt | escape }}"><figcaption>{{ s.cap }}</figcaption></figure>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+{% endif %}
+{% if c.learned %}
+<section class="sec">
+  <div class="wrap">
+    <h2 class="reveal">What we learned</h2>
+    <ul class="vow vow--2">{% for w in c.learned %}<li class="glass reveal"><h3>{{ w.t }}</h3><p>{{ w.d }}</p></li>{% endfor %}</ul>
   </div>
 </section>
 {% endif %}
@@ -39,7 +69,7 @@ layout: default
   <figure class="review review--big"><blockquote><p>{{ c.quote.text }}</p></blockquote><figcaption>{{ c.quote.who }}. {{ c.quote.source }}</figcaption></figure>
 </div></section>
 {% endif %}
-{% if c.data_note and c.data_note != "" %}<div class="wrap"><p class="small" style="padding-block:28px">{{ c.data_note }} Results are different for every business and are never guaranteed.</p></div>{% endif %}
+{% if c.data_note and c.data_note != "" %}<div class="wrap" style="padding-block:28px">{% if c.data_title %}<h3>{{ c.data_title }}</h3>{% endif %}<p class="small">{{ c.data_note }} Results are different for every business and are never guaranteed.</p></div>{% endif %}
 </article>
 {{ content }}
 {% include close.html title="Would you like a review of your ads?" loc="case_study" %}

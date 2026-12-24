@@ -61,7 +61,7 @@ FREE WEBSITE CHECK: asks a few quick questions, reads the visitor's website and 
 
 CASE STUDIES (${SITE}/results/)
 1. Online roofing and insulation supplier in Belgium: 120% more online sales in about 5 months, €4 in sales for every €1 spent on ads, 17% lower cost to win each customer.
-2. Café in Surry Hills, Sydney: cost per click down from A$0.37 to A$0.20, cost per store visit down from A$9.13 to A$6.64.
+2. Café in Surry Hills, Sydney: store visits from Google Ads went from 441 in September 2026 to 970 in November, cost per store visit down 47% from A$7.01 to A$3.73, ad spend up 17%. Store visits are Google's own estimate.
 Client reviews: ${UPWORK}
 
 COMMON PROBLEMS AND HONEST ADVICE
