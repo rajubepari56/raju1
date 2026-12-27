@@ -17,7 +17,7 @@ layout: default
     <h2 class="reveal">Results</h2>
     <dl class="stats">{% for m in c.metrics %}<div class="stat glass reveal"><dt>{{ m.label }}</dt><dd>{{ m.value }}{% if m.before and m.before != "" %} <small>was {{ m.before }}</small>{% endif %}</dd>{% if m.note and m.note != "" %}<dd class="stat__n">{{ m.note }}</dd>{% endif %}</div>{% endfor %}</dl>
     {% if c.table %}<h3 class="sub">{{ c.table.title }}</h3>
-    <div class="cmp reveal" role="region" aria-label="{{ c.table.title }}" tabindex="0"><table class="months"><thead><tr>{% for h in c.table.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for row in c.table.rows %}<tr>{% for v in row %}{% if forloop.first %}<th scope="row">{{ v }}</th>{% else %}<td{% if forloop.last %} class="up"{% endif %}>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <div class="cmp reveal" role="region" aria-label="{{ c.table.title }}" tabindex="0"><table class="months{% if c.table.fit %} months--fit{% endif %}"><thead><tr>{% for h in c.table.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for row in c.table.rows %}<tr>{% for v in row %}{% if forloop.first and c.table.fit != true %}<th scope="row">{{ v }}</th>{% else %}<td{% if forloop.last %} class="up"{% endif %}>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
     {% if c.table.note %}<p class="small">{{ c.table.note }}</p>{% endif %}{% endif %}
   </div>
 </section>

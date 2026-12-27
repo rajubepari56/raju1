@@ -39,9 +39,10 @@ metrics:
   note: At most of the points we checked, for its main search, in May 2023
 table:
   title: Calls, month by month
-  head: ['', May, Jun, Jul, Aug, Sep]
+  fit: true
+  head: [May, Jun, Jul, Aug, Sep]
   rows:
-  - [Calls from the profile, '20', '30', '18', '22', '41']
+  - ['20', '30', '18', '22', '41']
   note: October had 9 calls when this report was made. That month was not finished.
 challenge: The company does good work, but larger remodelers nearby were easier to find. When a homeowner searched for help, other names came up first.
 problems_title: Three things made it hard to be found
