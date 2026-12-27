@@ -93,7 +93,7 @@
     },
     cases: function () {
       return {
-        text: 'Here are Raju\u2019s case studies:\n- Online roofing and insulation supplier in Belgium: 120% more sales, and 4 in sales for every 1 spent on ads.\n- Caf\u00e9 in Surry Hills, Sydney: store visits from ads went from 441 to 970 a month in two months, and each visit cost 47% less.',
+        text: 'Here is Raju\u2019s latest case study:\n- Caf\u00e9 in Surry Hills, Sydney: store visits from ads went from 441 to 970 a month in two months, and each visit cost 47% less.',
         links: [L.cases, L.upwork], chips: [CHIPS[2], CHIPS[0]]
       };
     },

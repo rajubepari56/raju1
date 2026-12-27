@@ -37,7 +37,7 @@ layout: default
 {% if page.related_cases and page.related_cases.size > 0 %}
 <section class="sec">
   <div class="wrap">
-    <h2 class="reveal">Related case studies</h2>
+    <h2 class="reveal">Related case stud{% if page.related_cases.size > 1 %}ies{% else %}y{% endif %}</h2>
     {% if page.cases_note %}<p class="lead reveal">{{ page.cases_note }}</p>{% endif %}
     <div class="cases">{% for cslug in page.related_cases %}{% assign cs = site.case_studies | where: "slug", cslug | first %}{% if cs %}{% include case.html c=cs loc="service_results" %}{% endif %}{% endfor %}</div>
   </div>

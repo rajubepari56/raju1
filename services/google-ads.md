@@ -6,7 +6,6 @@ keyword: Google Ads specialist
 permalink: /services/google-ads/
 crumb: Google Ads Management
 related_cases:
-- roofing-supplier-4x-roas
 - sydney-cafe-local-google-ads
 related:
 - ga4

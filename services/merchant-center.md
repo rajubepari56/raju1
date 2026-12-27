@@ -5,8 +5,7 @@ service_name: Google Merchant Center
 keyword: Google Merchant Center specialist
 permalink: /services/merchant-center/
 crumb: Google Merchant Center
-related_cases:
-- roofing-supplier-4x-roas
+related_cases: []
 related:
 - google-ads
 - ga4

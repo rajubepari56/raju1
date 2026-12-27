@@ -15,7 +15,7 @@ permalink: /results/
 </header>
 <section class="sec" id="case-studies">
   <div class="wrap">
-    <h2 class="reveal">Case studies</h2>
+    <h2 class="reveal">Case stud{% if cases.size > 1 %}ies{% else %}y{% endif %}</h2>
     <div class="cases">{% for c in cases %}{% include case.html c=c loc="results_list" %}{% endfor %}</div>
   </div>
 </section>
