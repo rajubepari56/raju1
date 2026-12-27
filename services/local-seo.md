@@ -5,7 +5,8 @@ service_name: Local SEO
 keyword: local SEO freelancer
 permalink: /services/local-seo/
 crumb: Local SEO
-related_cases: []
+related_cases:
+- home-remodeling-google-ads
 related:
 - google-ads
 - ga4

@@ -5,7 +5,9 @@ service_name: Google Merchant Center
 keyword: Google Merchant Center specialist
 permalink: /services/merchant-center/
 crumb: Google Merchant Center
-related_cases: []
+related_cases:
+- skincare-shop-google-shopping
+- coffee-shop-online-google-shopping
 related:
 - google-ads
 - ga4

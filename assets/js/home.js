@@ -23,6 +23,16 @@
     setInterval(function () { if (d.hidden) return; ro.classList.add('out'); setTimeout(function () { i = (i + 1) % words.length; ro.textContent = words[i]; ro.classList.remove('out'); ro.classList.add('pre'); void ro.offsetWidth; ro.classList.remove('pre'); }, 260); }, 2600);
   }
 
+  /* the video: YouTube is loaded only after the visitor presses play */
+  var vid = d.getElementById('vid');
+  if (vid) vid.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+    var f = d.createElement('iframe'); f.title = 'Raju Bepari explains his Google Ads and tracking work'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + vid.getAttribute('data-id') + '?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&start=' + vid.getAttribute('data-start');
+    vid.textContent = ''; vid.appendChild(f); f.focus();
+    (w.dataLayer = w.dataLayer || []).push({ event: 'video_play', video_title: 'home_intro' });
+  });
+
   /* before and after chart */
   var ds = d.getElementById('dash');
   if (ds) {

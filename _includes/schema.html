@@ -19,6 +19,9 @@
 {%- if page.url == "/" -%}
 ,{"@type":"Person","@id":"{{ site.url }}/#person","name":"Raju Bepari","jobTitle":"{{ site.tagline }}","url":"{{ site.url }}/","email":"{{ site.data.settings.email }}","image":"{{ site.url }}/assets/images/raju.webp","sameAs":{{ socials | jsonify }}}
 ,{"@type":"ProfessionalService","@id":"{{ site.url }}/#business","name":"Raju Bepari","url":"{{ site.url }}/","image":"{{ site.url }}/assets/images/og-image.jpg","description":{{ site.description | jsonify }},"founder":{"@id":"{{ site.url }}/#person"},"areaServed":["United States","United Kingdom","Australia"],"sameAs":{{ socials | jsonify }}}
+{%- assign hv = site.data.settings.home_video -%}{%- if hv -%}
+,{"@type":"VideoObject","name":{{ hv.title | jsonify }},"description":"Raju Bepari explains how he helps businesses with Google Ads and conversion tracking: what he checks, what he fixes and how he tests it.","thumbnailUrl":"{{ site.url }}{{ hv.poster }}","uploadDate":"{{ hv.uploaded }}","duration":"{{ hv.duration }}","embedUrl":"https://www.youtube-nocookie.com/embed/{{ hv.id }}","author":{"@id":"{{ site.url }}/#person"}}
+{%- endif -%}
 {%- endif -%}
 {%- if page.layout == "service" or page.schema_service -%}
 ,{"@type":"Service","name":{{ page.service_name | jsonify }},"serviceType":{{ page.keyword | jsonify }},"description":{{ page.description | jsonify }},"url":"{{ site.url }}{{ page.url }}","provider":{"@type":"ProfessionalService","name":"Raju Bepari","url":"{{ site.url }}/"},"areaServed":["United States","United Kingdom","Australia"]}

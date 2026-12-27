@@ -8,7 +8,7 @@ layout: default
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/results/">Results</a> / <span>{{ c.industry }}</span></nav>
     <h1>{{ c.title }}</h1>
     <p class="lead">{{ c.summary }}</p>
-    <p class="small">{{ c.industry }}, {{ c.country }}. {{ c.timeframe }}. {% if c.name_permission and c.client_name != "" %}Client: {{ c.client_name }}.{% else %}Client name kept private.{% endif %}</p>
+    <p class="small">{{ c.industry }}{% if c.country and c.country != "" %}, {{ c.country }}{% endif %}. {{ c.timeframe }}. {% if c.name_permission and c.client_name != "" %}Client: {{ c.client_name }}.{% else %}Client name kept private.{% endif %}</p>
   </div>
 </header>
 
@@ -71,5 +71,15 @@ layout: default
 {% endif %}
 {% if c.data_note and c.data_note != "" %}<div class="wrap" style="padding-block:28px">{% if c.data_title %}<h3>{{ c.data_title }}</h3>{% endif %}<p class="small">{{ c.data_note }} Results are different for every business and are never guaranteed.</p></div>{% endif %}
 </article>
+{% assign others = site.case_studies | sort: "order" | where_exp: "o", "o.url != page.url" %}
+<section class="sec">
+  <div class="wrap">
+    {% if c.services %}<h2 class="reveal">Services used in this project</h2>
+    <ul class="links-row">{% for slug in c.services %}{% assign sv = site.data.services | where: "slug", slug | first %}{% if sv %}<li><a class="btn btn--ghost" href="/services/{{ sv.slug }}/">{{ sv.name }}</a></li>{% endif %}{% endfor %}</ul>{% endif %}
+    <h2 class="sub reveal">More case studies</h2>
+    <div class="cases">{% for o in others limit:2 %}{% include case.html c=o loc="case_more" %}{% endfor %}</div>
+    <p class="more"><a href="/results/">See all results</a></p>
+  </div>
+</section>
 {{ content }}
 {% include close.html title="Would you like a review of your ads?" loc="case_study" %}

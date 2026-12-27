@@ -19,6 +19,15 @@ chat_turnstile: '0x4AAAAAAG_UdDn6AZKug5lu'
 gtm_id: GTM-TZVTKKVM
 ga4_id: ''
 google_site_verification: ''
+# Video on the home page (YouTube). start = the second it begins at. length = shown on the picture.
+home_video:
+  id: K6YOWN6rMBw
+  start: 7
+  length: '1:58'
+  poster: /assets/images/raju-video.webp
+  title: Google Ads and conversion tracking specialist Raju Bepari
+  uploaded: '2026-07-01T21:51:11-07:00'
+  duration: PT1M58S
 hero_stats:
 - count: 200
   suffix: +

@@ -7,6 +7,7 @@ permalink: /services/google-ads/
 crumb: Google Ads Management
 related_cases:
 - sydney-cafe-local-google-ads
+- home-remodeling-google-ads
 related:
 - ga4
 - enhanced-offline-conversions

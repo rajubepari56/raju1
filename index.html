@@ -38,6 +38,28 @@ faqs:
   </div>
 </section>
 
+<section class="sec" id="video">
+  <div class="wrap split split--mid">
+    <div class="vid reveal" id="vid" data-id="{{ S.home_video.id }}" data-start="{{ S.home_video.start }}">
+      <a class="vid__go" href="https://www.youtube.com/watch?v={{ S.home_video.id }}&amp;t={{ S.home_video.start }}s" target="_blank" rel="noopener" aria-label="Play the video: how Raju helps with Google Ads and tracking, 2 minutes">
+        <img src="{{ S.home_video.poster }}" width="1280" height="720" loading="lazy" alt="Raju Bepari, Google Ads and tracking expert">
+        <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></svg></span>
+        <span class="vid__time" aria-hidden="true">{{ S.home_video.length }}</span>
+      </a>
+    </div>
+    <div class="reveal">
+      <h2>See how I can help, in two minutes</h2>
+      <p>Many businesses run ads, but some calls, forms and sales are never counted. In this short video I explain what I check and how I fix it.</p>
+      <ul class="ticks">
+        <li>Where your ad budget is wasted</li>
+        <li>Why your numbers may not match your real leads</li>
+        <li>How I test everything before I hand it over</li>
+      </ul>
+      <div class="btns">{% include book.html class="btn--ghost" label="Book a free call" loc="home_video" %}</div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="problems">
   <div class="wrap">
     <h2 class="reveal">Which problem would you like to solve?</h2>
@@ -116,7 +138,7 @@ faqs:
     <h2 class="reveal">Client results</h2>
     <p class="lead reveal">Real accounts and real reviews. Client names are kept private.</p>
     {% assign cases = site.case_studies | sort: "order" %}
-    <div class="cases">{% for c in cases limit:2 %}{% include case.html c=c loc="home_results" %}{% endfor %}</div>
+    <div class="cases">{% for c in cases limit:4 %}{% include case.html c=c loc="home_results" %}{% endfor %}</div>
     <h3 class="sub reveal" id="reviews">What clients say</h3>
     {% include reviews-slider.html %}
     <p class="more"><a href="/results/">See more results and account screenshots</a></p>

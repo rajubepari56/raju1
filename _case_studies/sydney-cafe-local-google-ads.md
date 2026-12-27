@@ -113,6 +113,7 @@ quote:
   text: Raju, is very solutions and process orientated. He is focused on collecting data properly to make the best decisions for your ads.
   who: Client of the Sydney café project
   source: Upwork review, Sep 2026. Second review from the same client.
+services: [google-ads, local-seo, ga4]
 data_title: How the numbers were counted
 data_note: All numbers come from the café's Google Ads account, in Australian dollars, checked on December 24, 2026. Store visits are Google's own estimate, based on people who clicked an ad and later came in. They are not till receipts, and some of these people may have come anyway.
 ---
