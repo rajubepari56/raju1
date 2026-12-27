@@ -4,7 +4,7 @@ seo:
 title: 'A small budget, spent well: 22 coffee sales in two weeks'
 meta_title: 'Google Shopping Case Study: Online Coffee Brand'
 description: 'Google Ads case study: a small online coffee brand got 22 sales in two weeks from €211 in ad spend, at €9.62 for each sale.'
-order: 6
+order: 7
 industry: Online shop, coffee
 country: ''
 client_label: Online coffee brand

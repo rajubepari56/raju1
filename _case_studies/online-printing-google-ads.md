@@ -4,7 +4,7 @@ seo:
 title: 317 conversions in four weeks for an online printing company
 meta_title: 'Google Ads Case Study: Online Printing Company'
 description: 'Google Ads case study: an online printing company in Europe got 317 conversions in four weeks at €17.44 each, after an account rebuild.'
-order: 7
+order: 8
 industry: Online printing
 country: Europe
 client_label: Online printing company

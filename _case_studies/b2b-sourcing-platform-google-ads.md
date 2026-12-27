@@ -4,7 +4,7 @@ seo:
 title: Bringing order to a very large Google Ads account
 meta_title: 'B2B Google Ads Case Study: Sourcing Platform'
 description: 'Google Ads case study: how I rebuilt a very large, old account for a B2B sourcing platform, so the ads reach real business buyers.'
-order: 8
+order: 9
 industry: B2B platform
 country: Worldwide
 client_label: Global sourcing platform

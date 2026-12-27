@@ -4,7 +4,7 @@ seo:
 title: 105 sales in 30 days for an online skincare shop
 meta_title: 'Google Shopping Case Study: Online Skincare Shop'
 description: 'Google Ads case study: an online skincare shop got 105 sales in 30 days from about €2,060 in ad spend, with Google Shopping and Performance Max.'
-order: 5
+order: 6
 industry: Online shop, skincare
 country: ''
 client_label: Online skincare shop

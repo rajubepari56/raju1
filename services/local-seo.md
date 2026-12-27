@@ -6,7 +6,7 @@ keyword: local SEO freelancer
 permalink: /services/local-seo/
 crumb: Local SEO
 related_cases:
-- home-remodeling-google-ads
+- remodeling-company-local-seo
 related:
 - google-ads
 - ga4

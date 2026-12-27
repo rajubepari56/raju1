@@ -4,7 +4,7 @@ seo:
 title: 39 enquiries in 30 days for a financial coach
 meta_title: 'Google Ads Case Study: Leads for a Financial Coach'
 description: 'Google Ads case study: a financial coach for small business owners got 39 enquiry forms from 470 clicks in 30 days, with $902 in ad spend.'
-order: 4
+order: 5
 industry: Financial coaching
 country: ''
 client_label: Financial coach for small business owners
