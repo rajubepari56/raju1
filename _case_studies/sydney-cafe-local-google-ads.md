@@ -5,7 +5,7 @@ title: How a Sydney café more than doubled its store visits from Google Ads
 meta_title: 'Google Ads Case Study: Sydney Café Store Visits'
 description: 'Google Ads case study: a Sydney café went from 441 to 970 store visits a month in two months. Ad spend rose 17% and each visit cost 47% less.'
 image: /assets/images/cafe-share.jpg
-order: 2
+order: 4.5
 industry: Café
 country: Australia
 client_label: Café in Surry Hills, Sydney
@@ -117,3 +117,4 @@ services: [google-ads, local-seo, ga4]
 data_title: How the numbers were counted
 data_note: All numbers come from the café's Google Ads account, in Australian dollars, checked on December 24, 2026. Store visits are Google's own estimate, based on people who clicked an ad and later came in. They are not till receipts, and some of these people may have come anyway.
 ---
+<section class="sec"><div class="wrap"><p class="read">Want to see only the Performance Max campaign? <a href="/results/performance-max-cafe-roas/">It went from 783% to 1,352% ROAS in three months</a>.</p></div></section>

@@ -56,10 +56,19 @@ work = f"""<style>:root{{--w:1600px;--h:1200px}}{CSS}</style>
 <h1 style="font-size:78px;letter-spacing:-.02em">What I changed in the account</h1>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:62px 84px">{''.join(f'<div style="border-top:3px solid #4B53E6;padding-top:24px"><h2 style="font-size:44px">{a}</h2><p class=note style="font-size:31px;line-height:1.45;margin-top:12px;color:#D5D7F5">{b}</p></div>' for a, b in steps)}</div></div>"""
 
+pbars = "".join(f"<div class='bar {g}'><b style='font-size:44px'>{v}%</b><i style='height:{int(340*float(v.replace(',', ''))/1352)}px;margin-top:8px'></i><span style='font-size:26px;margin-top:12px'>{m}</span></div>"
+                for m, v, g in [("Sep", "783", ""), ("Oct", "1,204", ""), ("Nov", "1,352", "g")])
+pmax = f"""<style>:root{{--w:1200px;--h:630px}}{CSS}</style>
+<div style="display:grid;grid-template-columns:1fr 470px;gap:44px;height:100%;padding:54px 64px 58px">
+<div style="display:flex;flex-direction:column;justify-content:space-between"><div class=b>{LOGO}Raju Bepari</div>
+<h1 style="font-size:60px;line-height:1.06;letter-spacing:-.02em">Performance Max: 783% to 1,352% ROAS in three months</h1>
+<p style="font-size:29px;font-weight:500;line-height:1.35">Café in Sydney. Each store visit cost 29% less.</p></div>
+<div style="display:flex;flex-direction:column;justify-content:flex-end"><div class=bars style="gap:18px">{pbars}</div><p class=note style="font-size:19px;margin-top:20px;text-align:center">ROAS by month, 2026. Uses a set value for each visit.</p></div></div>"""
+
 out = sys.argv[1]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=sys.argv[2] if len(sys.argv) > 2 else None)
-    for path, doc, w, h in [("assets/images/cafe-share.jpg", share, 1200, 630), (f"{out}/1-cover.png", cover, 1600, 1200), (f"{out}/2-month-by-month.png", table, 1600, 1200), (f"{out}/3-what-i-changed.png", work, 1600, 1200)]:
+    for path, doc, w, h in [("assets/images/cafe-share.jpg", share, 1200, 630), ("assets/images/cafe-pmax-share.jpg", pmax, 1200, 630), (f"{out}/1-cover.png", cover, 1600, 1200), (f"{out}/2-month-by-month.png", table, 1600, 1200), (f"{out}/3-what-i-changed.png", work, 1600, 1200)]:
         g = b.new_page(viewport={"width": w, "height": h})
         g.set_content(doc); g.evaluate("document.fonts.ready"); g.wait_for_timeout(150)
         over = g.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]")
